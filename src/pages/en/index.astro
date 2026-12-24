@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE } from '../../lib/i18n';
+import { getAllPosts } from '../../lib/posts';
+
+const allPosts = await getAllPosts();
+const enPosts = allPosts.filter((p) => p.data.lang === 'en');
+const zhCount = allPosts.length - enPosts.length;
+
+const alternates = [
+  { hreflang: 'zh-Hans', href: `${SITE.url}/zh/` },
+  { hreflang: 'en', href: `${SITE.url}/en/` },
+  { hreflang: 'x-default', href: `${SITE.url}/` },
+];
+---
+
+<BaseLayout
+  title="English Articles"
+  description={SITE.description.en}
+  lang="en"
+  forceUiLang="en"
+  alternates={alternates}
+>
+  <section class="hero">
+    <h1>Lellansin's Blog (English)</h1>
+    <p class="hero-tagline">{SITE.tagline.en}</p>
+    <p class="hero-desc">
+      {enPosts.length} English articles on AI Agents and engineering paradigms.
+      {zhCount > 0 && (
+        <> Also browse <a href="/zh/">{zhCount} technical articles in Chinese (中文) →</a></>
+      )}
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 class="section-title">English Articles ({enPosts.length})</h2>
+    </div>
+    <PostList posts={enPosts} initialLimit={enPosts.length} />
+  </section>
+</BaseLayout>

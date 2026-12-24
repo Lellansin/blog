@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts } from '../../lib/posts';
+
+const posts = await getAllPosts();
+const zhCount = posts.filter((p) => p.data.lang === 'zh').length;
+const enCount = posts.filter((p) => p.data.lang === 'en').length;
+
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+  const y = p.data.date.getFullYear();
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y)!.push(p);
+}
+const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title="归档 / Archives" description="Complete chronological archive of all articles on Lellansin's blog.">
+  <div class="section-head" style="margin-bottom:1.5rem;">
+    <h1 style="margin:0;font-size:1.65rem;">
+      <span class="i18n-zh">时间归档 ({posts.length})</span>
+      <span class="i18n-en">Archives ({posts.length})</span>
+    </h1>
+    <div class="lang-tabs" role="group" aria-label="Archive language filter">
+      <button class="lang-tab" type="button" data-filter="all" aria-pressed="true">
+        <span class="i18n-zh">全部</span><span class="i18n-en">All</span> ({posts.length})
+      </button>
+      <button class="lang-tab" type="button" data-filter="zh" aria-pressed="false">
+        中文 ({zhCount})
+      </button>
+      <button class="lang-tab" type="button" data-filter="en" aria-pressed="false">
+        English ({enCount})
+      </button>
+    </div>
+  </div>
+
+  {years.map(([year, list]) => (
+    <section class="year-group" data-year-group>
+      <h2 class="year-heading">{year}</h2>
+      <ul class="archive-list">
+        {list.map((p) => {
+          const mm = String(p.data.date.getMonth() + 1).padStart(2, '0');
+          const dd = String(p.data.date.getDate()).padStart(2, '0');
+          return (
+            <li class="archive-row" data-lang={p.data.lang}>
+              <span class="archive-date">{mm}-{dd}</span>
+              <span class={`badge ${p.data.lang === 'en' ? 'badge-lang-en' : ''}`}>
+                {p.data.lang === 'en' ? 'EN' : '中文'}
+              </span>
+              <a href={p.data.permalink}>{p.data.title}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <script is:inline>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.lang-tab'));
+      const rows = Array.from(document.querySelectorAll('.archive-row'));
+      const groups = Array.from(document.querySelectorAll('[data-year-group]'));
+
+      function apply(filter) {
+        tabs.forEach((b) => {
+          const active = b.getAttribute('data-filter') === filter;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('active', active);
+        });
+        rows.forEach((r) => {
+          const ok = filter === 'all' || r.getAttribute('data-lang') === filter;
+          r.classList.toggle('hidden-by-lang', !ok);
+        });
+        groups.forEach((g) => {
+          const anyVisible = g.querySelector('.archive-row:not(.hidden-by-lang)') !== null;
+          g.style.display = anyVisible ? '' : 'none';
+        });
+      }
+
+      tabs.forEach((b) => b.addEventListener('click', () => apply(b.getAttribute('data-filter') || 'all')));
+      apply('all');
+    })();
+  </script>
+</BaseLayout>

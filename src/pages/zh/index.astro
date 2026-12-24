@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { FEATURED_SERIES, SITE } from '../../lib/i18n';
+import { getAllPosts } from '../../lib/posts';
+
+const allPosts = await getAllPosts();
+const zhPosts = allPosts.filter((p) => p.data.lang === 'zh');
+const enCount = allPosts.length - zhPosts.length;
+
+const alternates = [
+  { hreflang: 'zh-Hans', href: `${SITE.url}/zh/` },
+  { hreflang: 'en', href: `${SITE.url}/en/` },
+  { hreflang: 'x-default', href: `${SITE.url}/` },
+];
+---
+
+<BaseLayout
+  title="中文文章"
+  description={SITE.description.zh}
+  lang="zh"
+  forceUiLang="zh"
+  alternates={alternates}
+>
+  <section class="hero">
+    <h1>Lellansin's 冰森（中文）</h1>
+    <p class="hero-tagline">{SITE.tagline.zh}</p>
+    <p class="hero-desc">
+      共收录 {zhPosts.length} 篇中文技术文章与系列教程。
+      {enCount > 0 && (
+        <>另收录 <a href="/en/">{enCount} 篇英文文章 →</a></>
+      )}
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 class="section-title">经典系列教程</h2>
+      <a href="/tutorials/" style="font-size:0.86rem;">全部教程 →</a>
+    </div>
+    <div class="series-grid">
+      {FEATURED_SERIES.map((s) => (
+        <a class="series-card" href={s.href}>
+          <strong>{s.title}</strong>
+          <span>{s.desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 class="section-title">全部中文文章 ({zhPosts.length})</h2>
+    </div>
+    <PostList posts={zhPosts} initialLimit={zhPosts.length} />
+  </section>
+</BaseLayout>

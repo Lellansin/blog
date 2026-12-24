@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404">
+  <section style="text-align:center;padding:3rem 0;">
+    <h1 style="font-size:3rem;margin:0 0 0.5rem;">404</h1>
+    <p style="color:var(--text-muted);margin:0 0 1.5rem;">
+      <span class="i18n-zh">页面未找到，可能已移动或链接有误。可以试试站内搜索或查看归档。</span>
+      <span class="i18n-en">Page not found. Try searching or browsing the archive.</span>
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <a class="btn" href="/"><span class="i18n-zh">返回首页</span><span class="i18n-en">Back to Home</span></a>
+      <a class="btn" href="/search/"><span class="i18n-zh">站内搜索</span><span class="i18n-en">Search</span></a>
+      <a class="btn" href="/archives/"><span class="i18n-zh">查看归档</span><span class="i18n-en">Archives</span></a>
+    </div>
+  </section>
+</BaseLayout>

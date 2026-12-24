@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { slugifyTaxonomy } from '../../../lib/i18n';
+import { getAllPosts, getTagCounts } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const tags = getTagCounts(posts);
+  const bySlug = new Map<string, { names: string[]; posts: typeof posts }>();
+  for (const { name } of tags) {
+    const slug = slugifyTaxonomy(name);
+    if (!slug) continue;
+    const matched = posts.filter((p) => p.data.tags.includes(name));
+    const existing = bySlug.get(slug);
+    if (existing) {
+      existing.names.push(name);
+      const ids = new Set(existing.posts.map((p) => p.id));
+      for (const p of matched) if (!ids.has(p.id)) existing.posts.push(p);
+    } else {
+      bySlug.set(slug, { names: [name], posts: matched });
+    }
+  }
+  return [...bySlug.entries()].map(([slug, val]) => ({
+    params: { tag: slug },
+    props: {
+      tagName: val.names[0],
+      posts: val.posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    },
+  }));
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tagName}`} description={`All articles tagged with ${tagName}.`}>
+  <div class="section-head" style="margin-bottom:1rem;">
+    <h1 style="margin:0;font-size:1.55rem;">#{tagName} ({posts.length})</h1>
+    <a href="/categories/" style="font-size:0.88rem;">← <span class="i18n-zh">所有分类与标签</span><span class="i18n-en">All Categories & Tags</span></a>
+  </div>
+  <PostList posts={posts} initialLimit={posts.length} />
+</BaseLayout>

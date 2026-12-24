@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { FEATURED_SERIES, SITE } from '../lib/i18n';
+import { getAllPosts } from '../lib/posts';
+
+const posts = await getAllPosts();
+const zhCount = posts.filter((p) => p.data.lang === 'zh').length;
+const enCount = posts.filter((p) => p.data.lang === 'en').length;
+
+const alternates = [
+  { hreflang: 'zh-Hans', href: `${SITE.url}/zh/` },
+  { hreflang: 'en', href: `${SITE.url}/en/` },
+  { hreflang: 'x-default', href: `${SITE.url}/` },
+];
+---
+
+<BaseLayout
+  description={SITE.description.zh}
+  alternates={alternates}
+>
+  <section class="hero">
+    <h1>
+      <span class="i18n-zh">Lellansin's 冰森</span>
+      <span class="i18n-en">Lellansin's Blog</span>
+    </h1>
+    <p class="hero-tagline">Stay hungry, stay foolish, stay patient.</p>
+    <p class="hero-desc">
+      <span class="i18n-zh">
+        记录 AI Agent、软件工程、Node.js、C/C++ 与系统编程的技术笔记。自 2011 年起持续沉淀，共收录 {posts.length} 篇中英文文章。
+      </span>
+      <span class="i18n-en">
+        Notes on AI Agents, software architecture, Node.js, C/C++, and systems engineering — {posts.length} bilingual articles archived since 2011.
+      </span>
+    </p>
+  </section>
+
+  <section class="i18n-zh">
+    <div class="section-head">
+      <h2 class="section-title">经典系列教程</h2>
+      <a href="/tutorials/" style="font-size:0.86rem;">查看全部教程 →</a>
+    </div>
+    <div class="series-grid">
+      {FEATURED_SERIES.map((s) => (
+        <a class="series-card" href={s.href}>
+          <strong>{s.title}</strong>
+          <span>{s.desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 class="section-title">
+        <span class="i18n-zh">文章列表</span>
+        <span class="i18n-en">Articles</span>
+      </h2>
+      <div class="lang-tabs" role="group" aria-label="Language filter">
+        <button class="lang-tab" type="button" data-filter="zh" aria-pressed="false">
+          中文 ({zhCount})
+        </button>
+        <button class="lang-tab" type="button" data-filter="en" aria-pressed="false">
+          English ({enCount})
+        </button>
+        <button class="lang-tab" type="button" data-filter="all" aria-pressed="false">
+          <span class="i18n-zh">全部</span>
+          <span class="i18n-en">All</span> ({posts.length})
+        </button>
+      </div>
+    </div>
+
+    <div id="other-lang-banner" class="other-lang-banner" style="display:none;">
+      <span id="other-lang-text"></span>
+      <button id="other-lang-btn" type="button"></button>
+    </div>
+
+    <PostList posts={posts} initialLimit={25} />
+
+    <div class="load-more-wrap">
+      <button id="load-more-btn" class="btn" type="button" style="display:none;">
+        <span class="i18n-zh">加载更多文章</span>
+        <span class="i18n-en">Load more posts</span>
+      </button>
+      <a class="btn" href="/archives/">
+        <span class="i18n-zh">查看完整时间归档 ({posts.length}) →</span>
+        <span class="i18n-en">Browse full archive ({posts.length}) →</span>
+      </a>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ zhCount, enCount }}>
+    (function () {
+      const PAGE_SIZE = 25;
+      const list = document.getElementById('post-list');
+      const items = list ? Array.from(list.querySelectorAll('.post-item')) : [];
+      const tabs = Array.from(document.querySelectorAll('.lang-tab'));
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const banner = document.getElementById('other-lang-banner');
+      const bannerText = document.getElementById('other-lang-text');
+      const bannerBtn = document.getElementById('other-lang-btn');
+
+      let currentFilter = window.__SITE_LANG__ === 'en' ? 'en' : 'zh';
+      let visibleLimit = PAGE_SIZE;
+
+      function applyFilter(filter, resetLimit) {
+        currentFilter = filter;
+        if (resetLimit) visibleLimit = PAGE_SIZE;
+
+        tabs.forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === filter;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('active', active);
+        });
+
+        let matched = 0;
+        items.forEach((el) => {
+          const lang = el.getAttribute('data-lang');
+          const matchesLang = filter === 'all' || lang === filter;
+          if (!matchesLang) {
+            el.classList.add('hidden-by-lang');
+            el.classList.remove('hidden-by-page');
+            return;
+          }
+          el.classList.remove('hidden-by-lang');
+          matched++;
+          if (matched > visibleLimit) {
+            el.classList.add('hidden-by-page');
+          } else {
+            el.classList.remove('hidden-by-page');
+          }
+        });
+
+        if (loadMoreBtn) {
+          loadMoreBtn.style.display = matched > visibleLimit ? 'inline-flex' : 'none';
+        }
+
+        if (banner && bannerText && bannerBtn) {
+          if (filter === 'en' && zhCount > 0) {
+            banner.style.display = 'flex';
+            bannerText.textContent = `Showing English articles first. There are also ${zhCount} technical articles in Chinese (中文).`;
+            bannerBtn.textContent = `View All (${zhCount + enCount})`;
+            bannerBtn.onclick = () => applyFilter('all', true);
+          } else if (filter === 'zh' && enCount > 0) {
+            banner.style.display = 'flex';
+            bannerText.textContent = `当前优先展示中文文章，站内还有 ${enCount} 篇英文 AI 深度文章。`;
+            bannerBtn.textContent = `查看 English (${enCount})`;
+            bannerBtn.onclick = () => {
+              document.documentElement.setAttribute('data-ui-lang', 'en');
+              localStorage.setItem('site-lang', 'en');
+              window.__SITE_LANG__ = 'en';
+              applyFilter('en', true);
+            };
+          } else {
+            banner.style.display = 'none';
+          }
+        }
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-filter') || 'all';
+          if (f === 'zh' || f === 'en') {
+            document.documentElement.setAttribute('data-ui-lang', f);
+            localStorage.setItem('site-lang', f);
+            window.__SITE_LANG__ = f;
+          }
+          applyFilter(f, true);
+        });
+      });
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          visibleLimit += PAGE_SIZE;
+          applyFilter(currentFilter, false);
+        });
+      }
+
+      window.addEventListener('site-lang-change', (e) => {
+        const nextLang = e.detail && e.detail.lang;
+        if (nextLang === 'zh' || nextLang === 'en') {
+          applyFilter(nextLang, true);
+        }
+      });
+
+      applyFilter(currentFilter, true);
+    })();
+  </script>
+</BaseLayout>

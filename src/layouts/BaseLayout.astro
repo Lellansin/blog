@@ -1,0 +1,205 @@
+---
+import '../styles/global.css';
+import { SITE, type Lang } from '../lib/i18n';
+
+interface AlternateLink {
+  hreflang: string;
+  href: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  alternates?: AlternateLink[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  forceUiLang?: Lang;
+}
+
+const {
+  title,
+  description = SITE.description.zh,
+  lang = 'zh',
+  canonical = new URL(Astro.url.pathname, SITE.url).href,
+  ogType = 'website',
+  publishedTime,
+  alternates = [],
+  jsonLd,
+  forceUiLang,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.title[lang]}` : SITE.title[lang];
+const pathname = Astro.url.pathname;
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.title.zh,
+  alternateName: SITE.title.en,
+  url: SITE.url,
+  author: {
+    '@type': 'Person',
+    name: SITE.author,
+    url: SITE.url,
+    sameAs: [SITE.github],
+  },
+};
+
+const ldPayload = jsonLd ?? defaultJsonLd;
+---
+
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'zh-CN'} data-ui-lang={forceUiLang ?? lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title="Lellansin's Blog (All)" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Lellansin's 冰森 (中文)" href="/zh/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Lellansin's Blog (English)" href="/en/rss.xml" />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+
+    <meta property="og:site_name" content={SITE.title[lang]} />
+    <meta property="og:title" content={title ?? SITE.title[lang]} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title ?? SITE.title[lang]} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(ldPayload)} />
+
+    <script is:inline define:vars={{ forceUiLang }}>
+      (function () {
+        // 1. Theme initialization (no flash)
+        const storedTheme = localStorage.getItem('site-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = storedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+
+        // 2. Language detection: explicit page override > saved preference > browser language
+        function detectBrowserLang() {
+          const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'zh']);
+          for (const l of langs) {
+            if (String(l).toLowerCase().startsWith('zh')) return 'zh';
+            if (String(l).toLowerCase().startsWith('en')) return 'en';
+          }
+          return 'en';
+        }
+        const savedLang = localStorage.getItem('site-lang');
+        const effectiveLang = forceUiLang || (savedLang === 'zh' || savedLang === 'en' ? savedLang : detectBrowserLang());
+        document.documentElement.setAttribute('data-ui-lang', effectiveLang);
+        window.__SITE_LANG__ = effectiveLang;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="i18n-zh">Lellansin's 冰森</span>
+          <span class="i18n-en">Lellansin's Blog</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/" class={pathname === '/' || pathname === '/zh/' || pathname === '/en/' ? 'active' : ''}>
+            <span class="i18n-zh">首页</span>
+            <span class="i18n-en">Home</span>
+          </a>
+          <a href="/archives/" class={pathname.startsWith('/archives') ? 'active' : ''}>
+            <span class="i18n-zh">归档</span>
+            <span class="i18n-en">Archives</span>
+          </a>
+          <a href="/tutorials/" class={pathname.startsWith('/tutorials') ? 'active' : ''}>
+            <span class="i18n-zh">教程</span>
+            <span class="i18n-en">Tutorials</span>
+          </a>
+          <a href="/categories/" class={pathname.startsWith('/categor') ? 'active' : ''}>
+            <span class="i18n-zh">分类</span>
+            <span class="i18n-en">Categories</span>
+          </a>
+          <a href="/messageboard/" class={pathname.startsWith('/messageboard') ? 'active' : ''}>
+            <span class="i18n-zh">留言板</span>
+            <span class="i18n-en">Guestbook</span>
+          </a>
+          <a href="/search/" class={pathname.startsWith('/search') ? 'active' : ''}>
+            <span class="i18n-zh">搜索</span>
+            <span class="i18n-en">Search</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">
+            <span class="i18n-zh">EN</span>
+            <span class="i18n-en">中文</span>
+          </button>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2011–{new Date().getFullYear()} Lellansin · Stay hungry, stay foolish, stay patient.</span>
+        <div class="footer-links">
+          <a href="/zh/">中文</a>
+          <a href="/en/">English</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/sitemap-index.xml">Sitemap</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('site-theme', next);
+          });
+        }
+
+        const langBtn = document.getElementById('lang-toggle');
+        if (langBtn) {
+          langBtn.addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-ui-lang') === 'en' ? 'en' : 'zh';
+            const next = cur === 'zh' ? 'en' : 'zh';
+            document.documentElement.setAttribute('data-ui-lang', next);
+            localStorage.setItem('site-lang', next);
+            window.__SITE_LANG__ = next;
+            window.dispatchEvent(new CustomEvent('site-lang-change', { detail: { lang: next } }));
+            // If currently on dedicated /zh/ or /en/ landing page, navigate smoothly to the counterpart
+            if (window.location.pathname === '/zh/' && next === 'en') {
+              window.location.href = '/en/';
+            } else if (window.location.pathname === '/en/' && next === 'zh') {
+              window.location.href = '/zh/';
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

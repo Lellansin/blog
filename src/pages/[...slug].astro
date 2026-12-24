@@ -1,0 +1,207 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Comments from '../components/Comments.astro';
+import { SITE, UI, estimateReadingTime, formatDate, slugifyTaxonomy, stripSlashes } from '../lib/i18n';
+import { getAllPages, getAllPosts, getCommentsForPath } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const pages = await getAllPages();
+
+  // Group posts by language for prev/next navigation
+  const postsByLang = {
+    zh: posts.filter((p) => p.data.lang === 'zh'),
+    en: posts.filter((p) => p.data.lang === 'en'),
+  };
+
+  // Map translationKey -> entries
+  const translationMap = new Map<string, CollectionEntry<'posts'>[]>();
+  for (const p of posts) {
+    if (p.data.translationKey) {
+      const arr = translationMap.get(p.data.translationKey) || [];
+      arr.push(p);
+      translationMap.set(p.data.translationKey, arr);
+    }
+  }
+
+  const seen = new Set<string>();
+  const paths: Array<{
+    params: { slug: string };
+    props: {
+      kind: 'post' | 'page';
+      entry: CollectionEntry<'posts'> | CollectionEntry<'pages'>;
+      prevPost?: CollectionEntry<'posts'>;
+      nextPost?: CollectionEntry<'posts'>;
+      translations?: CollectionEntry<'posts'>[];
+    };
+  }> = [];
+
+  for (const post of posts) {
+    const slug = stripSlashes(post.data.permalink);
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
+
+    const langList = postsByLang[post.data.lang];
+    const idx = langList.findIndex((p) => p.id === post.id);
+    const nextPost = idx > 0 ? langList[idx - 1] : undefined;
+    const prevPost = idx >= 0 && idx < langList.length - 1 ? langList[idx + 1] : undefined;
+    const translations = post.data.translationKey
+      ? (translationMap.get(post.data.translationKey) || []).filter((p) => p.id !== post.id)
+      : [];
+
+    paths.push({
+      params: { slug },
+      props: { kind: 'post', entry: post, prevPost, nextPost, translations },
+    });
+  }
+
+  for (const page of pages) {
+    const slug = stripSlashes(page.data.permalink);
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
+    paths.push({
+      params: { slug },
+      props: { kind: 'page', entry: page },
+    });
+  }
+
+  return paths;
+}
+
+const { kind, entry, prevPost, nextPost, translations = [] } = Astro.props;
+const { Content } = await render(entry);
+const lang = entry.data.lang;
+const t = UI[lang];
+const comments = getCommentsForPath(entry.data.permalink);
+const readMin = estimateReadingTime(entry.body || '', lang);
+const canonical = new URL(entry.data.permalink, SITE.url).href;
+
+const alternates = translations.length > 0
+  ? [
+      { hreflang: lang === 'en' ? 'en' : 'zh-Hans', href: canonical },
+      ...translations.map((tr) => ({
+        hreflang: tr.data.lang === 'en' ? 'en' : 'zh-Hans',
+        href: new URL(tr.data.permalink, SITE.url).href,
+      })),
+    ]
+  : [];
+
+const jsonLd =
+  kind === 'post'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: entry.data.title,
+          description: entry.data.description,
+          datePublished: entry.data.date.toISOString(),
+          dateModified: (entry.data.updated ?? entry.data.date).toISOString(),
+          inLanguage: lang === 'en' ? 'en' : 'zh-CN',
+          url: canonical,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+          author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+          keywords: [...entry.data.categories, ...entry.data.tags].join(', '),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: SITE.title[lang], item: SITE.url },
+            { '@type': 'ListItem', position: 2, name: entry.data.title, item: canonical },
+          ],
+        },
+      ]
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: entry.data.title,
+        description: entry.data.description,
+        url: canonical,
+      };
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description || entry.data.title}
+  lang={lang}
+  canonical={canonical}
+  ogType={kind === 'post' ? 'article' : 'website'}
+  publishedTime={entry.data.date.toISOString()}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <article data-pagefind-body data-pagefind-filter={`lang:${lang}`}>
+    <header class="article-header">
+      <h1>{entry.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={entry.data.date.toISOString()}>
+          {formatDate(entry.data.date, lang)}
+        </time>
+        <span>·</span>
+        <span>{t.readingTime(readMin)}</span>
+        <span class={`badge ${lang === 'en' ? 'badge-lang-en' : ''}`}>
+          {lang === 'en' ? 'English' : '中文'}
+        </span>
+        {kind === 'post' && entry.data.categories.map((cat) => (
+          <a class="badge" href={`/category/${encodeURIComponent(slugifyTaxonomy(cat))}/`}>{cat}</a>
+        ))}
+        {kind === 'post' && entry.data.tags.map((tag) => (
+          <a class="badge" href={`/tag/${encodeURIComponent(slugifyTaxonomy(tag))}/`}>#{tag}</a>
+        ))}
+      </div>
+
+      {translations.length > 0 && (
+        <div class="other-lang-banner" style="margin-top:0.9rem;margin-bottom:0;">
+          <span>{t.switchTranslation}</span>
+          <a class="btn" href={translations[0].data.permalink}>
+            {translations[0].data.title}
+          </a>
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {kind === 'post' && (prevPost || nextPost) && (
+      <nav class="post-nav" aria-label="Post navigation">
+        {prevPost ? (
+          <a href={prevPost.data.permalink}>
+            <small>← {t.prevPost}</small>
+            <strong>{prevPost.data.title}</strong>
+          </a>
+        ) : <div />}
+        {nextPost ? (
+          <a href={nextPost.data.permalink} style="text-align:right;">
+            <small>{t.nextPost} →</small>
+            <strong>{nextPost.data.title}</strong>
+          </a>
+        ) : <div />}
+      </nav>
+    )}
+
+    <Comments comments={comments} lang={lang} />
+  </article>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-code-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+          } catch {}
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</BaseLayout>

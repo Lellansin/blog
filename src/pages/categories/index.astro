@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { slugifyTaxonomy } from '../../lib/i18n';
+import { getAllPosts, getCategoryCounts, getTagCounts } from '../../lib/posts';
+
+const posts = await getAllPosts();
+const categories = getCategoryCounts(posts);
+const tags = getTagCounts(posts);
+---
+
+<BaseLayout title="分类与标签 / Categories" description="Browse all categories and tags on Lellansin's blog.">
+  <h1 style="margin:0 0 1.25rem;font-size:1.65rem;">
+    <span class="i18n-zh">分类 ({categories.length})</span>
+    <span class="i18n-en">Categories ({categories.length})</span>
+  </h1>
+  <div class="chip-grid" style="margin-bottom:2.5rem;">
+    {categories.map((c) => (
+      <a class="chip" href={`/category/${encodeURIComponent(slugifyTaxonomy(c.name))}/`}>
+        {c.name} <span>{c.count}</span>
+      </a>
+    ))}
+  </div>
+
+  <h2 class="section-title" style="margin-bottom:1rem;">
+    <span class="i18n-zh">标签 ({tags.length})</span>
+    <span class="i18n-en">Tags ({tags.length})</span>
+  </h2>
+  <div class="chip-grid">
+    {tags.map((t) => (
+      <a class="chip" href={`/tag/${encodeURIComponent(slugifyTaxonomy(t.name))}/`}>
+        #{t.name} <span>{t.count}</span>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

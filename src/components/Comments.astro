@@ -1,0 +1,60 @@
+---
+import type { ArchivedComment } from '../lib/posts';
+import { UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  comments: ArchivedComment[];
+  lang?: Lang;
+}
+
+const { comments, lang = 'zh' } = Astro.props;
+const t = UI[lang];
+
+// Build ordered flat list preserving parent->child grouping
+const byParent = new Map<number, ArchivedComment[]>();
+for (const c of comments) {
+  const key = c.parent || 0;
+  if (!byParent.has(key)) byParent.set(key, []);
+  byParent.get(key)!.push(c);
+}
+
+const ordered: Array<{ comment: ArchivedComment; isReply: boolean }> = [];
+const visited = new Set<number>();
+
+function walk(parentId: number, depth: number) {
+  const children = byParent.get(parentId) || [];
+  for (const child of children) {
+    if (visited.has(child.id)) continue;
+    visited.add(child.id);
+    ordered.push({ comment: child, isReply: depth > 0 });
+    walk(child.id, depth + 1);
+  }
+}
+
+walk(0, 0);
+for (const c of comments) {
+  if (!visited.has(c.id)) {
+    ordered.push({ comment: c, isReply: c.parent > 0 });
+  }
+}
+---
+
+{ordered.length > 0 && (
+  <section class="comments-section" id="comments">
+    <h2 class="section-title">{t.commentsTitle(ordered.length)}</h2>
+    <p style="font-size:0.84rem;color:var(--text-faint);margin:0.35rem 0 0;">
+      {t.commentsArchivedNote}
+    </p>
+    <ul class="comment-list">
+      {ordered.map(({ comment, isReply }) => (
+        <li class={`comment-card ${isReply ? 'is-reply' : ''}`} id={`comment-${comment.id}`}>
+          <div class="comment-head">
+            <span class="comment-author">{comment.author}</span>
+            <span class="comment-date">{comment.date}</span>
+          </div>
+          <div class="comment-body">{comment.content}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -17,6 +17,7 @@ interface Props {
   alternates?: AlternateLink[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   forceUiLang?: Lang;
+  translationUrl?: string;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   alternates = [],
   jsonLd,
   forceUiLang,
+  translationUrl,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${SITE.title[lang]}` : SITE.title[lang];
@@ -170,7 +172,7 @@ const ldPayload = jsonLd ?? defaultJsonLd;
       </div>
     </footer>
 
-    <script is:inline>
+    <script is:inline define:vars={{ translationUrl, pageLang: lang }}>
       (function () {
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
@@ -192,6 +194,12 @@ const ldPayload = jsonLd ?? defaultJsonLd;
             localStorage.setItem('site-lang', next);
             window.__SITE_LANG__ = next;
             window.dispatchEvent(new CustomEvent('site-lang-change', { detail: { lang: next } }));
+
+            // If this article has a translated counterpart in the target language, jump directly to it
+            if (translationUrl && next !== pageLang) {
+              window.location.href = translationUrl;
+              return;
+            }
             // If currently on dedicated /zh/ or /en/ landing page, navigate smoothly to the counterpart
             if (window.location.pathname === '/zh/' && next === 'en') {
               window.location.href = '/en/';

@@ -73,9 +73,17 @@ const { kind, entry, prevPost, nextPost, translations = [] } = Astro.props;
 const { Content } = await render(entry);
 const lang = entry.data.lang;
 const t = UI[lang];
-const comments = getCommentsForPath(entry.data.permalink);
+const primaryComments = getCommentsForPath(entry.data.permalink);
+const fallbackTranslatedComments =
+  primaryComments.length === 0 && translations.length > 0
+    ? getCommentsForPath(translations[0].data.permalink)
+    : [];
+const comments = primaryComments.length > 0 ? primaryComments : fallbackTranslatedComments;
 const readMin = estimateReadingTime(entry.body || '', lang);
 const canonical = new URL(entry.data.permalink, SITE.url).href;
+const translationUrl = translations.length > 0 ? translations[0].data.permalink : undefined;
+const giscusTerm =
+  kind === 'post' && entry.data.translationKey ? `post:${entry.data.translationKey}` : undefined;
 
 const alternates = translations.length > 0
   ? [
@@ -130,6 +138,8 @@ const jsonLd =
   publishedTime={entry.data.date.toISOString()}
   alternates={alternates}
   jsonLd={jsonLd}
+  forceUiLang={translations.length > 0 ? lang : undefined}
+  translationUrl={translationUrl}
 >
   <article data-pagefind-body data-pagefind-filter={`lang:${lang}`}>
     <header class="article-header">
@@ -153,8 +163,12 @@ const jsonLd =
 
       {translations.length > 0 && (
         <div class="other-lang-banner" style="margin-top:0.9rem;margin-bottom:0;">
-          <span>{t.switchTranslation}</span>
-          <a class="btn" href={translations[0].data.permalink}>
+          <span>🌐 {t.switchTranslation}</span>
+          <a
+            class="btn"
+            href={translations[0].data.permalink}
+            data-switch-target-lang={translations[0].data.lang}
+          >
             {translations[0].data.title}
           </a>
         </div>
@@ -186,11 +200,21 @@ const jsonLd =
       comments={comments}
       lang={lang}
       enableGiscus={kind === 'post' || entry.data.permalink === '/messageboard/' || comments.length > 0}
+      giscusTerm={giscusTerm}
     />
   </article>
 
   <script is:inline>
     (function () {
+      document.querySelectorAll('[data-switch-target-lang]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const targetLang = el.getAttribute('data-switch-target-lang');
+          if (targetLang === 'zh' || targetLang === 'en') {
+            localStorage.setItem('site-lang', targetLang);
+          }
+        });
+      });
+
       document.querySelectorAll('.prose pre').forEach((pre) => {
         const btn = document.createElement('button');
         btn.className = 'copy-code-btn';

@@ -4,6 +4,7 @@ description: "The idea behind Claude Skill is not particularly novel. Cursor sta
 date: 2026-01-27T12:00:00+08:00
 permalink: "/2026/01/27/Why-Cursor-Rules-Failed-and-Claude-Skill-Succeeded/"
 lang: "en"
+translationKey: "cursor-rules-vs-claude-skill"
 categories: ["AI"]
 tags: ["AI", "Claude", "Cursor"]
 ---

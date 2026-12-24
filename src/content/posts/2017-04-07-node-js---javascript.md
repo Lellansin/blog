@@ -4,6 +4,7 @@ description: "本文首发于《程序员》杂志 2017 年第 3 期 早期学�
 date: 2017-04-07T23:51:49+08:00
 permalink: "/2017/04/07/在-node-js-中看-javascript-的引用/"
 lang: "zh"
+translationKey: "nodejs-javascript-references"
 categories: ["Javascript", "NodeJS"]
 tags: []
 wpId: 2233

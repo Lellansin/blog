@@ -1,9 +1,10 @@
 ---
-title: "AI is reshaping the front-end value chain: a paradigm shift from code-centric approaches to Agent-oriented engineering date: 2025-03-10 17:26:38 tags: - AI"
-description: "The rise of Artificial Intelligence (AI) has fundamentally transformed front-end development, redefining technical boundaries, skill sets, and valu..."
+title: "AI is reshaping the front-end value chain: a paradigm shift from code-centric approaches to Agent-oriented engineering"
+description: "The rise of Artificial Intelligence (AI) has fundamentally transformed front-end development, redefining technical boundaries, skill sets, and value creation paradigms."
 date: 2025-03-10T17:26:38+08:00
 permalink: "/2025/03/10/AI-is-reshaping-the-front-end-value-chain-a-paradigm-shift-from-code-centric-approaches-to-Agent-oriented-engineering/"
 lang: "en"
+translationKey: "ai-reshaping-frontend-value-chain"
 categories: ["AI"]
 tags: ["AI"]
 ---

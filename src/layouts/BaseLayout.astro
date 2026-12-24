@@ -179,6 +179,7 @@ const ldPayload = jsonLd ?? defaultJsonLd;
             const next = cur === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
             localStorage.setItem('site-theme', next);
+            window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: next } }));
           });
         }
 

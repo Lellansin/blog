@@ -5,9 +5,10 @@ import { UI, type Lang } from '../lib/i18n';
 interface Props {
   comments: ArchivedComment[];
   lang?: Lang;
+  enableGiscus?: boolean;
 }
 
-const { comments, lang = 'zh' } = Astro.props;
+const { comments, lang = 'zh', enableGiscus = true } = Astro.props;
 const t = UI[lang];
 
 // Build ordered flat list preserving parent->child grouping
@@ -39,22 +40,85 @@ for (const c of comments) {
 }
 ---
 
-{ordered.length > 0 && (
+{(ordered.length > 0 || enableGiscus) && (
   <section class="comments-section" id="comments">
-    <h2 class="section-title">{t.commentsTitle(ordered.length)}</h2>
-    <p style="font-size:0.84rem;color:var(--text-faint);margin:0.35rem 0 0;">
-      {t.commentsArchivedNote}
-    </p>
-    <ul class="comment-list">
-      {ordered.map(({ comment, isReply }) => (
-        <li class={`comment-card ${isReply ? 'is-reply' : ''}`} id={`comment-${comment.id}`}>
-          <div class="comment-head">
-            <span class="comment-author">{comment.author}</span>
-            <span class="comment-date">{comment.date}</span>
-          </div>
-          <div class="comment-body">{comment.content}</div>
-        </li>
-      ))}
-    </ul>
+    {enableGiscus && (
+      <div class="giscus-wrapper" style={ordered.length > 0 ? 'margin-bottom:2.25rem;' : ''}>
+        <h2 class="section-title" style="margin-bottom:0.85rem;">
+          <span class="i18n-zh">发表评论</span>
+          <span class="i18n-en">Comments</span>
+        </h2>
+        <div id="giscus-container"></div>
+      </div>
+    )}
+
+    {ordered.length > 0 && (
+      <div class="archived-comments">
+        <h2 class="section-title">{t.commentsTitle(ordered.length)}</h2>
+        <p style="font-size:0.84rem;color:var(--text-faint);margin:0.35rem 0 0;">
+          {t.commentsArchivedNote}
+        </p>
+        <ul class="comment-list">
+          {ordered.map(({ comment, isReply }) => (
+            <li class={`comment-card ${isReply ? 'is-reply' : ''}`} id={`comment-${comment.id}`}>
+              <div class="comment-head">
+                <span class="comment-author">{comment.author}</span>
+                <span class="comment-date">{comment.date}</span>
+              </div>
+              <div class="comment-body">{comment.content}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </section>
+)}
+
+{enableGiscus && (
+  <script is:inline>
+    (function () {
+      const container = document.getElementById('giscus-container');
+      if (!container) return;
+
+      function getGiscusTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+      }
+
+      function getGiscusLang() {
+        return document.documentElement.getAttribute('data-ui-lang') === 'en' ? 'en' : 'zh-CN';
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.setAttribute('data-repo', 'Lellansin/blog');
+      script.setAttribute('data-repo-id', 'R_kgDOWgCQ4A');
+      script.setAttribute('data-category', 'Announcements');
+      script.setAttribute('data-category-id', 'DIC_kwDOWgCQ4M4DOQdL');
+      script.setAttribute('data-mapping', 'pathname');
+      script.setAttribute('data-strict', '0');
+      script.setAttribute('data-reactions-enabled', '1');
+      script.setAttribute('data-emit-metadata', '0');
+      script.setAttribute('data-input-position', 'top');
+      script.setAttribute('data-theme', getGiscusTheme());
+      script.setAttribute('data-lang', getGiscusLang());
+      script.setAttribute('data-loading', 'lazy');
+      container.appendChild(script);
+
+      function sendGiscusMessage(message) {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+
+      window.addEventListener('site-theme-change', () => {
+        sendGiscusMessage({ setConfig: { theme: getGiscusTheme() } });
+      });
+
+      window.addEventListener('site-lang-change', () => {
+        sendGiscusMessage({ setConfig: { lang: getGiscusLang() } });
+      });
+    })();
+  </script>
 )}

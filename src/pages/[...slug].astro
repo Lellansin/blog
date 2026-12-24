@@ -182,7 +182,11 @@ const jsonLd =
       </nav>
     )}
 
-    <Comments comments={comments} lang={lang} />
+    <Comments
+      comments={comments}
+      lang={lang}
+      enableGiscus={kind === 'post' || entry.data.permalink === '/messageboard/' || comments.length > 0}
+    />
   </article>
 
   <script is:inline>

@@ -9,8 +9,8 @@ tags: ["express"]
 wpId: 1725
 ---
 
-使用 redis 存储 session 的好处在于：
-1.多进程间 session 可以共存
+使用 redis 存储 session 的好处在于：<br />
+1.多进程间 session 可以共存<br />
 2.网站重启用 session 依旧还在，测试的时候不用重新登录了
 
 ```javascript

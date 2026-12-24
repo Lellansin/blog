@@ -10,14 +10,14 @@ wpId: 1877
 ---
 
 <ul>
-<li><a href="http://www.lellansin.com/?p=1877#Rectangle">Rectangle</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#绘制空心矩形">绘制空心矩形</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#CreateSolidBrush">CreateSolidBrush</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#绘制实心矩形">绘制实心矩形</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#填充图形列表">填充图形列表</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#CreateHatchBrush">CreateHatchBrush</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#绘制椭圆、圆角矩形、扇形以及切割椭圆实例">绘制椭圆、圆角矩形、扇形以及切割椭圆实例</a></li>
-<li><a href="http://www.lellansin.com/?p=1877#画刷类型列表">画刷类型列表</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#Rectangle">Rectangle</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#绘制空心矩形">绘制空心矩形</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#CreateSolidBrush">CreateSolidBrush</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#绘制实心矩形">绘制实心矩形</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#填充图形列表">填充图形列表</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#CreateHatchBrush">CreateHatchBrush</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#绘制椭圆、圆角矩形、扇形以及切割椭圆实例">绘制椭圆、圆角矩形、扇形以及切割椭圆实例</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/#画刷类型列表">画刷类型列表</a></li>
 </ul>
 
 填充图形（Filled Shape）是指封闭状态的图形，常见有的矩形、多边形、圆形、椭圆等等。而画刷（Brush）与画笔（Pen）不同，画笔是专门用于绘制线条，而画刷则专门用于填充如矩形、椭圆形等填充图形。
@@ -64,7 +64,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/绘制空心矩形.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/绘制空心矩形.jpg" alt="绘制空心矩形" width="400" height="300" class="alignnone size-full wp-image-1878" /></a>
 
 PS:如果没有用 SelectObject 指定画笔的话，会使用默认画笔（样式:soild、宽度:1px、黑色）
@@ -110,7 +110,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/绘制实心矩形.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/绘制实心矩形.jpg" alt="绘制实心矩形" width="400" height="300" class="alignnone size-full wp-image-1879" /></a>
 
 <h1 id="填充图形列表">填充图形列表</h1>
@@ -195,7 +195,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/绘制填充图形.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/绘制填充图形.jpg" alt="绘制填充图形" width="400" height="300" class="alignnone size-full wp-image-1880" /></a>
 
 PS:如果绘制椭圆的时候，设置其区域为正方形，则画出来的就是圆形。扇形也同样如此，画出来的就是圆的扇形。
@@ -216,5 +216,5 @@ PS:如果绘制椭圆的时候，设置其区域为正方形，则画出来的�
 
 <h1><a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi" target="_blank">教程索引</a></h1>
 
-上一讲：<a target="_blank" href="http://www.lellansin.com/?p=1867">Windows GDI 教程（四） 文字与字体</a>
-下一讲：<a target="_blank" href="http://www.lellansin.com/?p=1884">Windows GDI 教程（六） DC与加载位图</a>
+上一讲：<a target="_blank" href="/2014/07/29/windows-gdi-教程（四）-文字与字体/">Windows GDI 教程（四） 文字与字体</a><br />
+下一讲：<a target="_blank" href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/">Windows GDI 教程（六） DC与加载位图</a>

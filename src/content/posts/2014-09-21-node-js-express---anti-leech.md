@@ -9,7 +9,7 @@ tags: []
 wpId: 1961
 ---
 
-原来发了个简单的<a href="http://www.lellansin.com/node-js-express-%E9%98%B2%E7%9B%97%E9%93%BE.html" title="node.js express 防盗链原理" target="_blank">原理</a>。最近抽空把反盗链的模块好好写了一下。
+原来发了个简单的<a href="/2014/03/21/node-js-express-防盗链/" title="node.js express 防盗链原理" target="_blank">原理</a>。最近抽空把反盗链的模块好好写了一下。
 
 <h2>安装</h2>
 
@@ -58,8 +58,8 @@ app.listen(app.get('port'), function() {
 });
 ```
 
-<img src="http://cnode.qiniudn.com/Fhrj4jMzo8Nh1rcqQfJvb0Miu0SQ">
-<img src="http://cnode.qiniudn.com/Fkw8Kju1aRXhsi_NKz-A-Q618wGt">
+<img src="http://cnode.qiniudn.com/Fhrj4jMzo8Nh1rcqQfJvb0Miu0SQ"><br />
+<img src="http://cnode.qiniudn.com/Fkw8Kju1aRXhsi_NKz-A-Q618wGt"><br />
 测试内容：<code>localhost:8004</code> 在白名单之中，而 <code>127.0.0.1:8004</code> 不在白名单中，所以 <code>localhost:8004</code> 下访问正常，而 <code>127.0.0.1:8004</code> 下则被重定向到指定的图片。
 
 额，顺便说一句。。上面两张图片我是直接盗链 cnodejs.org 论坛的。。不知道他们会不会用我的反盗链模块诶。

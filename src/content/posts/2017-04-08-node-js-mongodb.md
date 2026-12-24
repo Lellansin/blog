@@ -33,7 +33,7 @@ mongoClient.connect("mongodb://username:p%40ssword@host:port/dbname", {
 );
 ```
 
-更新 Driver 2.2.25 is a bugfix release and contains the following fixes.
+更新 Driver 2.2.25 is a bugfix release and contains the following fixes.<br />
 2.2.25 2017-03-17
 
 之后的版本已经不需要显示指定 uri_decode_auth: true, 直接 encode 即可。

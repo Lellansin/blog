@@ -17,7 +17,7 @@ sudo apt-get update
 sudo apt-get install ubuntu-sdk
 ```
 
-其过程就是添加一个 SDK Release PPA 的地址，然后更新 apt-get，接着使用 apt-get 来直接安装 ubuntu sdk。
+其过程就是添加一个 SDK Release PPA 的地址，然后更新 apt-get，接着使用 apt-get 来直接安装 ubuntu sdk。<br />
 不过博主直接安装有报错：
 
 ```text

@@ -48,8 +48,8 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 }
 ```
 
-MessageBox 第一个参数是父窗口的句柄，这里没有父窗口就写一个NULL
-第二和第三个参数分别是 消息盒子（MessageBox） 的内容和标题
+MessageBox 第一个参数是父窗口的句柄，这里没有父窗口就写一个NULL<br />
+第二和第三个参数分别是 消息盒子（MessageBox） 的内容和标题<br />
 第四个参数是选项的类型：如 MB_OK 就只有一个【确定】按钮，如果换成 MB_OKCANCEL 则有【确定】和【取消】两个选项，更多类型请直接百度 MessageBox
 
 <h1 id="DialogBox 函数创建窗口">DialogBox 函数创建窗口</h1>
@@ -194,5 +194,5 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 }
 ```
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-sdk" target="_blank">文章索引</a>、<a href="http://pan.baidu.com/share/link?shareid=3896970156&amp;uk=941304789" target="_blank">百度网盘</a>
-下一讲：<a href="http://www.lellansin.com/?p=1280">Windows SDK 教程（二）简单的计算器</a>
+<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-sdk" target="_blank">文章索引</a>、<a href="http://pan.baidu.com/share/link?shareid=3896970156&amp;uk=941304789" target="_blank">百度网盘</a><br />
+下一讲：<a href="/2013/08/09/windows-sdk-教程（二）简单的计算器/">Windows SDK 教程（二）简单的计算器</a>

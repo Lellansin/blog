@@ -19,8 +19,8 @@ $ (sudo) npm install canvas
 
 <h1>Windows</h1>
 
-1.安装 python (2.7推荐) C:python27 加入 Path
-2.安装 visual studio 2010 (Visual C++ 2010 Express也可以)
+1.安装 python (2.7推荐) C:python27 加入 Path<br />
+2.安装 visual studio 2010 (Visual C++ 2010 Express也可以)<br />
 3.下载 GTK 图形包(<a href="http://www.filewatcher.com/m/gtk+-bundle_2.24.10-20120208_win32.zip.24700662-0.html" target="_blank" rel="nofollow">Ftp地址</a>), 解压缩到 C:GTK, 并将 C:GTKbin 加入 path
 
 若显示Unable to load shared library 则可能是 GTKbin 目录未在PATH路径中,添加上即可.

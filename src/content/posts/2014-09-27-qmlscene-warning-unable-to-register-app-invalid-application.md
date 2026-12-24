@@ -27,8 +27,8 @@ unity::action::ActionManager::ActionManager(QObject*):
 $ APP_ID=hello /usr/bin/qmlscene hello.qml
 ```
 
-如果是使用 ubuntu sdk 这个 IDE 编写的时候 Ctrl + R 运行报错。
-请找到 Ubuntu SDK （其实就是定制版的 Qt Creator） 左侧的 【Projects】接着请找到Desktop下，Build旁边的 【Run】，然后在出来的界面中找到下方的 Rune Environment 下点击【Details】点添加，跟加 windows 的环境变量一样，加上一个 APP_ID 然后 value 比如项目名 hello 。
+如果是使用 ubuntu sdk 这个 IDE 编写的时候 Ctrl + R 运行报错。<br />
+请找到 Ubuntu SDK （其实就是定制版的 Qt Creator） 左侧的 【Projects】接着请找到Desktop下，Build旁边的 【Run】，然后在出来的界面中找到下方的 Rune Environment 下点击【Details】点添加，跟加 windows 的环境变量一样，加上一个 APP_ID 然后 value 比如项目名 hello 。<br />
 然后再来 Ctrl+R 就不会出现这个错误了。
 
 另外 .desktop 文件中的 Exec 参数修改是不影响 Ubuntu sdk 运行的，那个文件中指明的是打包之后告诉你的 ubuntu 桌面如何运行的一个配置。

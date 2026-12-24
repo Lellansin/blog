@@ -71,7 +71,7 @@ HANDLE WINAPI CreateThread(
 
 <h2>返回值</h2>
 
-如果函数执行成功, 那么返回值是新线程的句柄。
+如果函数执行成功, 那么返回值是新线程的句柄。<br />
 如果函数执行失败,那么返回值是NULL。想要获得 更多的错误信息, 请使用 GetLastError。
 
 注意 CreateThread 这个函数在 lpStartAddress 指向一个数据，一段代码的地址，甚至一个不可读的地址时都可能成功（这是线程注入的基础吗，博主吐槽道）。如果线程执行时，过程指向的地址是无效的, 意味着异常产生, 与此同时线程会被终止，并返回一个错误码给主管它的进程。
@@ -502,5 +502,5 @@ void gotoxy(int x,int y)
 
 源代码地址：<a target="_blank" href="http://pan.baidu.com/share/link?shareid=489234482&amp;uk=941304789" rel="nofollow">snake.zip</a>
 
-上一讲：<a href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E5%9B%9B%EF%BC%89-%E8%BF%9B%E7%A8%8B%E7%BC%96%E7%A8%8B.html" title="windows 编程之路（四） 进程编程">Windows API 教程（四） 进程编程</a>
-下一讲：<a target="_blank" href="http://www.lellansin.com/?p=1269">Windows API 教程（六） 动态链接库</a>
+上一讲：<a href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E5%9B%9B%EF%BC%89-%E8%BF%9B%E7%A8%8B%E7%BC%96%E7%A8%8B.html" title="windows 编程之路（四） 进程编程">Windows API 教程（四） 进程编程</a><br />
+下一讲：<a target="_blank" href="/2013/08/05/windows-api-教程（六）-动态链接库/">Windows API 教程（六） 动态链接库</a>

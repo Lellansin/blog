@@ -276,7 +276,7 @@ PS: 该属性在 windows 的家庭版、家庭高级版、Starter或者ARM版本
 
 <font color="blue">hTemplateFile</font> <font color="grey">输入参数（可选）</font>
 
-当存取权限包括 <font color="purple">GENERIC_WRITE</font> 时，可以设置为一个模板
+当存取权限包括 <font color="purple">GENERIC_WRITE</font> 时，可以设置为一个模板<br />
 文件的句柄。一般情况下，可设置为 <font color="purple">NULL</font>，表示不使用模板文件。
 
 <h2>返回值</h2>
@@ -333,12 +333,12 @@ void help()
 }
 ```
 
-编写好了之后，注意只需要生成即可<font color="blue">(快捷键F7,不用F5打开运行)</font>，生成之后就可以在debug目录下找到exe文件。这个时候我们打开cmd，切换到项目的Debug目录下（cmd基础操作见<a href="http://www.lellansin.com/cmd%E5%BA%94%E7%94%A8%E5%9F%BA%E7%A1%80-%E6%89%AB%E7%9B%B2%E6%95%99%E7%A8%8B.html" title="CMD 教程">《CMD扫盲教程》</a>）调用我们刚刚写的程序：
+编写好了之后，注意只需要生成即可<font color="blue">(快捷键F7,不用F5打开运行)</font>，生成之后就可以在debug目录下找到exe文件。这个时候我们打开cmd，切换到项目的Debug目录下（cmd基础操作见<a href="/2012/12/15/cmd应用基础-扫盲教程/" title="CMD 教程">《CMD扫盲教程》</a>）调用我们刚刚写的程序：
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/04/touch.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/04/touch.jpg" alt="" title="touch" width="681" height="744" class="alignnone size-full wp-image-683" /></a>
 
-可以看到调用程序很简单的就建立了三个txt文件，注意参数也是可以加路径的哦，例如 touch F:1.txt也是可以的。
-那么，接下来我们就可以在某个地方建个专用文件夹来存放自己写的多个函数，例如 F:/mytools 目录，然后把刚刚的touch.exe复制到这个目录下，接着将 F:/mytools 添加到环境变量（<a href="http://www.lellansin.com/cmd-%E8%AE%BE%E7%BD%AEpath%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F.html" title="cmd 设置PATH环境变量" target="_blank">cmd 设置PATH环境变量</a>）。 以后 cmd 中就可以随时随地的用自己写的这些程序了。（博主是准备带大家写一系列的工具集）
+可以看到调用程序很简单的就建立了三个txt文件，注意参数也是可以加路径的哦，例如 touch F:1.txt也是可以的。<br />
+那么，接下来我们就可以在某个地方建个专用文件夹来存放自己写的多个函数，例如 F:/mytools 目录，然后把刚刚的touch.exe复制到这个目录下，接着将 F:/mytools 添加到环境变量（<a href="/2013/04/24/cmd-设置path环境变量/" title="cmd 设置PATH环境变量" target="_blank">cmd 设置PATH环境变量</a>）。 以后 cmd 中就可以随时随地的用自己写的这些程序了。（博主是准备带大家写一系列的工具集）
 
 <h1>DeleteFile</h1>
 
@@ -908,7 +908,7 @@ rm      Snake   strcoll strxfrm Study   Test    touch	ScanPort
 
 3.通配符的问题，比如 rm 和 ls 这样的命令可以考虑添加 rm *.txt -f (强制删除所有txt文件) 还有 ls *.txt （列举所有txt文件） 这样方便的通配符（“*”号匹配任意字符）的情况来删除。
 
-4.ls 命令不能区别文件和文件夹(可以给文件夹改个颜色：使用<a rel="nofollow" target="_blank" href="http://www.lellansin.com/c%E8%AF%AD%E8%A8%80-%E8%AE%BE%E7%BD%AE%E6%8E%A7%E5%88%B6%E5%8F%B0%E5%AD%97%E4%BD%93%E9%A2%9C%E8%89%B2-setconsoletextattribute.html" title="设置文字颜色">SetConsoleTextAttribute</a>函数)，还可以加个 "-l" 参数来将列表竖起来看，可以加个 "-a" 将一些特出的隐藏文件都显示出来。
+4.ls 命令不能区别文件和文件夹(可以给文件夹改个颜色：使用<a rel="nofollow" target="_blank" href="/2013/04/26/c语言-设置控制台字体颜色-setconsoletextattribute/" title="设置文字颜色">SetConsoleTextAttribute</a>函数)，还可以加个 "-l" 参数来将列表竖起来看，可以加个 "-a" 将一些特出的隐藏文件都显示出来。
 
 这些都是可以改进的地方。读者可以自行尝试着来改进这些程序。相信有的读者也应该发现了，博主这里是在windows平台下实现linux下的一些常见命令^_^~ 嘛，算是一个系列吧，以后也会把这些改进之后的程序源码公开到网上。
 
@@ -922,5 +922,5 @@ rm      Snake   strcoll strxfrm Study   Test    touch	ScanPort
 
 至于后来即将研究的进程、线程等，重点也是理解其编程的思想，因为最复杂的部分都已经被封装好了，我们只需要去调用API，学会如何使用罢了。
 
-上一讲：<a href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e4%ba%8c%ef%bc%89-%e5%8f%a5%e6%9f%84%e4%b8%8e%e5%86%85%e6%a0%b8.html" title="windows 编程之路（二） 句柄与内核">windows 编程之路（二） 句柄与内核</a>
-下一讲：<a href="http://www.lellansin.com/?p=730" title="windows 编程之路（四） 进程编程">windows 编程之路（四） 进程编程</a>
+上一讲：<a href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e4%ba%8c%ef%bc%89-%e5%8f%a5%e6%9f%84%e4%b8%8e%e5%86%85%e6%a0%b8.html" title="windows 编程之路（二） 句柄与内核">windows 编程之路（二） 句柄与内核</a><br />
+下一讲：<a href="/2013/04/28/windows-api教程（四）-进程编程/" title="windows 编程之路（四） 进程编程">windows 编程之路（四） 进程编程</a>

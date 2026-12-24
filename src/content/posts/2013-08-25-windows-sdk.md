@@ -12,18 +12,18 @@ wpId: 1351
 <h1>茵蒂克丝</h1>
 
 <ul>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#1">资源编辑器一些小細節</a><ul>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#2">如何指定窗口標題</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#3">如何設置窗口出現的位置</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#4">如何添加圖片</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#5">如何設置菜單</a></li></ul>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#1">资源编辑器一些小細節</a><ul>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#2">如何指定窗口標題</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#3">如何設置窗口出現的位置</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#4">如何添加圖片</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#5">如何設置菜單</a></li></ul>
 </li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#7">动态创建控件</a><ul>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#8">动态创建窗口</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#9">动态创建BUTTON</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#10">处理动态 BUTTON 的点击</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#11">动态创建 EDIT</a></li>
-<li><a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html#12">获取动态 EDIT 中的文字并显示</a></li></ul>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#7">动态创建控件</a><ul>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#8">动态创建窗口</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#9">动态创建BUTTON</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#10">处理动态 BUTTON 的点击</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#11">动态创建 EDIT</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/#12">获取动态 EDIT 中的文字并显示</a></li></ul>
 </li>
 </ul>
 
@@ -390,6 +390,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,LPSTR lpCmdLine,
 }
 ```
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-sdk" target="_blank">文章索引</a>、<a href="http://pan.baidu.com/share/link?shareid=3896970156&amp;uk=941304789" target="_blank">百度网盘</a>
-上一讲：<a href="http://www.lellansin.com/?p=1280">Windows SDK 教程（二）简单的计算器</a>
-下一讲：<a href="http://www.lellansin.com/?p=1389">Windows SDK 教程（四）记事本与 SendMessage</a>
+<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-sdk" target="_blank">文章索引</a>、<a href="http://pan.baidu.com/share/link?shareid=3896970156&amp;uk=941304789" target="_blank">百度网盘</a><br />
+上一讲：<a href="/2013/08/09/windows-sdk-教程（二）简单的计算器/">Windows SDK 教程（二）简单的计算器</a><br />
+下一讲：<a href="/2013/10/11/windows-sdk-教程（四）-记事本与sendmessage/">Windows SDK 教程（四）记事本与 SendMessage</a>

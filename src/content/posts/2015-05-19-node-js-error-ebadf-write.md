@@ -21,7 +21,7 @@ Error: EBADF, write
 
 WTF?! fs.js: 77? 这是要我去看内核源代码？好在项目还不大，拆拆更健康。花了半天的时间之后大概是清楚了。
 
-首先是 Error 的名字 <font color="violet">EBADF</font> 其意义是 <font color="blue">bad file descriptor</font> 错误的文件描述符。
+首先是 Error 的名字 <font color="violet">EBADF</font> 其意义是 <font color="blue">bad file descriptor</font> 错误的文件描述符。<br />
 而 <font color="violet">Error: EBADF</font>, <font color="orange">write</font> 表示往错误的文件描述符里面写数据了。
 
 出现这个BUG的场景简而言之，是有一个 .on('data') 事件拿到数据往 fd 里面写，这个时候某个操作抛了 error 我在处理error 的时候 <font color="blue">close</font> 了这个 fd，而另外一边去还在触发 data 事件想往这个（已经被我 <font color="blue">close</font> 的）fd里面写数据。如下：

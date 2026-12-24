@@ -12,25 +12,25 @@ wpId: 1305
 <h1>茵蒂克丝</h1>
 
 <ul>
-<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#1">如何创建一个窗口</a>
+<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#1">如何创建一个窗口</a>
 	<ul>
-	<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#2">手动创建窗口的流程</a></li>
-	<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#3">实际代码</a></li>
+	<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#2">手动创建窗口的流程</a></li>
+	<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#3">实际代码</a></li>
 	</ul>
 </li>
-<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#4">安装钩子 (Install hook)</a>
+<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#4">安装钩子 (Install hook)</a>
 	<ul>
-	<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#5">钩子简介</a></li>
-	<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#6">SetWindowsHookEx 函数</a></li>
+	<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#5">钩子简介</a></li>
+	<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#6">SetWindowsHookEx 函数</a></li>
 	</ul>
 </li>
-<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#7">设置监听【键盘】消息</a></li>
-<li><a href="http://www.lellansin.com/windows-api-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%83%ef%bc%89-hook-%e9%92%a9%e5%ad%90%e7%9b%91%e5%90%ac%ef%bc%88%e7%bc%96%e5%86%99%e4%b8%ad%ef%bc%89.html#8">设置监听【鼠标】消息</a></li>
+<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#7">设置监听【键盘】消息</a></li>
+<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/#8">设置监听【鼠标】消息</a></li>
 </ul>
 
 <h1 id="1">如何创建一个窗口</h1>
 
-另外一个再录的 <a target="_blank" href="http://www.lellansin.com/windows-sdk-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%80%ef%bc%89%e5%88%9b%e5%bb%ba%e7%ae%80%e5%8d%95%e7%9a%84dialog%e7%aa%97%e5%8f%a3.html">Windows SDK教程</a> 里面有讲到快捷创建窗口的方式，不过这样的话要分好几个文件，感觉有点混所以这里就用原始的方式创建一个窗口。
+另外一个再录的 <a target="_blank" href="/2013/08/03/windows-sdk-教程（一）创建简单的dialog窗口/">Windows SDK教程</a> 里面有讲到快捷创建窗口的方式，不过这样的话要分好几个文件，感觉有点混所以这里就用原始的方式创建一个窗口。
 
 那么，为什么讲到 hook（钩子）的时候要去创建窗口呢？其实这个问题说起来也不复杂，简单点说，按博主这样写不用写DLL也不用资源文件，实际上是把问题简化了一些。通常 hook 是用来监听自己窗口上的键盘和鼠标输入的，监听全局的通常是设置一些全局的热键（如QQ的 Ctrl+Alt+Z 调出QQ窗口），这些常见的功能也都是要依托窗口才能存在。所以我们先来简单说下手动建立一个窗口的流程。
 
@@ -45,7 +45,7 @@ wpId: 1305
 
 <h2 id="3">实际代码</h2>
 
-这里不会详细讲这个，有感兴趣的可以去追博主的 <a target="_blank" href="http://www.lellansin.com/windows-sdk-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%80%ef%bc%89%e5%88%9b%e5%bb%ba%e7%ae%80%e5%8d%95%e7%9a%84dialog%e7%aa%97%e5%8f%a3.html">SDK教程</a> 或者去搜 杨中科的《C语言也能干大事》
+这里不会详细讲这个，有感兴趣的可以去追博主的 <a target="_blank" href="/2013/08/03/windows-sdk-教程（一）创建简单的dialog窗口/">SDK教程</a> 或者去搜 杨中科的《C语言也能干大事》
 
 ```c
 #include <windows.h>
@@ -139,8 +139,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 窗口建好了之后就要开始转到我们的正题了，首先我们需要明确的是，这个钩子（hook）到底是什么，那么博主这里也不做太书面的解释留下几个链接：
 
-<a target="_blank" href="http://baike.baidu.com/view/107096.htm#2">百度百科：hook</a>
-<a target="_blank" href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms632589(v=vs.85).aspx">MSDN: Hooks</a>
+<a target="_blank" href="http://baike.baidu.com/view/107096.htm#2">百度百科：hook</a><br />
+<a target="_blank" href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms632589(v=vs.85).aspx">MSDN: Hooks</a><br />
 <a target="_blank" href="http://www.cnblogs.com/BlueTzar/archive/2008/04/21/1164094.html">博客园: Beginning HOOK</a>
 
 各位可以多多参考，那么博主说下自己的理解：
@@ -164,7 +164,7 @@ HHOOK WINAPI SetWindowsHookEx(
 
 钩子类型有很多种，本页中留的大部分链接上都有讲到这里就不废话了，关于 hMod（当前实例句柄）和 dwThreadId（线程ID）之间的一些小九九博主这里也不多说，各位可以到下方的链接中去看看，博主这里就举一个容易实现的实例。
 
-<a target="_blank" href="http://baike.baidu.com/view/1208620.htm">百度百科: SetWindowsHookEx</a>
+<a target="_blank" href="http://baike.baidu.com/view/1208620.htm">百度百科: SetWindowsHookEx</a><br />
 <a target="_blank" href="http://msdn.microsoft.com/query/dev10.query?appId=Dev10IDEF1&amp;l=ZH-CN&amp;k=k(%22WINUSER%2fSETWINDOWSHOOKEX%22);k(SETWINDOWSHOOKEX);k(DevLang-%22C%2B%2B%22);k(TargetOS-WINDOWS)&amp;rd=true">MSDN: SetWindowsHookEx</a>
 
 <h1 id="7">设置监听【键盘】消息</h1>
@@ -543,5 +543,5 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/08/MouseHook.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/08/MouseHook.jpg" alt="MouseHook" width="314" height="144" class="alignnone size-full wp-image-1334" /></a>
 
-上一讲：<a target="_blank" href="http://www.lellansin.com/?p=1269"> Windows API 教程（六） 动态链接库</a>
-下一讲：<a target="_blank" href="http://www.lellansin.com/?p=1322"> Windows API 教程（八） 注册快捷键</a>
+上一讲：<a target="_blank" href="/2013/08/05/windows-api-教程（六）-动态链接库/"> Windows API 教程（六） 动态链接库</a><br />
+下一讲：<a target="_blank" href="/2013/08/20/windows-api-教程（八）-注册快捷键/"> Windows API 教程（八） 注册快捷键</a>

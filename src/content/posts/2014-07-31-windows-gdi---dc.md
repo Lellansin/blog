@@ -10,13 +10,13 @@ wpId: 1884
 ---
 
 <ul>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#1">BeginPaint 与 GetDC</a></li>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#2">CreatCompatibleDC</a></li>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#3">加载BMP位图实例</a></li>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#4">为什么要用 HBitMap 去 LoadImage，而不是直接用 DC 去 Load？</a></li>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#5">为什么要用 LoadImage 到 HBitMap，然后让 mdc 去 select，然后再让 mdc 复制到 hdc？</a></li>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#6">为什么不直接让 hdc 直接去 select 图片的 HBitMap？</a></li>
-<li><a href="http://www.lellansin.com/windows-gdi-教程（六）-dc与加载位图.html#7">修改图片之后再显现的实例</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#1">BeginPaint 与 GetDC</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#2">CreatCompatibleDC</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#3">加载BMP位图实例</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#4">为什么要用 HBitMap 去 LoadImage，而不是直接用 DC 去 Load？</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#5">为什么要用 LoadImage 到 HBitMap，然后让 mdc 去 select，然后再让 mdc 复制到 hdc？</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#6">为什么不直接让 hdc 直接去 select 图片的 HBitMap？</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/#7">修改图片之后再显现的实例</a></li>
 </ul>
 
 为了能够理清楚一些常见的 DC ，这里请让博主在介绍一下几种 DC 的获得方式：
@@ -102,7 +102,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/加载BMP图片.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/加载BMP图片.jpg" alt="加载BMP图片" width="400" height="300" class="alignnone size-full wp-image-1885" /></a>
 
 <strong>如何理解上述代码</strong>
@@ -110,7 +110,7 @@ void Paint(HWND hwnd)
 对于初学者很容易对上述代码迷惑。常见的几个问题列举：
 
 <h1 id="4">为什么要用 HBitMap 去 LoadImage，而不是直接用 DC 去 Load？</h1>
-按照博主的思路来描述一下这个问题吧，画图可以简单的分成三个部分，分别是：
+按照博主的思路来描述一下这个问题吧，画图可以简单的分成三个部分，分别是：<br />
 <font color="orange">载体</font>（如白纸、油画画板）、<font color="orange">工具</font>（如2B铅笔、马克笔）、<font color="orange">颜料</font>。
 
 对应到GDI程序中，使用画笔可以看成：<font color="orange">载体</font>（DC）、<font color="orange">工具</font>（画笔 HPEN）、<font color="orange">颜料</font>（<font color="blue">CreatePen</font> 函数中传入）。
@@ -133,9 +133,9 @@ void Paint(HWND hwnd)
 
 <h1 id="5">为什么要用 LoadImage 到 HBitMap，然后让 mdc 去 select，然后再让 mdc 复制到 hdc？</h1>
 
-如果C语言基础学的好的话，那么这个问题也可以用一个很简单的角度去看待：
-1.申请缓存空间
-2.加载数据到缓存
+如果C语言基础学的好的话，那么这个问题也可以用一个很简单的角度去看待：<br />
+1.申请缓存空间<br />
+2.加载数据到缓存<br />
 3.输出数据（将缓存中的数据写入到目标内存）
 
 以基础的C语言代码为例，假设是“输出用户输入的一个整数”，那么C语言代码如下：
@@ -177,9 +177,9 @@ void Paint(HWND hwnd)
 }
 ```
 
-这代码也就是看起来长了一点，没什么大不了的，本质上还是基础的程序逻辑。区别仅仅在于：
-1.缓存的空间从 <font color="blue">int</font> 换成了 <font color="blue">HDC</font>。
-2.加载数据的方法从使用 <font color="blue">scanf</font> 换成了 <font color="blue">LoadImage</font> 和 <font color="blue">SelectObject</font>。
+这代码也就是看起来长了一点，没什么大不了的，本质上还是基础的程序逻辑。区别仅仅在于：<br />
+1.缓存的空间从 <font color="blue">int</font> 换成了 <font color="blue">HDC</font>。<br />
+2.加载数据的方法从使用 <font color="blue">scanf</font> 换成了 <font color="blue">LoadImage</font> 和 <font color="blue">SelectObject</font>。<br />
 3.输出数据的对象从 <font color="blue">int</font>类型的<font color="violet">num</font> 写入到显存，换成了 <font color="blue">HDC</font>类型的<font color="violet">mdc</font> 写入到 <font color="blue">hdc</font>；输出数据的方法从 <font color="blue">printf</font> 换成了 <font color="blue">BitBlt</font>。
 
 PS:引用博主一句 <del>装逼</del> 的话来总结一下上面的对比：<font color="red">“程序做并且只在做两件事，一、读数据，二、写数据”</font>
@@ -243,7 +243,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/修改缓存DC.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/修改缓存DC.jpg" alt="修改缓存DC" width="400" height="300" class="alignnone size-full wp-image-1886" /></a>
 
 <h1><a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi" target="_blank">教程索引</a></h1>

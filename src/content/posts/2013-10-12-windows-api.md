@@ -48,10 +48,10 @@ IP 是英文 Internet Protocol （网络之间互连的协议）的缩写，也�
 
 所谓IP地址就是给每个遵循tcp/ip协议连接在Internet上的主机分配的一个32bit地址。按照TCP/IP协议规定，IP地址用二进制来表示，每个IP地址长32bit，比特换算成字节，就是4个字节。为了方便人们的使用，IP地址经常被写成十进制的形式，中间使用符号 “.” 分开不同的字节，如：192.168.1.1。在因特网中，主机的标识便是它ip地址。
 
-常见的获取服务器ip的方法是使用系统自带的ping命令。例，打开cmd输入：
+常见的获取服务器ip的方法是使用系统自带的ping命令。例，打开cmd输入：<br />
 ping www.baidu.com
 
-输出：
+输出：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2013/10/ping_baidu.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/10/ping_baidu.jpg" alt="ping_baidu" width="821" height="446" class="alignnone size-full wp-image-1417" /></a>
 
 其中的 115.239.210.27 就是baidu服务器的地址了  
@@ -104,10 +104,10 @@ __out LPWSADATA lpWSAData
 ```
 
  
-参数一 <font color="blue">wVersionRequested</font>
+参数一 <font color="blue">wVersionRequested</font><br />
 Socket程序库的版本，一般使用MAKEWORD(2,2)宏生成。
  
-参数二 <font color="blue">lpWSAData</font>
+参数二 <font color="blue">lpWSAData</font><br />
 输出参数，指向 WSADATA 结构的指针，用于返回Socket库初始化的信息。
  
 返回值 用来判断程序是否成功加载 
@@ -129,13 +129,13 @@ __in int protocol
 ```
 
  
-参数一 <font color="blue">af</font>
+参数一 <font color="blue">af</font><br />
 address family的缩写，制定该Socket使用哪一种类型的网络地址。可以是IPv4（<font color="violet">AF_INET</font>），也可以是IPv6（<font color="violet">AF_INET6</font>）、蓝牙（<font color="violet">AF_BTM</font>）、NetBios（<font color="violet">AF_NETBIOS</font>）等。
  
-参数二 <font color="blue">type</font>
+参数二 <font color="blue">type</font><br />
 设置传输类型，常见类型有 <font color="violet">SOCK_STREAM</font>、 <font color="violet">SOCK_DGRAM</font>、 <font color="violet">SOCK_RAM</font>、 <font color="violet">SOCK_SEQPACKET</font> 等。<font color="violet">SOCK_STREAM</font> 类型是基于连接的（TCP），所收的数据时数据流形式的，传输层的数据包已经经过处理。<font color="violet">SOCK_DGRAM</font>是基于报文（UDP）。如果制定为<font color="violet">SOCK_RAM</font>，那么可以建立原始套接字，所收到的数据是以数据包（包括包头）的形式存在的。
  
-参数三 <font color="blue">protocol</font>
+参数三 <font color="blue">protocol</font><br />
 设置传输协议，常用的协议为 <font color="violet">IPPROTO_TCP</font> 和 <font color="violet">IPPROTO_UDP</font>。
 
 <h2 id="colsesocket">colsesocket() 函数</h2>
@@ -151,7 +151,7 @@ int WSAAPI closesocket(
 ```
 
  
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
     指定要关闭的socket
 
 <h2 id="sockaddr_and_sockaddr_in"><font color="blue">sockaddr</font> 和 <font color="blue">sockaddr_in</font> 结构体</h2>
@@ -200,13 +200,13 @@ __in int namelen
 ```
 
  
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
 要绑定的socket
  
-参数二 <font color="blue">name</font>
+参数二 <font color="blue">name</font><br />
 要绑定的网络地址结构体
  
-参数三 <font color="blue">namelen</font>
+参数三 <font color="blue">namelen</font><br />
 name参数所指向的结构体的大小
 
 <h2 id="listen">listen() 函数</h2>
@@ -220,10 +220,10 @@ __in int backlog
 );
 ```
 
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
 绑定的socket
 
-参数二 <font color="blue">backlog</font>
+参数二 <font color="blue">backlog</font><br />
 指定最大的连接数
 
 <h2 id="accept">accept() 函数</h2>
@@ -238,17 +238,17 @@ __inout_opt int FAR * addrlen
 );
 ```
 
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
 正在监听的socket，该 socket 使用 listen() 设置。
 
-参数二 <font color="blue">addr (可选)</font>
+参数二 <font color="blue">addr (可选)</font><br />
 指针，指向一缓冲区，其中接收为通讯层所知的连接实体的地址。Addr参数的实际格式由套接口创建时所产生的地址族确定。
 
-参数三 <font color="blue">addrlen (可选)</font>
+参数三 <font color="blue">addrlen (可选)</font><br />
 指针，指向存有addr地址长度的整形数。
 
-返回：
-成功:非负描述字
+返回：<br />
+成功:非负描述字<br />
 失败:-1
 
 accept 默认会阻塞进程，直到有客户端建立连接后返回，它返回的是连接用的 socket 。如果 accept 成功返回，则服务器与客户已经正确建立连接了，此时服务器通过 accept 返回的 socket 来完成与客户的通信。
@@ -265,13 +265,13 @@ __in int namelen
 );
 ```
 
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
 由 <font color="blue">socket</font> 函数建立的套接字。
  
-参数二 <font color="blue">name</font>
+参数二 <font color="blue">name</font><br />
 指向sockaddr结构体指针，包括了所要连接的服务端的地址和端口等。
  
-参数三 <font color="blue">namelen</font>
+参数三 <font color="blue">namelen</font><br />
 sockaddr结构的长度
 
 <h2 id="send">send() 函数</h2>
@@ -287,16 +287,16 @@ __in int flags
 );
 ```
 
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
 指定发送端socket描述符。
 
-参数二 <font color="blue">*buf</font>
+参数二 <font color="blue">*buf</font><br />
 指明存放要发送的数据的缓冲区。
 
-参数三 <font color="blue">len</font>
+参数三 <font color="blue">len</font><br />
 指明实际要发送的数据的字节数。
 
-参数四 <font color="blue">flags</font>
+参数四 <font color="blue">flags</font><br />
 指明发送的方法，常见宏<font color="violet">MSG_DONTROUTE</font>、<font color="violet">MSG_OOB</font>等，一般置0。
 
 将*buf指向的字符串发送至客户端
@@ -314,17 +314,17 @@ __in int flags
 );
 ```
 
-参数一 <font color="blue">s</font>
+参数一 <font color="blue">s</font><br />
 指定接收端socket描述符；
 
-参数二 <font color="blue">*buf</font>
+参数二 <font color="blue">*buf</font><br />
 指明一个缓冲区，该缓冲区用来存放recv函数接收到的数据；
 
-参数三 <font color="blue">len </font>
+参数三 <font color="blue">len </font><br />
 指明buf的长度；
 
-参数四 <font color="blue">flags</font>
-指明接收的方法，常见宏 <font color="violet">MSG_DONTROUTE</font>、 <font color="violet">MSG_OOB</font> 等，一般置0。
+参数四 <font color="blue">flags</font><br />
+指明接收的方法，常见宏 <font color="violet">MSG_DONTROUTE</font>、 <font color="violet">MSG_OOB</font> 等，一般置0。<br />
 获取到客户端返回的字符串并将其写入到buf中
 
 <h1 id="socket_example">简单的 socket 通信示例</h1>
@@ -483,7 +483,7 @@ void main()
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/10/tcp_client_test.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/10/tcp_client_test.jpg" alt="tcp_client_test" width="739" height="538" class="alignnone size-full wp-image-1419" /></a>
 
-<h1>客户端与服务端更多通信，例子：<a href="http://www.lellansin.com/%E6%9C%A8%E9%A9%AC%EF%BC%8C%E4%BD%A0%E5%A5%BD%EF%BC%81%EF%BC%88%E4%BA%8C%EF%BC%89%E6%9C%80%E7%AE%80%E5%8D%95%E7%9A%84%E6%9C%A8%E9%A9%AC.html" target="_blank">《木马，你好！（二）最简单的木马》</a></h1>
+<h1>客户端与服务端更多通信，例子：<a href="/2013/10/13/木马，你好！（二）最简单的木马/" target="_blank">《木马，你好！（二）最简单的木马》</a></h1>
 
 <h1 id="简单的端口扫描程序">简单的端口扫描程序</h1>
 
@@ -680,6 +680,6 @@ void Help()
 <li><font color="blue">WSAUnhookBlockingHook</font> 恢复原始的阻塞钩子</li>
 <li><font color="blue">WSACancelAsyncRequest</font> 取消一个未完成的 WSAAsyncGetXByY 函数的实例</li>
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank">文章索引</a>
-上一讲：<a target="_blank" href="http://www.lellansin.com/?p=1322"> Windows API 教程（八） 注册快捷键</a>
-下一讲：<a target="_blank" href="http://www.lellansin.com/?p=1811"> Windows API 教程（十） 注册表操作</a>
+<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank">文章索引</a><br />
+上一讲：<a target="_blank" href="/2013/08/20/windows-api-教程（八）-注册快捷键/"> Windows API 教程（八） 注册快捷键</a><br />
+下一讲：<a target="_blank" href="/2014/07/28/windows-api-教程（十）-注册表操作/"> Windows API 教程（十） 注册表操作</a>

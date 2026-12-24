@@ -25,5 +25,5 @@ wpId: 907
 
 项目菜单右键-&gt;属性-&gt;输出文件名 框中为新的输出目录。
 
-输出目录默认为：$(SolutionDir)$(Configuration)
+输出目录默认为：$(SolutionDir)$(Configuration)<br />
 可以通过编辑查看默认的宏

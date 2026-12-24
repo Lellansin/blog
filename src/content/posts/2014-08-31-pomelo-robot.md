@@ -21,9 +21,9 @@ npm install pomelo-robot
 安装需要有 visual studio 2010 安装（vc 2010 也可以），总之能编译 pomelo 的环境是绝对可以的。
 
 <h1>使用</h1>
-官方的 wiki 中提供基本的写法参考，地址见 <a href="https://github.com/NetEase/pomelo/wiki/PomeloRobot-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3">pomelo-robot 使用文档</a>。
-同时官方有提供一个使用的 demo，不过代码写的不是很好看。地址见： <a href="https://github.com/NetEase/pomelo-robot-demo" target="_blank">lord of pomelo 测试 demo</a>。
-一些能够从官方渠道获取的细节，博主就不赘述了。博主简单介绍下使用形式。
+官方的 wiki 中提供基本的写法参考，地址见 <a href="https://github.com/NetEase/pomelo/wiki/PomeloRobot-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3">pomelo-robot 使用文档</a>。<br />
+同时官方有提供一个使用的 demo，不过代码写的不是很好看。地址见： <a href="https://github.com/NetEase/pomelo-robot-demo" target="_blank">lord of pomelo 测试 demo</a>。<br />
+一些能够从官方渠道获取的细节，博主就不赘述了。博主简单介绍下使用形式。<br />
 通过这个 demo 我们可以了解到 pomelo-robot 的基本用法。首先是两种执行方式，一种是 master 一种是 client，通过：
 
 ```text
@@ -36,7 +36,7 @@ node app [master]
 node app client
 ```
 
-来开启一个客户端。客户端用于运行测试脚本，可以重复多个并且可以布置在多台机器上。其架构如图:
+来开启一个客户端。客户端用于运行测试脚本，可以重复多个并且可以布置在多台机器上。其架构如图:<br />
 <img src="https://camo.githubusercontent.com/074e862723399fac5b7ca569f9b89f0fcd597cc0/687474703a2f2f706f6d656c6f2e6e6574656173652e636f6d2f7265736f757263652f646f63756d656e74496d6167652f526f626f742e706e67" alt="pomelo-robot 架构" />
 
 需要介绍的地方就是关于图形数据的生成的一个比较重要的方法。在 lord 的测试 demo 脚本（<a href="https://github.com/NetEase/pomelo-robot-demo/blob/master/app/script/lord.js" target="_blank">脚本地址</a>）中有写到：
@@ -101,14 +101,14 @@ var monitor = function(type, name, reqId) {
 ```
 
 <h1>数据</h1>
-关于上述 lord 的 性能测试 demo 官方还有给出一个测试报告 (<a href="https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95" target="_blank">报告地址</a>), 各位可以去参考一下他们的数据统计和分析:
-<img src="https://camo.githubusercontent.com/0cd5e2cdef01c201f6a97ffac241cb31e81493ae/687474703a2f2f706f6d656c6f2e6e6574656173652e636f6d2f7265736f757263652f646f63756d656e74496d6167652f6c6f72646f66706f6d656c6f2f706572666f726d616e6365546573742f626f74684a70672f312e6a7067" alt="测试数据统计" />
-其中的 Per client Agents 是你当前链接服务端的客户端数目, 随后的 Per Agent Users 是每个 client 所代理的用户数目 (也可以简单看做一个客户端执行几次, 不过要等到所有都执行结束才会断线), 在 Current Agents 后面列举的 ip 就是当前链接上来的客户端:
-<img src="https://camo.githubusercontent.com/0cd5e2cdef01c201f6a97ffac241cb31e81493ae/687474703a2f2f706f6d656c6f2e6e6574656173652e636f6d2f7265736f757263652f646f63756d656e74496d6167652f6c6f72646f66706f6d656c6f2f706572666f726d616e6365546573742f626f74684a70672f312e6a7067" alt="统计数据摘要" />
-随后的摘要 (summary) 中简单介绍几个单词的意思:
-<font color="blue">Max</font>, <font color="blue">Min</font> 统计操作所消耗的最大时间和最小时间, 单位 ms
-<font color="blue">Avg</font> 请求平均消耗时间, 单位 ms
-<font color="blue">Qps</font> 每秒查询率, 是对一个特定的查询服务器在规定时间内所处理流量多少的衡量标准
+关于上述 lord 的 性能测试 demo 官方还有给出一个测试报告 (<a href="https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95" target="_blank">报告地址</a>), 各位可以去参考一下他们的数据统计和分析:<br />
+<img src="https://camo.githubusercontent.com/0cd5e2cdef01c201f6a97ffac241cb31e81493ae/687474703a2f2f706f6d656c6f2e6e6574656173652e636f6d2f7265736f757263652f646f63756d656e74496d6167652f6c6f72646f66706f6d656c6f2f706572666f726d616e6365546573742f626f74684a70672f312e6a7067" alt="测试数据统计" /><br />
+其中的 Per client Agents 是你当前链接服务端的客户端数目, 随后的 Per Agent Users 是每个 client 所代理的用户数目 (也可以简单看做一个客户端执行几次, 不过要等到所有都执行结束才会断线), 在 Current Agents 后面列举的 ip 就是当前链接上来的客户端:<br />
+<img src="https://camo.githubusercontent.com/0cd5e2cdef01c201f6a97ffac241cb31e81493ae/687474703a2f2f706f6d656c6f2e6e6574656173652e636f6d2f7265736f757263652f646f63756d656e74496d6167652f6c6f72646f66706f6d656c6f2f706572666f726d616e6365546573742f626f74684a70672f312e6a7067" alt="统计数据摘要" /><br />
+随后的摘要 (summary) 中简单介绍几个单词的意思:<br />
+<font color="blue">Max</font>, <font color="blue">Min</font> 统计操作所消耗的最大时间和最小时间, 单位 ms<br />
+<font color="blue">Avg</font> 请求平均消耗时间, 单位 ms<br />
+<font color="blue">Qps</font> 每秒查询率, 是对一个特定的查询服务器在规定时间内所处理流量多少的衡量标准<br />
 <font color="blue">Count</font> 请求执行次数
 
 <h1>其他</h1>

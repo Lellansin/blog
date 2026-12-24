@@ -12,10 +12,10 @@ wpId: 1322
 <h1>茵蒂克丝</h1>
 
 <ul>
-<li><a href="http://www.lellansin.com/windows-api-%E6%95%99%E7%A8%8B%EF%BC%88%E5%85%AB%EF%BC%89-%E6%B3%A8%E5%86%8C%E5%BF%AB%E6%8D%B7%E9%94%AE.html#1">注册快捷键与hook监听键盘的区别</a></li>
-<li><a href="http://www.lellansin.com/windows-api-%E6%95%99%E7%A8%8B%EF%BC%88%E5%85%AB%EF%BC%89-%E6%B3%A8%E5%86%8C%E5%BF%AB%E6%8D%B7%E9%94%AE.html#2">控制台注册快捷键</a></li>
-<li><a href="http://www.lellansin.com/windows-api-%E6%95%99%E7%A8%8B%EF%BC%88%E5%85%AB%EF%BC%89-%E6%B3%A8%E5%86%8C%E5%BF%AB%E6%8D%B7%E9%94%AE.html#3">窗口注册快捷键</a></li>
-<li><a href="http://www.lellansin.com/windows-api-%E6%95%99%E7%A8%8B%EF%BC%88%E5%85%AB%EF%BC%89-%E6%B3%A8%E5%86%8C%E5%BF%AB%E6%8D%B7%E9%94%AE.html#4">Ctrl + Alt 等复杂组合键</a></li>
+<li><a href="/2013/08/20/windows-api-教程（八）-注册快捷键/#1">注册快捷键与hook监听键盘的区别</a></li>
+<li><a href="/2013/08/20/windows-api-教程（八）-注册快捷键/#2">控制台注册快捷键</a></li>
+<li><a href="/2013/08/20/windows-api-教程（八）-注册快捷键/#3">窗口注册快捷键</a></li>
+<li><a href="/2013/08/20/windows-api-教程（八）-注册快捷键/#4">Ctrl + Alt 等复杂组合键</a></li>
 </ul>
 
 <h1 id="1">注册快捷键与hook监听键盘的区别</h1>
@@ -283,6 +283,6 @@ int main()
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/08/hotkey_complex.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/08/hotkey_complex.jpg" alt="hotkey_complex" width="295" height="321" class="alignnone size-full wp-image-1328" /></a>
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank">文章索引</a>
-上一讲：<a href="http://www.lellansin.com/?p=1305"> Windows API 教程（七） hook 监听</a>
-下一讲：<a href="http://www.lellansin.com/?p=1415"> Windows API 教程（九） 网络编程</a>
+<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank">文章索引</a><br />
+上一讲：<a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/"> Windows API 教程（七） hook 监听</a><br />
+下一讲：<a href="/2013/10/12/windows-api-教程（九）-网络编程/"> Windows API 教程（九） 网络编程</a>

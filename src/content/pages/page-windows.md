@@ -12,16 +12,16 @@ wpId: 654
 <p>本系列文章，旨在为有一定C语言基础而想进一步学习一些 windows 上编程的人规划一条道路。也即本教程的内容不一定详实，性质类似于入门路标指南。<br />至于能不能达到比较好的水平，博主在继续努力，也希望各位朋友反馈来帮助博主提高文章的质量与水平。</p>
 <h1 id="windows-api">Windows API 教程</h1>
 <ul>
-<li><a title="查看“Windows API教程（一） Window API 概要”" href="/windows-api%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%80%ef%bc%89-window-api-%e6%a6%82%e8%a6%81.html" target="_blank" rel="noopener"> Windows API 教程（一） Window API 概要</a></li>
-<li><a title="查看“Windows API教程（二） 句柄与内核”" href="/windows-api%e6%95%99%e7%a8%8b%ef%bc%88%e4%ba%8c%ef%bc%89-%e5%8f%a5%e6%9f%84%e4%b8%8e%e5%86%85%e6%a0%b8.html" target="_blank" rel="noopener"> Windows API 教程（二） 句柄与内核</a></li>
-<li><a title="查看“Windows API教程（三） 文件系统”" href="/windows-api%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%89%ef%bc%89-%e6%96%87%e4%bb%b6%e7%b3%bb%e7%bb%9f.html" target="_blank" rel="noopener"> Windows API 教程（三） 文件系统</a></li>
-<li><a title="查看“Windows API教程（四） 进程编程”" href="/windows-api%e6%95%99%e7%a8%8b%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html" target="_blank" rel="noopener"> Windows API 教程（四） 进程编程</a></li>
-<li><a title="查看“Windows API教程（五） 线程编程”" href="/windows-api%e6%95%99%e7%a8%8b%ef%bc%88%e4%ba%94%ef%bc%89-%e7%ba%bf%e7%a8%8b%e7%bc%96%e7%a8%8b.html" target="_blank" rel="noopener"> Windows API 教程（五） 线程编程</a></li>
-<li><a href="/?p=1269" target="_blank" rel="noopener"> Windows API 教程（六） 动态链接库</a></li>
-<li><a href="/?p=1305" target="_blank" rel="noopener"> Windows API 教程（七） hook 监听</a></li>
-<li><a href="/?p=1322" target="_blank" rel="noopener"> Windows API 教程（八） 注册快捷键</a></li>
-<li><a href="/?p=1415" target="_blank" rel="noopener"> Windows API 教程（九） 网络编程</a></li>
-<li><a href="/?p=1811" target="_blank" rel="noopener"> Windows API 教程（十） 注册表操作</a></li>
+<li><a title="查看“Windows API教程（一） Window API 概要”" href="/2013/04/23/windows-api教程（一）-window-api-概要/" target="_blank" rel="noopener"> Windows API 教程（一） Window API 概要</a></li>
+<li><a title="查看“Windows API教程（二） 句柄与内核”" href="/2013/04/23/windows-api教程（二）-句柄与内核/" target="_blank" rel="noopener"> Windows API 教程（二） 句柄与内核</a></li>
+<li><a title="查看“Windows API教程（三） 文件系统”" href="/2013/04/24/windows-api教程（三）-文件系统/" target="_blank" rel="noopener"> Windows API 教程（三） 文件系统</a></li>
+<li><a title="查看“Windows API教程（四） 进程编程”" href="/2013/04/28/windows-api教程（四）-进程编程/" target="_blank" rel="noopener"> Windows API 教程（四） 进程编程</a></li>
+<li><a title="查看“Windows API教程（五） 线程编程”" href="/2013/07/13/windows-api教程（五）-线程编程/" target="_blank" rel="noopener"> Windows API 教程（五） 线程编程</a></li>
+<li><a href="/2013/08/05/windows-api-教程（六）-动态链接库/" target="_blank" rel="noopener"> Windows API 教程（六） 动态链接库</a></li>
+<li><a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/" target="_blank" rel="noopener"> Windows API 教程（七） hook 监听</a></li>
+<li><a href="/2013/08/20/windows-api-教程（八）-注册快捷键/" target="_blank" rel="noopener"> Windows API 教程（八） 注册快捷键</a></li>
+<li><a href="/2013/10/12/windows-api-教程（九）-网络编程/" target="_blank" rel="noopener"> Windows API 教程（九） 网络编程</a></li>
+<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/" target="_blank" rel="noopener"> Windows API 教程（十） 注册表操作</a></li>
 <li style="color:grey;">Windows API 教程（十一） 系统服务</li>
 <li style="color:grey;">Windows API 教程（十二） 进程间通信</li>
 <li style="color:grey;">Windows API 教程（十三） 进程线程同步</li>
@@ -33,26 +33,26 @@ wpId: 654
 <p>windows 用户界面编程</p>
 <p>视频及源代码下载地址：<a href="http://pan.baidu.com/s/1dDpgqcT" target="_blank" rel="noopener">百度网盘</a> （地址已修正，2015.1.7）</p>
 <ul>
-<li><a href="/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%80%EF%BC%89%E5%88%9B%E5%BB%BA%E7%AE%80%E5%8D%95%E7%9A%84dialog%E7%AA%97%E5%8F%A3.html" target="_blank" rel="noopener">Windows SDK 教程（一）创建简单的Dialog窗口</a></li>
-<li><a href="/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%BA%8C%EF%BC%89%E7%AE%80%E5%8D%95%E7%9A%84%E8%AE%A1%E7%AE%97%E5%99%A8.html" target="_blank" rel="noopener">Windows SDK 教程（二）简单的计算器</a></li>
-<li><a href="/windows-sdk-%e6%95%99%e7%a8%8b%ef%bc%88%e4%b8%89%ef%bc%89-%e4%b8%80%e4%ba%9b%e7%bb%86%e8%8a%82%e4%bb%a5%e5%8f%8a%e5%8a%a8%e6%80%81%e5%88%9b%e5%bb%ba%e6%8e%a7%e4%bb%b6.html" target="_blank" rel="noopener">Windows SDK 教程（三） 一些细节以及动态创建控件</a></li>
-<li><a href="/?p=1389">Windows SDK 教程（四） 记事本与 SendMessage</a></li>
+<li><a href="/2013/08/03/windows-sdk-教程（一）创建简单的dialog窗口/" target="_blank" rel="noopener">Windows SDK 教程（一）创建简单的Dialog窗口</a></li>
+<li><a href="/2013/08/09/windows-sdk-教程（二）简单的计算器/" target="_blank" rel="noopener">Windows SDK 教程（二）简单的计算器</a></li>
+<li><a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/" target="_blank" rel="noopener">Windows SDK 教程（三） 一些细节以及动态创建控件</a></li>
+<li><a href="/2013/10/11/windows-sdk-教程（四）-记事本与sendmessage/">Windows SDK 教程（四） 记事本与 SendMessage</a></li>
 </ul>
 <h1 id="windows-gdi">Windows GDI</h1>
 <ul>
-<li><a href="/?p=1825" target="_blank" rel="noopener">Windows GDI 教程（一） 一个简单的绘图程序</a></li>
-<li><a href="/?p=1845" target="_blank" rel="noopener">Windows GDI 教程（二） 画笔的颜色与样式</a></li>
-<li><a href="/?p=1859" target="_blank" rel="noopener">Windows GDI 教程（三） 绘制函数图像以及多边形</a></li>
-<li><a href="/?p=1867" target="_blank" rel="noopener">Windows GDI 教程（四） 文字与字体</a></li>
-<li><a href="/?p=1877" target="_blank" rel="noopener">Windows GDI 教程（五） 填充图形和画刷</a></li>
-<li><a href="/?p=1884" target="_blank" rel="noopener">Windows GDI 教程（六） DC与加载位图</a></li>
+<li><a href="/2014/07/28/windows-gdi-教程（一）-一个简单的绘图程序/" target="_blank" rel="noopener">Windows GDI 教程（一） 一个简单的绘图程序</a></li>
+<li><a href="/2014/07/29/windows-gdi-教程（二）-画笔的颜色与样式/" target="_blank" rel="noopener">Windows GDI 教程（二） 画笔的颜色与样式</a></li>
+<li><a href="/2014/07/29/windows-gdi-教程（三）-绘制函数图像以及多边形/" target="_blank" rel="noopener">Windows GDI 教程（三） 绘制函数图像以及多边形</a></li>
+<li><a href="/2014/07/29/windows-gdi-教程（四）-文字与字体/" target="_blank" rel="noopener">Windows GDI 教程（四） 文字与字体</a></li>
+<li><a href="/2014/07/30/windows-gdi-教程（五）-填充图形和画刷/" target="_blank" rel="noopener">Windows GDI 教程（五） 填充图形和画刷</a></li>
+<li><a href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/" target="_blank" rel="noopener">Windows GDI 教程（六） DC与加载位图</a></li>
 </ul>
 <p>本站中其他相关文章：</p>
 <ul>
-<li><a title="c 屏幕铺满星星" href="/c-%e5%b1%8f%e5%b9%95%e9%93%ba%e6%bb%a1%e6%98%9f%e6%98%9f.html" target="_blank" rel="noopener">c 屏幕铺满星星</a></li>
-<li><a title="C 屏幕截图" href="/c-gdi-%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE.html" target="_blank" rel="noopener">c 屏幕截图 (GDI)</a></li>
-<li><a title="C++ 屏幕截图" href="/c-%e5%b1%8f%e5%b9%95%e6%88%aa%e5%9b%be.html" target="_blank" rel="noopener">c++ 屏幕截图 (GDI+)</a></li>
-<li><a title="Super fast blur 模糊算法" href="/super-fast-blur-%e6%a8%a1%e7%b3%8a%e7%ae%97%e6%b3%95.html">c 模糊算法 Super fast blur</a></li>
+<li><a title="c 屏幕铺满星星" href="/2013/08/20/c-屏幕铺满星星/" target="_blank" rel="noopener">c 屏幕铺满星星</a></li>
+<li><a title="C 屏幕截图" href="/2014/03/16/c-gdi-屏幕截图/" target="_blank" rel="noopener">c 屏幕截图 (GDI)</a></li>
+<li><a title="C++ 屏幕截图" href="/2013/07/15/c-屏幕截图/" target="_blank" rel="noopener">c++ 屏幕截图 (GDI+)</a></li>
+<li><a title="Super fast blur 模糊算法" href="/2014/10/23/super-fast-blur-模糊算法/">c 模糊算法 Super fast blur</a></li>
 </ul>
 <h1><span style="color:red;">更新动态请关注新浪微博 @Lellansin</span></h1>
 <h2>QQ群：</h2>

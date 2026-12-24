@@ -22,11 +22,11 @@ wpId: 1203
 <h1 id="1">常规的 hello world</h1>
 
 <h2>新建项目</h2>
-【文件】-&gt; 【新建】 -&gt; 【项目】 -&gt; 【空项目】 -&gt; 输入【项目名称】 -&gt; 选择一个专门放代码的【文件夹】 -&gt; 【确定】
+【文件】-&gt; 【新建】 -&gt; 【项目】 -&gt; 【空项目】 -&gt; 输入【项目名称】 -&gt; 选择一个专门放代码的【文件夹】 -&gt; 【确定】<br />
 按照上述步骤建好了一个空项目之后, 整个项目内应该是空荡荡的, 什么都没有. 这个时候我们找到【解决方案资源管理器】接着：
 
 <h2>添加文件</h2>
-【源文件】-&gt; 【添加】 -&gt; 【新建项】 -&gt; 选择【C++文件】 -&gt; 输入【名称】 -&gt; 【确定】
+【源文件】-&gt; 【添加】 -&gt; 【新建项】 -&gt; 选择【C++文件】 -&gt; 输入【名称】 -&gt; 【确定】<br />
 需要注意的是, 生成C语言的 .c 文件需要输入的【名称】以 .c 结尾 如 hello.c
 
 <h2>输入代码</h2>
@@ -49,17 +49,17 @@ int main()
 
 <h1 id="2">printf 函数简介</h1>
    
-出处:	 
+出处:	 <br />
 作用:	基本输出函数, 将文字输出到屏幕上
 
-函数原型:
+函数原型:<br />
 int printf(const char *str, ... );
 
 将str所指向的字符串输出到屏幕上
 
 <h2>占位符</h2>
 
-所要输出的字符串中间可能有不确定的地方, 这个时候就需要用到占位符.占位符的意思是: 不知道要输出什么，具体要看后面的参数，只是这里先占个位置.
+所要输出的字符串中间可能有不确定的地方, 这个时候就需要用到占位符.占位符的意思是: 不知道要输出什么，具体要看后面的参数，只是这里先占个位置.<br />
 不过由于变量的类型不同，不知道要占多大的位置,所以占位符号要能表明其参数的类型.
 
 常见占位符：
@@ -141,8 +141,8 @@ int main()
 }
 ```
 
-<a href="http://www.lellansin.com/wp-content/uploads/2013/07/biaodian.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/07/biaodian.jpg" alt="中英文标点切换" width="236" height="76" class="alignnone size-full wp-image-1284" /></a>
-请注意设置英文标点符号, 程序中不要出现中文标点符号
+<a href="http://www.lellansin.com/wp-content/uploads/2013/07/biaodian.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/07/biaodian.jpg" alt="中英文标点切换" width="236" height="76" class="alignnone size-full wp-image-1284" /></a><br />
+请注意设置英文标点符号, 程序中不要出现中文标点符号<br />
 如:
 
 ```c
@@ -155,13 +155,13 @@ int main()
 休眠(5000);
 ```
 
-主流的输入法都有设置【默认标点】的，各位可以自行设置，中英文之间可以使用【shift】键快捷切换。
+主流的输入法都有设置【默认标点】的，各位可以自行设置，中英文之间可以使用【shift】键快捷切换。<br />
 注意，请使用visual studio 2008 以上版本
 
 <h1 id="5">typedef 定义中文类型</h1>
    
-  属性  关键字
-  type 【类型】
+  属性  关键字<br />
+  type 【类型】<br />
 def<font color="grey">ine</font> 【定义】
 
 <font color="blue">typedef</font> 的意思就是【类型定义】

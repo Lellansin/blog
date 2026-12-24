@@ -25,7 +25,7 @@ hpen = CreatePen(PS_SOLID, 1, RGB(255,0,0));
 
 RGB色彩模式是工业界的一种颜色标准，通过红(<font color="red">R</font>ed)、绿(<font color="green">G</font>reen)、蓝(<font color="blue">B</font>lue)三种颜色搭配可以显示出非常丰富的色彩来。目前我们程序中看到的这种 RGB 其实也可以简单的当做 256 色(0~255)来看。总共能搭配出来的颜色有 256*256*256 = 16777216 种。
 
-我们用最简单的方式来看到这个 RGB 颜色，当其值为 0 的时候，就没有该颜色，当其值为 255 的时候即纯色。这样每个颜色有 2 种状态来看的话，可以搭配出 8 个颜色，如下图：
+我们用最简单的方式来看到这个 RGB 颜色，当其值为 0 的时候，就没有该颜色，当其值为 255 的时候即纯色。这样每个颜色有 2 种状态来看的话，可以搭配出 8 个颜色，如下图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2013/04/color-config.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/04/color-config.jpg" alt="" title="color-config" width="301" height="284" class="alignnone size-full wp-image-723"></a>
 
 对应数据如下表格：
@@ -42,7 +42,7 @@ RGB色彩模式是工业界的一种颜色标准，通过红(<font color="red">R
 <tr><td>RGB(255,255,255)</td><td>255</td><td>255</td><td>255</td><td>FFFFFF</td><td>白色</td></tr>
 </table>
 
-如果把每种颜色的状态由浅入深的分为12个状态的话，调配的颜色可以参考下图：
+如果把每种颜色的状态由浅入深的分为12个状态的话，调配的颜色可以参考下图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/0dd7912397dda1448aa71c91b2b7d0a20cf48662.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/0dd7912397dda1448aa71c91b2b7d0a20cf48662.jpg" alt="0dd7912397dda1448aa71c91b2b7d0a20cf48662" width="1201" height="901" class="alignnone size-full wp-image-1852" /></a>
 <h1>绘制不同颜色的线条</h1>
 下面的情况就是每一列画上蓝色从0~255的渐变。然后每一行配上红色从0~255的渐变。这中间其实每一行都画的是一个长度 256px 高度2px 的矩形。
@@ -85,7 +85,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果如下：
+效果如下：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/使用线条绘制一个简单的颜色渐变.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/使用线条绘制一个简单的颜色渐变.jpg" alt="使用线条绘制一个简单的颜色渐变" width="400" height="300" class="alignnone size-full wp-image-1847" /></a>
 
 <font color="grey">PS:画完一行之后 y 坐标仅仅只是加1，所以会覆盖上一行的下半部分。其实做这个效果用画点的函数效果会更好，不过为了让大家更容易上手所以这里还是继续使用 LineTo。</font>
@@ -129,7 +129,7 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/画笔的六种样式.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/画笔的六种样式.jpg" alt="画笔的六种样式" width="400" height="300" class="alignnone size-full wp-image-1848" /></a>
 
 <h1>使用 Lineto 绘制一个简单的三角形</h1>
@@ -160,17 +160,17 @@ void Paint(HWND hwnd)
 }
 ```
 
-效果图：
+效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/Lineto绘制三角形.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/Lineto绘制三角形.jpg" alt="Lineto绘制三角形" width="400" height="300" class="alignnone size-full wp-image-1849" /></a>
 
 <h1>关于画笔的其他注意点</h1>
 
 实际上创建画笔除了 <font>CreatePen</font> 函数 之外还有一个 <font>ExtCreatePen</font> 函数。通过 <font>CreatePen</font> 创建的画笔我们一般称为装饰画笔（Cosmetic Pens），通过 <font>ExtCreatePen</font> 创建的我们一般称之为几何画笔（Geometric Pens）。
 
-装饰画笔：简单、轻便。绘制速度快。不收坐标空间变化影响，所以绘制的线条宽度都是相等。可以设置的属性只有：样式、宽度、颜色。
+装饰画笔：简单、轻便。绘制速度快。不收坐标空间变化影响，所以绘制的线条宽度都是相等。可以设置的属性只有：样式、宽度、颜色。<br />
 几何画笔：拓展了更多的功能，绘制速度较慢，收到坐标空间变化的影响，具有多种属性。几何画笔除了包括装饰画笔的三种属性之外，还多了模式（Pattern）、影线（Hatch）、线端（End Cap）、结合方式（jion）等属性。具有更丰富的表现力。不过为了让大家能很容易的学下去我们还是先不讨论几何画笔。
 
 <h1><a target="_blank" href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi">教程索引</a></h1>
 
-上一节：<a target="_blank" href="http://www.lellansin.com/?p=1825">Windows GDI 教程（一） 一个简单的绘图程序</a>
-下一节：<a target="_blank" href="http://www.lellansin.com/?p=1859">Windows GDI 教程（三） 绘制函数图像以及多边形</a>
+上一节：<a target="_blank" href="/2014/07/28/windows-gdi-教程（一）-一个简单的绘图程序/">Windows GDI 教程（一） 一个简单的绘图程序</a><br />
+下一节：<a target="_blank" href="/2014/07/29/windows-gdi-教程（三）-绘制函数图像以及多边形/">Windows GDI 教程（三） 绘制函数图像以及多边形</a>

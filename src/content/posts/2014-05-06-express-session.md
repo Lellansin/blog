@@ -27,7 +27,7 @@ app.use(session({ ... }); // session 在后
 ```
 
 <h2>设置 session 的 ignore</h2>
-如果你不能把一些 handler 移到 session 的前面，你也可以配置 session 中间件的 express.session.ignore 来忽略一些不使用 req.session 的路径
+如果你不能把一些 handler 移到 session 的前面，你也可以配置 session 中间件的 express.session.ignore 来忽略一些不使用 req.session 的路径<br />
 例如
 
 ```javascript

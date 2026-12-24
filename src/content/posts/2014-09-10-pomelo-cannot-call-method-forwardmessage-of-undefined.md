@@ -32,5 +32,5 @@ ce.js:65:3)
     at EventEmitter.emit (events.js:95:17)
 ```
 
-Pomelo Club 上有些说法是前端服务器将消息转发到其它服务器过程中出现问题，rpc失败。或者可能是 handler 拼错。
+Pomelo Club 上有些说法是前端服务器将消息转发到其它服务器过程中出现问题，rpc失败。或者可能是 handler 拼错。<br />
 博主检查发现在 servers.json 中普通 server 如果配置了 "frontend":true 就会出现这个问题. 尝试把 frontend 去掉或者改成 false 就正常了.

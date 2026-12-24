@@ -9,27 +9,27 @@ tags: ["vs2010"]
 wpId: 255
 ---
 
-<strong>解决方案1:
-</strong>
-原来机器上安装了VS2010非常正常，安装VS2012后，出现提示
-错误    13    error LNK1123: 转换到 COFF 期间失败: 文件无效或损坏
+<strong>解决方案1:<br />
+</strong><br />
+原来机器上安装了VS2010非常正常，安装VS2012后，出现提示<br />
+错误    13    error LNK1123: 转换到 COFF 期间失败: 文件无效或损坏<br />
 出现的具体原因是微软的链接文件的格式变了（让人无语的微软）
 
-微软官方给出的具体解决方法是给VS2010打SP1补丁。
+微软官方给出的具体解决方法是给VS2010打SP1补丁。<br />
 下载地址是：<a href="http://www.microsoft.com/en-us/download/details.aspx?id=23691">http://www.microsoft.com/en-us/download/details.aspx?id=23691</a>
 
 <strong>解决方案2:</strong>
 
-是嵌入清单的问题，于是对该工程以及所有依赖工程进行如下操作
+是嵌入清单的问题，于是对该工程以及所有依赖工程进行如下操作<br />
 右键-&gt;工程属性-&gt;配置属性-&gt; 清单工具-&gt;输入和输出-&gt;嵌入清单，选择[否]
 
-1&gt;LINK : fatal error LNK1123: 转换到 COFF 期间失败: 文件无效或损坏
+1&gt;LINK : fatal error LNK1123: 转换到 COFF 期间失败: 文件无效或损坏<br />
 1&gt;CVTRES : fatal error CVT1100: 资源重复。类型: MANIFEST，名称: 1，语言: 0x0409
 
-这个是由于日志文件引起的，可以将
+这个是由于日志文件引起的，可以将<br />
 项目-&gt;属性-&gt;配置属性-&gt;清单工具-&gt;输入和输出-&gt;嵌入清单：原来是“是”，改成“否”。
 
-或者将
+或者将<br />
 项目-&gt;属性-&gt;配置属性-&gt;链接器-&gt;清单文件-&gt;生成清单：原来是“是”，改成“否”。
 
 总结如下这个效果的处置方法：

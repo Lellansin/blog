@@ -9,7 +9,7 @@ tags: []
 wpId: 1183
 ---
 
-这个简单，文章凑个数。
+这个简单，文章凑个数。<br />
 用 ST2 打开 js 文件。
 
 选择：Tools -&gt; Build System -&gt; New Build System
@@ -22,7 +22,7 @@ wpId: 1183
 }
 ```
 
-保存为 NodeJs.sublime-build 然后在 Tools -&gt; Build System 中选择刚刚添加的 NodeJs
+保存为 NodeJs.sublime-build 然后在 Tools -&gt; Build System 中选择刚刚添加的 NodeJs<br />
 接着我们的js随便写个hello
 
 ```text

@@ -15,8 +15,8 @@ wpId: 1825
 
 <h1>开发环境与前言</h1>
 
-首先是标明开发环境：
-操作系统：win7 (xp应该可以，win8未测试)
+首先是标明开发环境：<br />
+操作系统：win7 (xp应该可以，win8未测试)<br />
 使用工具：visual studio 2010(或更高)
 
 <h1>窗口创建</h1>
@@ -137,10 +137,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 }
 ```
 
-运行效果图：
+运行效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/创建一个空白窗口.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/创建一个空白窗口.jpg" alt="创建一个空白窗口" width="400" height="300" class="alignnone size-full wp-image-1839" /></a>
 
-这个创建窗口的代码很长，看起来有点吓人，但是学习 GDI 的过程中，这其中几乎是完全不需要记忆的，只要有一定的了解，然后会 copy 就可以了。当然如果你能懂也是更好，以上代码的出处为 <a href="http://www.lellansin.com/windows-sdk-%E6%95%99%E7%A8%8B%EF%BC%88%E4%B8%89%EF%BC%89-%E4%B8%80%E4%BA%9B%E7%BB%86%E8%8A%82%E4%BB%A5%E5%8F%8A%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA%E6%8E%A7%E4%BB%B6.html" target="_blank">《Windows SDK 教程（三） 一些细节以及动态创建控件》</a>，有兴趣的可以去看看。
+这个创建窗口的代码很长，看起来有点吓人，但是学习 GDI 的过程中，这其中几乎是完全不需要记忆的，只要有一定的了解，然后会 copy 就可以了。当然如果你能懂也是更好，以上代码的出处为 <a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/" target="_blank">《Windows SDK 教程（三） 一些细节以及动态创建控件》</a>，有兴趣的可以去看看。
 
 那么博主也说过了，最开始的时候，这段长长的代码其实注意一个地方就可以了，就是其中的第四步<font color="blue">窗口过程</font>中的一个小 case。
 
@@ -174,7 +174,7 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
 <h1>坐标系</h1>
 
-GDI 的绘图坐标系与普通的数学坐标系不同，原点 (0,0) 位于左上角。如图：
+GDI 的绘图坐标系与普通的数学坐标系不同，原点 (0,0) 位于左上角。如图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/坐标系.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/坐标系.jpg" alt="坐标系" width="488" height="368" class="alignnone size-full wp-image-1827" /></a>
 
 <h1>设备上下文(DC)</h1>
@@ -305,16 +305,16 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 // 其余略
 ```
 
-运行效果图：
+运行效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/draw_line.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/draw_line.jpg" alt="draw_line" width="400" height="300" class="alignnone size-full wp-image-1826" /></a>
 
-function show() {
-	var code = document.getElementById('whole_code');
-	if (code.style.display) {
-		code.style.display = "";
-	} else {
-		code.style.display = "none";
-	}
+function show() {<br />
+	var code = document.getElementById('whole_code');<br />
+	if (code.style.display) {<br />
+		code.style.display = "";<br />
+	} else {<br />
+		code.style.display = "none";<br />
+	}<br />
 }
 
 <h1 style="cursor:pointer;"><font color="blue">点击查看完整代码</font></h1>
@@ -456,4 +456,4 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 </div>
 
 <h1><a target="_blank" href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi">教程索引</a></h1>
-下一节：<a target="_blank" href="http://www.lellansin.com/?p=1845">Windows GDI 教程（二） 画笔的颜色与样式</a>
+下一节：<a target="_blank" href="/2014/07/29/windows-gdi-教程（二）-画笔的颜色与样式/">Windows GDI 教程（二） 画笔的颜色与样式</a>

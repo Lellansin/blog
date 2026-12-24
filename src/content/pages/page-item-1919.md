@@ -14,11 +14,11 @@ wpId: 1919
 网盘地址: <a href="http://pan.baidu.com/s/1bn7ynON" target="_blank">http://pan.baidu.com/s/1bn7ynON</a>
 
 <h2>本站板书</h2>
-<a href="http://www.lellansin.com/%e8%ae%a1%e7%ae%97%e6%9c%ba%e4%b8%ad%e7%9a%84%e8%bf%9b%e5%88%b6%e8%bd%ac%e6%8d%a2.html" title="计算机中的进制转换" target="_blank">计算机中的进制转换</a>
+<a href="/2014/09/14/计算机中的进制转换/" title="计算机中的进制转换" target="_blank">计算机中的进制转换</a>
 
 <h2>联系方式</h2>
 <ul>
-	<li><a href="http://www.lellansin.com/" target="_blank">博客: Lellansin's</a></li>
+	<li><a href="/" target="_blank">博客: Lellansin's</a></li>
 	<li><a href="mailto:lellansin@gmail.com" target="_blank">Email: Lellansin@gmail.com</a></li>
 	<li><div style="float:left;"><a href="http://weibo.com/2731231323" target="_blank">新浪微博 @lellansin </a></div>
 <div style="float:left;margin:3px 0 0 10px;"><a href="http://widget.weibo.com/relationship/followbutton.php?language=zh_cn&#038;width=136&#038;height=24&#038;uid=2731231323&#038;style=3&#038;btn=red&#038;dpc=1">http://widget.weibo.com/relationship/followbutton.php?language=zh_cn&#038;width=136&#038;height=24&#038;uid=2731231323&#038;style=3&#038;btn=red&#038;dpc=1</a></div>

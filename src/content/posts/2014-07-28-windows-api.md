@@ -10,18 +10,18 @@ wpId: 1811
 ---
 
 <ul>
- 	<li><a href="/?p=1811#RegOpenKeyEx">RegOpenKeyEx</a></li>
- 	<li><a href="/?p=1811#RegCreateKey">RegCreateKey</a></li>
- 	<li><a href="/?p=1811#创建注册表项实例">创建注册表项实例</a></li>
- 	<li><a href="/?p=1811#RegDeleteValue">RegDeleteValue</a></li>
- 	<li><a href="/?p=1811#删除注册表项值的实例">删除注册表项值的实例</a></li>
- 	<li><a href="/?p=1811#RegDeleteKey">RegDeleteKey</a></li>
- 	<li><a href="/?p=1811#删除注册表项键的实例">删除注册表项键的实例</a></li>
- 	<li><a href="/?p=1811#列举某个注册表项之下的所有子项实例">列举某个注册表项之下的所有子项实例</a></li>
- 	<li><a href="/%e6%9c%a8%e9%a9%ac%ef%bc%8c%e4%bd%a0%e5%a5%bd%ef%bc%81%ef%bc%88%e5%85%ab%ef%bc%89%e6%b3%a8%e5%86%8c%e8%a1%a8%e6%93%8d%e4%bd%9c.html" target="_blank" rel="noopener">注册表设置开机自启动</a></li>
- 	<li><a href="/%e6%9c%a8%e9%a9%ac%ef%bc%8c%e4%bd%a0%e5%a5%bd%ef%bc%81%ef%bc%88%e5%85%ab%ef%bc%89%e6%b3%a8%e5%86%8c%e8%a1%a8%e6%93%8d%e4%bd%9c.html#how-to-update-file-open-program" target="_blank" rel="noopener">注册表修改文件默认打开方式</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#RegOpenKeyEx">RegOpenKeyEx</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#RegCreateKey">RegCreateKey</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#创建注册表项实例">创建注册表项实例</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#RegDeleteValue">RegDeleteValue</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#删除注册表项值的实例">删除注册表项值的实例</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#RegDeleteKey">RegDeleteKey</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#删除注册表项键的实例">删除注册表项键的实例</a></li>
+ 	<li><a href="/2014/07/28/windows-api-教程（十）-注册表操作/#列举某个注册表项之下的所有子项实例">列举某个注册表项之下的所有子项实例</a></li>
+ 	<li><a href="/2014/07/28/木马，你好！（八）注册表操作/" target="_blank" rel="noopener">注册表设置开机自启动</a></li>
+ 	<li><a href="/2014/07/28/木马，你好！（八）注册表操作/#how-to-update-file-open-program" target="_blank" rel="noopener">注册表修改文件默认打开方式</a></li>
 </ul>
-注册表在系统中也是一个很重要的部分。通过 win + R -&gt; regedit 可以调出系统自带的注册表编辑
+注册表在系统中也是一个很重要的部分。通过 win + R -&gt; regedit 可以调出系统自带的注册表编辑<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/regedit.jpg"><img class="alignnone size-full wp-image-1795" src="http://www.lellansin.com/wp-content/uploads/2014/07/regedit.jpg" alt="regedit" width="260" height="195" /></a>
 
 可以看到系统常用的注册表有五个大类：
@@ -73,7 +73,7 @@ LONG WINAPI RegOpenKeyEx(
 
 </pre>
 <h2>参数</h2>
-参数一 <span style="color:blue;">hKey</span> <span style="color:grey;">(输入参数)</span>
+参数一 <span style="color:blue;">hKey</span> <span style="color:grey;">(输入参数)</span><br />
 可以传入已存在的注册表句柄（HKEY类型），也可以传入默认存在的项如：<span style="color:orange;">HKEY_CLASSES_ROOT</span>、<span style="color:orange;">HKEY_CURRENT_USER</span>、<span style="color:orange;">HKEY_LOCAL_MACHINE</span>、<span style="color:orange;">HKEY_USERS</span>、<span style="color:orange;">HKEY_CURRENT_CONFIG</span>
 
 参数二 <span style="color:blue;">lpSubKey</span> <span style="color:grey;">(输入参数、可选)</span>
@@ -564,8 +564,8 @@ int main(void)
 </pre>
 你可能感兴趣的：
 <ul>
- 	<li><a href="http://www.lellansin.com/%e6%9c%a8%e9%a9%ac%ef%bc%8c%e4%bd%a0%e5%a5%bd%ef%bc%81%ef%bc%88%e5%85%ab%ef%bc%89%e6%b3%a8%e5%86%8c%e8%a1%a8%e6%93%8d%e4%bd%9c.html" target="_blank" rel="noopener">注册表设置开机自启动</a></li>
- 	<li><a href="/%e6%9c%a8%e9%a9%ac%ef%bc%8c%e4%bd%a0%e5%a5%bd%ef%bc%81%ef%bc%88%e5%85%ab%ef%bc%89%e6%b3%a8%e5%86%8c%e8%a1%a8%e6%93%8d%e4%bd%9c.html#how-to-update-file-open-program" target="_blank" rel="noopener">注册表修改文件默认打开方式</a></li>
+ 	<li><a href="/2014/07/28/木马，你好！（八）注册表操作/" target="_blank" rel="noopener">注册表设置开机自启动</a></li>
+ 	<li><a href="/2014/07/28/木马，你好！（八）注册表操作/#how-to-update-file-open-program" target="_blank" rel="noopener">注册表修改文件默认打开方式</a></li>
 </ul>
 <h1><a href="/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank" rel="noopener">文章索引</a></h1>
-上一讲：<a href="/?p=1415" target="_blank" rel="noopener"> Windows API 教程（九） 网络编程</a>
+上一讲：<a href="/2013/10/12/windows-api-教程（九）-网络编程/" target="_blank" rel="noopener"> Windows API 教程（九） 网络编程</a>

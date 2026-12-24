@@ -136,16 +136,16 @@ _Ctype[97]的转换宏是 _LO 大家可以对找下方的 _Ctype 转换表, _LO 
 
 结果就不放上来了，大家自行实验。
 
-	table td, th{
-		text-align: center;
-	}
-	.bb{ color:yellow; }
-	.cn{ color:green; }
-	.di{ color:blue; }
-	.lo{ color:red; }
-	.pu{ color:orange; }
-	/*.sp{ color:; }*/
-	.up{ color:#F076BF; }
+	table td, th{<br />
+		text-align: center;<br />
+	}<br />
+	.bb{ color:yellow; }<br />
+	.cn{ color:green; }<br />
+	.di{ color:blue; }<br />
+	.lo{ color:red; }<br />
+	.pu{ color:orange; }<br />
+	/*.sp{ color:; }*/<br />
+	.up{ color:#F076BF; }<br />
 	.xd{ color:skyblue; }
 
 <h1>_Ctype 转换位</h1>
@@ -162,8 +162,8 @@ _Ctype[97]的转换宏是 _LO 大家可以对找下方的 _Ctype 转换表, _LO 
 <tr><td><font color="violet">_XD</font></td><td>0000 0001</td><td>1</td><td>0x01</td><td>'0' - '9', 'A' - 'F', 'a' - 'f'</td></tr>
 </table>
 
-通过按位与上对应的宏，就可以检查该字符在转换表中对应的转表宏，二者按位与：
-如与上 <font color="violet">_LO</font> 其值为 0001 0000，计算的时候，0与上任何数均为0，对应位全部被清零
+通过按位与上对应的宏，就可以检查该字符在转换表中对应的转表宏，二者按位与：<br />
+如与上 <font color="violet">_LO</font> 其值为 0001 0000，计算的时候，0与上任何数均为0，对应位全部被清零<br />
 仅保留第5位（1与上1为1，1与上0为0），所以如果只有两种结果，一个是第5位为真（16）或者为假即为0
 
 <h1>_Ctype 转换表</h1>

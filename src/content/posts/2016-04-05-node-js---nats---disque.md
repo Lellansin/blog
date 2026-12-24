@@ -89,12 +89,12 @@ MEM: 8 GB 1867 MHz DDR3
 
 测试代码：
 
-<a href="https://github.com/Lellansin/dust/blob/master/node/modules/node-gnats/req.js" target="_blank">node-gnats/req.js</a>
-<a href="https://github.com/Lellansin/dust/blob/master/node/modules/node-gnats/get.js" target="_blank">node-gnats/get.js</a>
-<a href="https://github.com/Lellansin/dust/blob/master/node/modules/thunk-disque/req.js" target="_blank">thunk-disque/req.js</a>
+<a href="https://github.com/Lellansin/dust/blob/master/node/modules/node-gnats/req.js" target="_blank">node-gnats/req.js</a><br />
+<a href="https://github.com/Lellansin/dust/blob/master/node/modules/node-gnats/get.js" target="_blank">node-gnats/get.js</a><br />
+<a href="https://github.com/Lellansin/dust/blob/master/node/modules/thunk-disque/req.js" target="_blank">thunk-disque/req.js</a><br />
 <a href="https://github.com/Lellansin/dust/blob/master/node/modules/thunk-disque/get.js" target="_blank">thunk-disque/get.js</a>
 
-PS:
-1) 博主这里只测了 1:1:N，没有测 N:1:M 和 N:L:M。
-2) 一些比较高级的特性没有开启测试。
+PS:<br />
+1) 博主这里只测了 1:1:N，没有测 N:1:M 和 N:L:M。<br />
+2) 一些比较高级的特性没有开启测试。<br />
 如果这些没关注到的这些地方有反转、文中有问题或者有更好的客户端推荐还请评论告知（或者电邮博主 <a href="mailto:lellansin@gmail.com">lellansin@gmail.com</a>）。

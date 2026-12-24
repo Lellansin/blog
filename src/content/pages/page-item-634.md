@@ -23,15 +23,15 @@ wpId: 634
 <tr><td>7.</td><td>lscmd </td><td><a href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html#lscmd" title="详细见 -- 进程编程">自制cmd工具集</a></td></tr>
 <tr><td>8.</td><td>ps.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html#ps" title="详细见 -- 进程编程">查看进程列表</a></td></tr>
 <tr><td>9.</td><td>kill.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html#kill" title="详细见 -- 进程编程">终止进程</a></td></tr>
-<tr><td>10.</td><td>threadTest.c </td><td><a target="_blank" href="http://www.lellansin.com/?p=1080#threadTest" title="详细见 -- 线程编程">多线程示例</a></td></tr>
-<tr><td>11.</td><td>snake.c </td><td><a target="_blank" href="http://www.lellansin.com/?p=1080#snake" title="详细见 -- 线程编程">贪吃蛇小游戏</a></td></tr>
-<tr><td>12.</td><td>TestDLL.zip</td><td><a target="_blank" href="http://www.lellansin.com/?p=1269" title="详细见 -- DLL 动态链接库">DLL 编写示例</a></td></tr>
-<tr><td>13. </td><td>CreateWindow.c</td><td><a target="_blank" href="http://www.lellansin.com/?p=1305" title="详细请查看 Windows API 教程（七） hook 钩子监听">手动创建一个窗口</a></td></tr>
-<tr><td>14. </td><td>KeyBoardHook.c</td><td><a target="_blank" href="http://www.lellansin.com/?p=1305" title="详细请查看 Windows API 教程（七） hook 钩子监听">键盘全局监听</a></td></tr>
-<tr><td>15. </td><td>MouseHook.c</td><td><a target="_blank" href="http://www.lellansin.com/?p=1305" title="详细请查看 Windows API 教程（七） hook 钩子监听">鼠标全局监听</a></td></tr>
-<tr><td>16. </td><td>hotkey_console.c</td><td><a target="_blank" href="http://www.lellansin.com/?p=1322" title="详细请查看 Windows API 教程（八） 注册快捷键">注册控制台快捷键</a></td></tr>
-<tr><td>17. </td><td>hotkey_window.c</td><td><a target="_blank" href="http://www.lellansin.com/?p=1322" title="详细请查看 Windows API 教程（八） 注册快捷键">注册窗口快捷键</a></td></tr>
-<tr><td>18. </td><td>hotkey_complex.c</td><td><a target="_blank" href="http://www.lellansin.com/?p=1322" title="详细请查看 Windows API 教程（八） 注册快捷键">注册复杂的组合快捷键</a></td></tr>
+<tr><td>10.</td><td>threadTest.c </td><td><a target="_blank" href="/2013/07/13/windows-api教程（五）-线程编程/#threadTest" title="详细见 -- 线程编程">多线程示例</a></td></tr>
+<tr><td>11.</td><td>snake.c </td><td><a target="_blank" href="/2013/07/13/windows-api教程（五）-线程编程/#snake" title="详细见 -- 线程编程">贪吃蛇小游戏</a></td></tr>
+<tr><td>12.</td><td>TestDLL.zip</td><td><a target="_blank" href="/2013/08/05/windows-api-教程（六）-动态链接库/" title="详细见 -- DLL 动态链接库">DLL 编写示例</a></td></tr>
+<tr><td>13. </td><td>CreateWindow.c</td><td><a target="_blank" href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/" title="详细请查看 Windows API 教程（七） hook 钩子监听">手动创建一个窗口</a></td></tr>
+<tr><td>14. </td><td>KeyBoardHook.c</td><td><a target="_blank" href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/" title="详细请查看 Windows API 教程（七） hook 钩子监听">键盘全局监听</a></td></tr>
+<tr><td>15. </td><td>MouseHook.c</td><td><a target="_blank" href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/" title="详细请查看 Windows API 教程（七） hook 钩子监听">鼠标全局监听</a></td></tr>
+<tr><td>16. </td><td>hotkey_console.c</td><td><a target="_blank" href="/2013/08/20/windows-api-教程（八）-注册快捷键/" title="详细请查看 Windows API 教程（八） 注册快捷键">注册控制台快捷键</a></td></tr>
+<tr><td>17. </td><td>hotkey_window.c</td><td><a target="_blank" href="/2013/08/20/windows-api-教程（八）-注册快捷键/" title="详细请查看 Windows API 教程（八） 注册快捷键">注册窗口快捷键</a></td></tr>
+<tr><td>18. </td><td>hotkey_complex.c</td><td><a target="_blank" href="/2013/08/20/windows-api-教程（八）-注册快捷键/" title="详细请查看 Windows API 教程（八） 注册快捷键">注册复杂的组合快捷键</a></td></tr>
 </table>
 
 <a target="_blank" rel="nofollow" href="http://pan.baidu.com/share/link?shareid=1445936613&amp;uk=941304789">windows 入门教程 实例下载地址</a>

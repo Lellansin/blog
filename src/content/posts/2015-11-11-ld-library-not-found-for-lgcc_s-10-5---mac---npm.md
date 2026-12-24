@@ -16,5 +16,5 @@ ld: library not found for -lgcc_s.10.5
 clang: error: linker command failed with exit code 1 (use -v to see invocation)  
 ```
 
-解决方案：
+解决方案：<br />
 到 AppStore 中安装 XCode 7。装完以后，打开 XCode 并且接受 license 协议。更新之后，node-gyp 编译就没有这个问题了。

@@ -15,7 +15,7 @@ wpId: 1641
 npm install express-anti-leech
 ```
 
-目前版本已经更新，新的成熟版本的使用参见 <a href="http://www.lellansin.com/node-js-express-%e9%98%b2%e7%9b%97%e9%93%be%e6%a8%a1%e5%9d%97-anti-leech.html" title="node.js express 防盗链模块 anti-leech" target="_blank">node.js express 防盗链模块 express-anti-leech</a>
+目前版本已经更新，新的成熟版本的使用参见 <a href="/2014/09/21/node-js-express-防盗链模块-anti-leech/" title="node.js express 防盗链模块 anti-leech" target="_blank">node.js express 防盗链模块 express-anti-leech</a>
 
 旧版的示意：
 

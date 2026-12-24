@@ -29,18 +29,18 @@ wpId: 261
 
 1. 在/usr/share/applications目录下创建Webqq启动器配置文件
 
-cd /usr/share/applications
+cd /usr/share/applications<br />
 vim Webqq.desktop
 
 2. Webqq.desktop并保存。简单的配置示例：
 
-[Desktop Entry]
-Version=1.0
-Name=Webqq
-Exec="/usr/bin/alltray" -t 5 -s /opt/google/chrome/google-chrome --app="http://web.qq.com"
-Terminal=false
-Icon=/home/lellansin/Desktop/qq.png
-Type=Application
+[Desktop Entry]<br />
+Version=1.0<br />
+Name=Webqq<br />
+Exec="/usr/bin/alltray" -t 5 -s /opt/google/chrome/google-chrome --app="http://web.qq.com"<br />
+Terminal=false<br />
+Icon=/home/lellansin/Desktop/qq.png<br />
+Type=Application<br />
 Categories=Development
 
 如何想要将图标放在桌面上，可直接将该webqq.desktop文件copy或者ln至桌面即可

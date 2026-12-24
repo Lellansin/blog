@@ -18,7 +18,7 @@ http://你的网站/wp-admin
 
 很有可能是用root账户上传或者解压的网站。这个时候网站运行时，是没有roo权限的，所以就没办法在root账户的文件夹下做修改。
 
-解决方案：
+解决方案：<br />
 到 wp-content 目录下新建 uploads 文件夹并且通过chmod设置其权限。如果775不行，就设置777
 
 ```bash
@@ -31,7 +31,7 @@ chmod 775 uploads -R
 
 这里主要说下用 putty 怎么安装
 
-首先我们要找到这个插件。那么博主这里建议大家用wp自带的插件搜索去找插件。（百度到名字之后也用这个自带的去搜）
+首先我们要找到这个插件。那么博主这里建议大家用wp自带的插件搜索去找插件。（百度到名字之后也用这个自带的去搜）<br />
 例如这里要安装SyntaxHighlighter Evolved这个代码高亮插件
 
 首先通过左侧的 插件 -&gt; 安装插件 -&gt; 输入 SyntaxHighlighter Evolved 插件名 -&gt; 搜索插件
@@ -47,7 +47,7 @@ wget http://downloads.wordpress.org/plugin/syntaxhighlighter.zip
 unzip syntaxhighlighter.zip
 ```
 
-接着刷新一下后台的插件列表就能看到新的插件了。
+接着刷新一下后台的插件列表就能看到新的插件了。<br />
 如果是用ftp的话，就直接下载下来然后用ftp上传到plugins目录也是一样的。
 
 <h1>如何插件安装主题？</h1>
@@ -62,5 +62,5 @@ unzip syntaxhighlighter.zip
 添加诸如百度统计之类的SEO流浪统计工具。。。。待添加
 
 <h1>博客备份</h1>
-先简单说哈，整个网站拷贝下来，然后数据库导出一下就可以了。
+先简单说哈，整个网站拷贝下来，然后数据库导出一下就可以了。<br />
 详细回头再说，博主先睡觉了。。

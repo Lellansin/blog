@@ -124,14 +124,14 @@ http.createServer(app).listen(app.get('port'), function(){
 });
 ```
 
-根据路由配置，我们知道有两个路径是可以访问的：
-一个是 http://127.0.0.1:3000 即默认的根目录 '/'
+根据路由配置，我们知道有两个路径是可以访问的：<br />
+一个是 http://127.0.0.1:3000 即默认的根目录 '/'<br />
 还有一个是 http://127.0.0.1:3000/users 即 '/users'
 
 我们可以访问 http://127.0.0.1:3000/users 看下, 页面上显示 respond with a resource。 这个地方
 
-根据：
-var user = require('./routes/user');
+根据：<br />
+var user = require('./routes/user');<br />
 app.get('/users', user.list);
 
 可以找到在 /routes/user.js 
@@ -146,8 +146,8 @@ exports.list = function(req, res){
 };
 ```
 
- 这里面的参数 req 是 request 的简写，即客户端发上来的请求
-res 是 response 的简写，是服务端的响应。
+ 这里面的参数 req 是 request 的简写，即客户端发上来的请求<br />
+res 是 response 的简写，是服务端的响应。<br />
 res.send("respond with a resource"); 是指服务端下发一个字符串，内容就是刚才页面上看到的了。
 
 你也可以修改一下这个字符串看看，不过需要注意的时候修改之后，node app 需要重新启动一次（这个可以通过一些模块来解决重启的问题）。

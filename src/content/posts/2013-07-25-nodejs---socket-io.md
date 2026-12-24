@@ -9,15 +9,15 @@ tags: []
 wpId: 1172
 ---
 
-前置条件：
-确保安装 python 2.7 （默认目录）
+前置条件：<br />
+确保安装 python 2.7 （默认目录）<br />
 确保安装 visual stduio 2008 或以上 （博主是 visual studio 2010）
 
-其他信息：
-博主测试系统：xp、win7 x64
+其他信息：<br />
+博主测试系统：xp、win7 x64<br />
 node 版本：v0.10.13
 
-开始安装：
+开始安装：<br />
 最开始的时候照着<a href="http://socket.io/#how-to-use" rel="nofollow">socket.io</a>官网上的方法就直接
 
 ```bash

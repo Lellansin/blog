@@ -9,7 +9,7 @@ tags: []
 wpId: 2419
 ---
 
-Node.js 的 8.0 版本终于发布了，等了两天没人测评，于是决定抛砖引玉。
+Node.js 的 8.0 版本终于发布了，等了两天没人测评，于是决定抛砖引玉。<br />
 首先需要说明的是，由于不方便拿业务代码测试来评测，所以本次基准测试（benchmark）毫无新意的沿用了 bluebird 的基准测试。测试比较的的内容是多个异步模式（async pattern）之间的性能对比。
 
 目前 Node.js 业内比较异步模式性能比较靠谱的方式是基于 Gorki Kosev's 的 《Analysis of generators and other async patterns in node》 的 benchmark。该 benchmark 模拟会模拟同时混合大量同步与异步操作的处理场景。具体指标是处理这些操作消耗的时间（ms）以及内存（MB）。
@@ -70,7 +70,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 
 <img class="content_image" src="https://pic3.zhimg.com/v2-9fc6e27cf9219c4d129e94380b64d996_b.png" />
 
-在内存占用方面可以看到 native 的 promise 较之前的版本有明显的下降，已经达到 <a href="https://github.com/caolan/async">async</a> 模块的水平了。
+在内存占用方面可以看到 native 的 promise 较之前的版本有明显的下降，已经达到 <a href="https://github.com/caolan/async">async</a> 模块的水平了。<br />
 <img class="content_image" src="https://pic3.zhimg.com/v2-0444b8b824cb6366d3eef432e0435a8e_b.png" />
 
 完整执行数据 （ms）

@@ -28,7 +28,7 @@ Unix系统的模块手册，可以通过包含Windows PowerShell的帮助来支�
 get-help get-service
 ```
 
-<a href="http://www.lellansin.com/wp-content/uploads/2012/11/图片2.jpg"><img class="alignnone size-full wp-image-185" title="图片2" src="http://www.lellansin.com/wp-content/uploads/2012/11/图片2.jpg" alt="" width="501" height="323" /></a>
+<a href="http://www.lellansin.com/wp-content/uploads/2012/11/图片2.jpg"><img class="alignnone size-full wp-image-185" title="图片2" src="http://www.lellansin.com/wp-content/uploads/2012/11/图片2.jpg" alt="" width="501" height="323" /></a><br />
 支持Tab键补充单词，所以输入Get-并按下Tab键补完匹配的命令。当然还可以完成参数。
 
 PowerShell还具有Unix风格的命令。Get-ChildItem 命令可以列出文件和目录，就像Unix中的LS。幸运的是，Get-ChildItem是LS的别名，如果你精通Unix shells的话，那么肯定很容易上手。当然这里面，还有有大量的DOS和Unix风格的其他别名：
@@ -56,8 +56,8 @@ console.log(stdout);
 .stdin.end();
 ```
 
-调用的基本形式是powershell.exe -Command "..." 。而结果应该是这样的：
-<a href="http://www.lellansin.com/wp-content/uploads/2012/11/图片3.jpg"><img class="alignnone size-full wp-image-186" title="图片3" src="http://www.lellansin.com/wp-content/uploads/2012/11/图片3.jpg" alt="" width="501" height="323" /></a>
+调用的基本形式是powershell.exe -Command "..." 。而结果应该是这样的：<br />
+<a href="http://www.lellansin.com/wp-content/uploads/2012/11/图片3.jpg"><img class="alignnone size-full wp-image-186" title="图片3" src="http://www.lellansin.com/wp-content/uploads/2012/11/图片3.jpg" alt="" width="501" height="323" /></a><br />
 同时，PowerShell还支持使用COM访问对象：
 
 ```javascript
@@ -87,5 +87,5 @@ console.log(stdout);
 	<li>Forking using the PowerShell binary is possible, which may help port modules that depend on Unix binaries</li>
 </ul>
 
-英文原文地址：
+英文原文地址：<br />
 <a href="http://dailyjs.com/2012/06/21/windows-and-node-6/">http://dailyjs.com/2012/06/21/windows-and-node-6/</a>

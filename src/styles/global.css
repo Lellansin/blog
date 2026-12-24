@@ -425,11 +425,19 @@ main {
   overflow-wrap: break-word;
 }
 
-.prose h2 {
+.prose h1 {
   margin: 2.2rem 0 0.9rem;
-  font-size: 1.4rem;
+  font-size: 1.55rem;
   line-height: 1.35;
-  padding-bottom: 0.3rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose h2 {
+  margin: 2rem 0 0.85rem;
+  font-size: 1.32rem;
+  line-height: 1.35;
+  padding-bottom: 0.28rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -450,6 +458,12 @@ main {
 
 .prose li {
   margin-bottom: 0.35rem;
+}
+
+.prose li::after {
+  content: "";
+  display: table;
+  clear: both;
 }
 
 .prose blockquote {

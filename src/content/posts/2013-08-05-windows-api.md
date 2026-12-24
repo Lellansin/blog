@@ -11,7 +11,7 @@ wpId: 1269
 
 <h1>简介</h1>
 
-　　动态链接库（DLL，全称Dynamic Link Library）进程之间共享使用的函数库。动态链接库提供了一种方法，是进程可以调用不属于其自身可执行代码的函数。函数的可执行代码位于一个DLL中，当调用DLL中的方法时，进程由原本自身的代码执行到DLL中。DLL有助于程序模块化，减少重复开发。
+　　动态链接库（DLL，全称Dynamic Link Library）进程之间共享使用的函数库。动态链接库提供了一种方法，是进程可以调用不属于其自身可执行代码的函数。函数的可执行代码位于一个DLL中，当调用DLL中的方法时，进程由原本自身的代码执行到DLL中。DLL有助于程序模块化，减少重复开发。<br />
 　　在这之前已经提到的多次的 kernel32.dll ，也即 windows 的核心DLL，我们进行 windows 编程开发中很多函数都是从其中导出。
 
 <h1>编写 DLL</h1>
@@ -146,6 +146,6 @@ VOID main(VOID)
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/08/TestDLL.zip" target="_blank">源码下载</a>
 
-上一讲：<a target="_blank" title="查看“Windows API教程（五） 线程编程”" href="http://www.lellansin.com/windows-api%e6%95%99%e7%a8%8b%ef%bc%88%e4%ba%94%ef%bc%89-%e7%ba%bf%e7%a8%8b%e7%bc%96%e7%a8%8b.html"> Windows API 教程（五） 线程编程</a>
+上一讲：<a target="_blank" title="查看“Windows API教程（五） 线程编程”" href="/2013/07/13/windows-api教程（五）-线程编程/"> Windows API 教程（五） 线程编程</a>
 
-下一讲：<a target="_blank" href="http://www.lellansin.com/?p=1305"> Windows API 教程（七） hook 监听</a>
+下一讲：<a target="_blank" href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/"> Windows API 教程（七） hook 监听</a>

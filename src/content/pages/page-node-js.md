@@ -13,4 +13,4 @@ wpId: 1241
 
 <h1>本站板书</h1>
 
-<a target="_blank" href="http://www.lellansin.com/?p=1307">Node.js 入门教程 第二讲 常见的全局对象</a>
+<a target="_blank" href="/2013/08/18/node-js-入门教程-第二讲-常见的全局对象（编写中）/">Node.js 入门教程 第二讲 常见的全局对象</a>

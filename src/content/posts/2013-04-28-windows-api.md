@@ -343,7 +343,7 @@ HANDLE WINAPI CreateToolhelp32Snapshot(
 );
 ```
 
-<span style="color:blue;">dwFlags</span> <span style="color:gray;">[输入参数]</span>
+<span style="color:blue;">dwFlags</span> <span style="color:gray;">[输入参数]</span><br />
 指明所需的系统快照。该参数可以是如下列表中的一个或多个值。
 
 <table>
@@ -385,7 +385,7 @@ HANDLE WINAPI CreateToolhelp32Snapshot(
 </tbody>
 </table>
 
-<span style="color:blue;">th32ProcessID</span> <span style="color:gray;">[输入参数]</span>
+<span style="color:blue;">th32ProcessID</span> <span style="color:gray;">[输入参数]</span><br />
 如果为0则获取所有进程的快照，如果不为零则获取该进程id的信息
 
 <h2>返回值</h2>
@@ -430,10 +430,10 @@ typedef struct tagPROCESSENTRY32
 } PROCESSENTRY32;
 ```
 
-MSDN 文档 ：
-<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms682489(v=vs.85).aspx" rel="nofollow">CreateToolhelp32Snapshot</a>
-<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684834(v=vs.85).aspx" rel="nofollow">Process32First</a>
-<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684836(v=vs.85).aspx" rel="nofollow">Process32Next</a>
+MSDN 文档 ：<br />
+<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms682489(v=vs.85).aspx" rel="nofollow">CreateToolhelp32Snapshot</a><br />
+<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684834(v=vs.85).aspx" rel="nofollow">Process32First</a><br />
+<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684836(v=vs.85).aspx" rel="nofollow">Process32Next</a><br />
 <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684839(v=vs.85).aspx" rel="nofollow">PROCESSENTRY32 结构体</a>
 
 <h1 id="ps">ps 查看进程列表</h1>
@@ -493,7 +493,7 @@ int main(int argc, char const *argv[])
 }
 ```
 
-因为是在命令行的环境下运行，所以直接F7生成exe即可，不需要直接执行。如果是拿lscmd来做实验的话，程序写好了还要找到exe复制到path目录下，感觉有点麻烦，为了方便大家也可以直接将程序的生成目录，改成博主开始使用的 F:mytools目录 (<a title="Permalink to Visual Studio 如何设置生成目录" href="http://www.lellansin.com/visual-studio-%e5%a6%82%e4%bd%95%e8%ae%be%e7%bd%ae%e7%94%9f%e6%88%90%e7%9b%ae%e5%bd%95.html" target="_blank" rel="bookmark noopener noreferrer">Visual Studio 如何设置生成目录</a>)
+因为是在命令行的环境下运行，所以直接F7生成exe即可，不需要直接执行。如果是拿lscmd来做实验的话，程序写好了还要找到exe复制到path目录下，感觉有点麻烦，为了方便大家也可以直接将程序的生成目录，改成博主开始使用的 F:mytools目录 (<a title="Permalink to Visual Studio 如何设置生成目录" href="/2013/05/29/visual-studio-如何设置生成目录/" target="_blank" rel="bookmark noopener noreferrer">Visual Studio 如何设置生成目录</a>)
 
 测试数据：
 
@@ -572,7 +572,7 @@ HANDLE WINAPI OpenProcess(
 
 <h3>返回值</h3>
 
-如果函数成功，返回值为指定进程的句柄。
+如果函数成功，返回值为指定进程的句柄。<br />
 如果函数失败，返回值为NULL。可以使用 <span style="color:orange;">GetLastError</span> 函数获得错误的附加信息。
 
 MSDN: <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684320(v=vs.85).aspx" rel="nofollow">OpenProcess</a>
@@ -596,8 +596,8 @@ BOOL WINAPI TerminateProcess(
 
 设置通过使用该方法退出的进程与线程的退出码？(exit code 嘛，博主觉得返回值更好理解一些)。 使用<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms683190(v=vs.85).aspx" rel="nofollow"><span style="color:orange;">GetExitCodeProcess</span></a>函数可以可以获取到进程退出时返回的值。使用<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms683190(v=vs.85).aspx" rel="nofollow"><span style="color:orange;">GetExitCodeThread</span></a>函数可以获取到线程退出时返回的值。
 
-返回值
-函数执行成功，返回值为非零。
+返回值<br />
+函数执行成功，返回值为非零。<br />
 函数执行失败，返回值为零。更多信息可以通过<a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms679360(v=vs.85).aspx" rel="nofollow">GetLastError</a>函数获取。
 
 <h1 id="kill">kill 终止进程</h1>
@@ -715,7 +715,7 @@ Lscmd>kill 5844
 5568    4180    1       8       ps.exe
 ```
 
-在其中一个lscmd中打开cmd，我们很直观的就能看到cmd.exe的父进程就是该lscmd.exe。
+在其中一个lscmd中打开cmd，我们很直观的就能看到cmd.exe的父进程就是该lscmd.exe。<br />
 仔细看我们可以发现，我打开了两个lscmd程序，而这个两个进程的父进程则是explorer.exe(1676)即我们的桌面，不论是通过win+r调用还是双击打开，实际上都需要explorer为其新建一个进程来运行我们打开的程序。
 
 概念上理解之后，剩下的就是熟悉API了，各位可以参照上面的 "更多改进" 来编写一些程序提高API的熟练度
@@ -726,5 +726,5 @@ Lscmd>kill 5844
 
 <h1><a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-api" target="_blank" rel="noopener noreferrer">文章索引</a></h1>
 
-上一讲：<a title="windows 编程之路（三） 文件系统" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html">windows 编程之路（三） 文件系统</a>
+上一讲：<a title="windows 编程之路（三） 文件系统" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html">windows 编程之路（三） 文件系统</a><br />
 下一讲：<a title="windows 编程之路（五） 线程编程" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%BA%94%EF%BC%89-%E7%BA%BF%E7%A8%8B%E7%BC%96%E7%A8%8B.html">windows 编程之路（五） 线程编程</a>

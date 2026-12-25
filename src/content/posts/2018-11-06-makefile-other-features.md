@@ -1,6 +1,6 @@
 ---
 title: "Unix Makefile 教程：其他特性"
-description: "递归使用 make 的方式即在 Makefile 中将 make 用作命令。这个用法的主要用途是将一个大系统的拆成多个子系统i组合编译时。比如说，你有一个名为 \subdir' 的子目录，它有自己的 Makefile，并且您希望在包含 Makefile 的子目录上运行 make。"
+description: "递归使用 make 的方式即在 Makefile 中将 make 用作命令。这个用法的主要用途是将一个大系统拆成多个子系统组合编译时。比如说，你有一个名为 subdir 的子目录，它有自己的 Makefile，并且您希望在包含 Makefile 的子目录上运行 make。"
 date: 2018-11-06T18:00:00+08:00
 permalink: "/2018/11/06/makefile-other-features/"
 lang: "zh"

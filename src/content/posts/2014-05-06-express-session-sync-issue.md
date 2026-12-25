@@ -23,7 +23,7 @@ epxress.session 用的是 connect 的 session 中间件，而 session 中间件�
         if (req.session) return next();
         /*
           req.session 还没有则
-          通过 session 的 store 对象获取一份当前的 session 数据
+通过 session 的 store 对象获取一份当前的 session 数据
           保存在 req.session 中
           ...
         */

@@ -53,15 +53,15 @@ HANDLE WINAPI CreateThread(
 <tr><th>Value</th><th>Meaning</th></tr>
 <tr>
 	<td>0</td>
-	<td>线程创建后立即开始执行。</td>
+<td>线程创建后立即开始执行。</td>
 </tr>
 <tr>
 	<td><font color="violet">CREATE_SUSPENDED</font><br /><font color="grey">0x00000004</font></td>
-	<td>该线程创建之后处于悬挂状态, 知道调用 ResumeThread 函数才开始执行。</td>
+<td>该线程创建之后处于悬挂状态, 知道调用 ResumeThread 函数才开始执行。</td>
 </tr>
 <tr>
 	<td><font color="violet">STACK_SIZE_PARAM_IS_A_RESERVATION</font><br /><font color="grey">0x00010000</font></td>
-	<td>前面的 dwStackSize 参数指明栈初始的保留大小。 如果这个 flag 没有立起来,则由 dwStackSize 参数来指明提交大小（commit size）。（以上来组MSDN）注意区别commit size 和 reserved size。没有竖该flag的情况下，dwStackSize这个参数用来调整一开始commit给栈的空间，即initially commit size。那么调整了commit size后，reserved size应该怎么有什么相应的调整呢？如果dwStackSize小于默认reserve大小，则reserve   size使用默认reserve大小；如果dwStackSize大于默认reserve size，则reserve size将会向上取整变成1MB的整数倍。如果要求默认的StackSize为64K，则将设置/Stack:65536</td>
+<td>前面的 dwStackSize 参数指明栈初始的保留大小。 如果这个 flag 没有立起来,则由 dwStackSize 参数来指明提交大小（commit size）。（以上来组MSDN）注意区别commit size 和 reserved size。没有竖该flag的情况下，dwStackSize这个参数用来调整一开始commit给栈的空间，即initially commit size。那么调整了commit size后，reserved size应该怎么有什么相应的调整呢？如果dwStackSize小于默认reserve大小，则reserve   size使用默认reserve大小；如果dwStackSize大于默认reserve size，则reserve size将会向上取整变成1MB的整数倍。如果要求默认的StackSize为64K，则将设置/Stack:65536</td>
 </tr>
 </table>
 

@@ -27,35 +27,36 @@ wpId: 813
 <div>&nbsp;</div>
 <div>我们用CHM Editor新建一个一个chm，然后来观察其中的content.hhc文件：</div>
 <div>
-<div class="cnblogs_code">
-<pre><span style="color:#0000ff;">&lt;</span><span style="color:#800000;">HTML</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;</span><span style="color:#800000;">HEAD</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;</span><span style="color:#800000;">meta </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="GENERATOR"</span><span style="color:#ff0000;"> content</span><span style="color:#0000ff;">="CHM Editor"</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">HEAD</span><span style="color:#0000ff;">&gt;&lt;</span><span style="color:#800000;">BODY</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;</span><span style="color:#800000;">OBJECT </span><span style="color:#ff0000;">type</span><span style="color:#0000ff;">="text/site properties"</span><span style="color:#0000ff;">&gt;</span>
 
-<span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">OBJECT</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;</span><span style="color:#800000;">UL</span><span style="color:#0000ff;">&gt;</span>
-  <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">LI</span><span style="color:#0000ff;">&gt;</span> <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">OBJECT </span><span style="color:#ff0000;">type</span><span style="color:#0000ff;">="text/sitemap"</span><span style="color:#0000ff;">&gt;</span>
-    <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Name"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="Chapter I"</span><span style="color:#0000ff;">&gt;</span>
-    <span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">OBJECT</span><span style="color:#0000ff;">&gt;</span>
-  <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">UL</span><span style="color:#0000ff;">&gt;</span>
-    <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">LI</span><span style="color:#0000ff;">&gt;</span> <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">OBJECT </span><span style="color:#ff0000;">type</span><span style="color:#0000ff;">="text/sitemap"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Name"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="Topic 1"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Local"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="page_1.html"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">OBJECT</span><span style="color:#0000ff;">&gt;</span>
-    <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">LI</span><span style="color:#0000ff;">&gt;</span> <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">OBJECT </span><span style="color:#ff0000;">type</span><span style="color:#0000ff;">="text/sitemap"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Name"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="Topic 2"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Local"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="page_2.html"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">OBJECT</span><span style="color:#0000ff;">&gt;</span>
-    <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">LI</span><span style="color:#0000ff;">&gt;</span> <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">OBJECT </span><span style="color:#ff0000;">type</span><span style="color:#0000ff;">="text/sitemap"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Name"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="Topic 3"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;</span><span style="color:#800000;">param </span><span style="color:#ff0000;">name</span><span style="color:#0000ff;">="Local"</span><span style="color:#ff0000;"> value</span><span style="color:#0000ff;">="page_3.html"</span><span style="color:#0000ff;">&gt;</span>
-      <span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">OBJECT</span><span style="color:#0000ff;">&gt;</span>
-  <span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">UL</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">UL</span><span style="color:#0000ff;">&gt;</span>
-<span style="color:#0000ff;">&lt;/</span><span style="color:#800000;">BODY</span><span style="color:#0000ff;">&gt;&lt;/</span><span style="color:#800000;">HTML</span><span style="color:#0000ff;">&gt;</span></pre>
-</div>
+```html
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="CHM Editor">
+</HEAD><BODY>
+<OBJECT type="text/site properties">
+
+</OBJECT>
+<UL>
+  <LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Chapter I">
+    </OBJECT>
+  <UL>
+    <LI> <OBJECT type="text/sitemap">
+      <param name="Name" value="Topic 1">
+      <param name="Local" value="page_1.html">
+      </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+      <param name="Name" value="Topic 2">
+      <param name="Local" value="page_2.html">
+      </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+      <param name="Name" value="Topic 3">
+      <param name="Local" value="page_3.html">
+      </OBJECT>
+  </UL>
+</UL>
+</BODY></HTML>
+```
 <p>其中，以下部分为文件夹节点：</p>
 </div>
 <div>

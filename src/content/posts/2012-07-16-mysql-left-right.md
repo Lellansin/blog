@@ -11,18 +11,20 @@ wpId: 786
 
 <p>RIGHT(<em>str</em>,<em>len</em>)</p>
 <p>从字符串<em>str</em> 开始，返回最右<em>len</em> 字符。</p>
-<div class="cnblogs_code">
-<pre><span style="color:#0000ff;">SELECT</span> <span style="color:#808080;">RIGHT</span>(<span style="color:#ff0000;">'</span><span style="color:#ff0000;">foobarbar</span><span style="color:#ff0000;">'</span>, <span style="color:#800000;font-weight:bold;">4</span>);</pre>
-</div>
+
+```text
+SELECT RIGHT('foobarbar', 4);
+```
 <p>结果：</p>
 <p>'rbar'</p>
 <p>PS：这个函数支持多字节字元。&nbsp;</p>
 <p>&nbsp;</p>
 <p>LEFT(<em>str</em>,<em>len</em>)</p>
 <p>返回从字符串<em>str</em> 开始的<em>len</em> 最左字符。</p>
-<div class="cnblogs_code">
-<pre><span style="color:#0000ff;">SELECT</span> <span style="color:#808080;">LEFT</span>(<span style="color:#ff0000;">'</span><span style="color:#ff0000;">foobarbar</span><span style="color:#ff0000;">'</span>, <span style="color:#800000;font-weight:bold;">5</span>);</pre>
-</div>
+
+```text
+SELECT LEFT('foobarbar', 5);
+```
 <p>结果：</p>
 <p>'fooba'</p>
 <p>&nbsp;</p>

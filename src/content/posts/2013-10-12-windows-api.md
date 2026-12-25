@@ -14,7 +14,7 @@ wpId: 1415
 <ul>
 <li><a href="#基础概念">基础概念</a></li>
 	<ul><li><a href="#ip地址">ip 地址</a></li>
-	<li><a href="#服务端与客户端">服务端与客户端</a></li>
+<li><a href="#服务端与客户端">服务端与客户端</a></li>
 	<li><a href="#socket ">Socket 基础概念</a></li>
 	<li><a href="#file">头文件和库文件</a></li></ul>
 <li><a href="#common_function">常用函数</a></li>

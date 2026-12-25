@@ -78,9 +78,9 @@ wpId: 675
 	<tr><td>MoveFile</td><td>文件移动</td></tr>
 	<tr><td>CreateDirectory</td><td>创建一个目录</td></tr>
 	<tr><td>RemoveDirectory</td><td>删除一个目录</td></tr>
-	<tr><td>GetCurrentDirectory</td><td>获取当前程序所在目录</td></tr>
-	<tr><td>SetCurrentDirectory</td><td>设置当前程序所在目录</td></tr>
-	<tr><td>FindFirstFile</td><td>查找指定目录下的第一个文件</td></tr>
+<tr><td>GetCurrentDirectory</td><td>获取当前程序所在目录</td></tr>
+<tr><td>SetCurrentDirectory</td><td>设置当前程序所在目录</td></tr>
+<tr><td>FindFirstFile</td><td>查找指定目录下的第一个文件</td></tr>
 	<tr><td>FindNextFile</td><td>查找下一个文件</td></tr>
 	<tr><td>LockFile</td><td>文件锁定</td></tr>
 	<tr><td>UnlockFile</td><td>文件解锁</td></tr>
@@ -100,9 +100,9 @@ wpId: 675
 
 <table>
 	<tr><td>CreateFileMapping</td><td>创建文件的映射对象</td></tr>
-	<tr><td>MapViewOfFile</td><td>创建视图，将创建的文件映射对象到当前进程的地址空间中</td></tr>
-	<tr><td>FlushViewOfFile</td><td>将视图中数据都写入磁盘，对视图的操作都会反映到磁盘上的文件中</td></tr>
-	<tr><td>OpenFileMapping</td><td>打开已存在的文件映射</td></tr>
+<tr><td>MapViewOfFile</td><td>创建视图，将创建的文件映射对象到当前进程的地址空间中</td></tr>
+<tr><td>FlushViewOfFile</td><td>将视图中数据都写入磁盘，对视图的操作都会反映到磁盘上的文件中</td></tr>
+<tr><td>OpenFileMapping</td><td>打开已存在的文件映射</td></tr>
 	<tr><td>UnmapViewOfFile</td><td>取消文件映射</td></tr>
 	<tr><td>QueryDosDevice</td><td>查询 MS-DOS 设备的名称</td></tr>
 </table>
@@ -160,20 +160,20 @@ HANDLE WINAPI CreateFile(
 <tr><td>0</td><td>阻止其他进程对当前文件或设备进行删除或读写</td></tr>
 <tr>
 	<td><font color="purple">FILE_SHARE_DELETE</font></td>
-	<td>允许其他进程通过 “删除” 权限打开。
+<td>允许其他进程通过 “删除” 权限打开。
 因此其他进程无法通过 “删除” 权限打开当前文件或设备。
 如果没有设置该项，但是该文件或设备已经以 “删除” 的权限打开，那么 这个方法会调用失败。
 注： “删除”  权限 允许 “删除” 和重命名操作。
 </td></tr>
 <tr>
 	<td><font color="purple">FILE_SHARE_READ</font></td>
-	<td>允许其他进程通过 “读取” 权限打开。
+<td>允许其他进程通过 “读取” 权限打开。
 因此其他进程无法通过 “读取” 权限打开当前文件或设备。
 如果没有设置该项，但是该文件或设备已经以 “读取” 的权限打开，那么 这个方法会调用失败。
 </td></tr>
 <tr>
 	<td><font color="purple">FILE_SHARE_WRITE</font></td>
-	<td>允许其他进程通过 “写入” 权限打开。
+<td>允许其他进程通过 “写入” 权限打开。
 因此其他进程无法通过“写入”权限打开当前文件或设备。
 如果没有设置该项，但是该文件或设备已经以 “写入” 的权限打开，或者已经有一个文件以执行的权限打开，那么这个方法会调用失败。
 </td></tr>
@@ -200,7 +200,7 @@ HANDLE WINAPI CreateFile(
 
 <tr>
 	<td><font color="purple">CREATE_NEW</font></td>
-	<td>仅当该文件不存在时创建一个新文件。
+<td>仅当该文件不存在时创建一个新文件。
 如果指定的文件存在，这个方法会失败 并且 last-error 会被设置成 <font color="purple">ERROR_FILE_EXISTS</font> (80)。
 如果指定的文件不存在并且文件名是一个可写目录下的有效路径，一个新的文件会被创建。
 </td></tr>
@@ -214,13 +214,13 @@ HANDLE WINAPI CreateFile(
 
 <tr>
 	<td><font color="purple">OPEN_EXISTING</font></td>
-	<td>仅当该文件或设备存在时，打开它。
+<td>仅当该文件或设备存在时，打开它。
 如果指定的文件或设备不存在，这个方法会失败 并且 last-error 会被设置成 <font color="purple">ERROR_FILE_NOT_FOUND</font> (2)。
 </td></tr>
 
 <tr>
 	<td><font color="purple">TRUNCATE_EXISTING</font></td>
-	<td>打开一个文件并且清空(truncates)它(仅当该文件存在)。
+<td>打开一个文件并且清空(truncates)它(仅当该文件存在)。
 如果指定的文件 不存在,这个方法会失败 并且 last-error 会被设置成 <font color="purple">ERROR_FILE_NOT_FOUND</font> (2)。
 这个过程的调用必须设置 dwDesiredAccess 参数为 GENERIC_WRITE 。
 </td></tr>
@@ -237,25 +237,25 @@ HANDLE WINAPI CreateFile(
 </tr>
 <tr>
 	<td><font color="purple">FILE_ATTRIBUTE_ARCHIVE</font></td>
-	<td>存档文件 应用程序 使用这个属性来 标记文件的 备份或删除</td>
+<td>存档文件 应用程序 使用这个属性来 标记文件的 备份或删除</td>
 </tr>
 <tr>
 	<td><font color="purple">FILE_ATTRIBUTE_ENCRYPTED</font></td>
-	<td>加密文件, 这意味着文件中的所有数据都是加密的. 对于一个目录而言, 这意味着其包含的文件以及子目录都默认是加密的。 更多的信息，请搜索 File Encryption。
+<td>加密文件, 这意味着文件中的所有数据都是加密的. 对于一个目录而言, 这意味着其包含的文件以及子目录都默认是加密的。 更多的信息，请搜索 File Encryption。
 如果 <font color="purple">FILE_ATTRIBUTE_SYSTEM</font> 也同时被设置，那么该属性不会起任何作用。
 PS: 该属性在 windows 的家庭版、家庭高级版、Starter或者ARM版本上不支持</td>
 </tr>
 <tr>
 	<td><font color="purple">FILE_ATTRIBUTE_HIDDEN</font></td>
-	<td>隐藏文件。 请不要将其放在普通的目录下.</td>
+<td>隐藏文件。 请不要将其放在普通的目录下.</td>
 </tr>
 <tr>
 	<td><font color="purple">FILE_ATTRIBUTE_NORMAL</font></td>
-	<td>未设置其他属性。只能单独使用(不能 “|” )</td>
+<td>未设置其他属性。只能单独使用(不能 “|” )</td>
 </tr>
 <tr>
 	<td><font color="purple">FILE_ATTRIBUTE_OFFLINE</font></td>
-	<td>离线存储文件该属性表明文件数据被物理的移动到离线存储器(offline storage)。
+<td>离线存储文件该属性表明文件数据被物理的移动到离线存储器(offline storage)。
 该属性通常用于操作远程文件。应用程序请不要随意地设置该属性.</td>
 </tr>
 <tr>

@@ -508,9 +508,9 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 <h3>小结</h3>
 
 <ul>
-    <li>neo 版的 <a class="" href="https://www.npmjs.com/package/neo-async">async</a> 依旧是最快的异步解决方案。</li>
-    <li>依赖 native 版本的实现（promise/co 等）都有一定程度的性能、内存提升（不过提升的不是很多）。</li>
-    <li>native 的 promise 在提升之后性能已与 async 模块相当，并且 bluebird 的实现与 native 版本差距进一步缩小，bluebird 已经没有成倍的优势。</li>
+<li>neo 版的 <a class="" href="https://www.npmjs.com/package/neo-async">async</a> 依旧是最快的异步解决方案。</li>
+<li>依赖 native 版本的实现（promise/co 等）都有一定程度的性能、内存提升（不过提升的不是很多）。</li>
+<li>native 的 promise 在提升之后性能已与 async 模块相当，并且 bluebird 的实现与 native 版本差距进一步缩小，bluebird 已经没有成倍的优势。</li>
 </ul>
 
 PS：目前该 benchmark 尚未加入 async/await （笔者已经提了 issue，在考虑要不要自己撸），加入之后会更新本文。

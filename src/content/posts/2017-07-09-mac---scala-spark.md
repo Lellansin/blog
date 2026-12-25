@@ -1,5 +1,5 @@
 ---
-title: "Mac 安装 scala &amp; spark"
+title: "Mac 安装 scala & spark"
 description: "然后就可以 hello world 了"
 date: 2017-07-09T17:40:59+08:00
 permalink: "/2017/07/09/mac-安装-scala-spark/"

@@ -81,9 +81,9 @@ console.log(stdout);
 这个可以在什么地方用到？好吧，我觉得某些基于Unix开发的程序和模块可以更容易的移植到Windows上来。而Windows开发者也可以不用准备一些额外的程序来使用某些接口(比如虚拟机...笔者注)。
 <h1>总结</h1>
 <ul>
-	<li>PowerShell是一个命令行shell，脚本语言，并且与NET层集成</li>
-	<li>它有支持的帮助文件，并且是可扩展的</li>
-	<li>命令经常操作对象，而不是文本，并且对象可以当做通过管道输入输出(pipelined)</li>
+<li>PowerShell是一个命令行shell，脚本语言，并且与NET层集成</li>
+<li>它有支持的帮助文件，并且是可扩展的</li>
+<li>命令经常操作对象，而不是文本，并且对象可以当做通过管道输入输出(pipelined)</li>
 	<li>Forking using the PowerShell binary is possible, which may help port modules that depend on Unix binaries</li>
 </ul>
 

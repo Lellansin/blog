@@ -55,7 +55,7 @@ wpId: 634
 <table>
 <tr>
 	<td>Ftp server</td>
-	<td>一个linux上的ftp文件传送服务端，支持用 LeafFtp、Cuteftp、Xftp等常见ftp工具。</td>
+<td>一个linux上的ftp文件传送服务端，支持用 LeafFtp、Cuteftp、Xftp等常见ftp工具。</td>
 	<td>下载：<a href="http://pan.baidu.com/share/link?shareid=964857046&amp;uk=941304789" target="_blank">Ftp server.zip</a></td>
 </tr>
 </table>
@@ -64,7 +64,7 @@ wpId: 634
 <table>
 <tr>
 	<td>JSing</td>
-	<td>json对象的操作工具集，使用递归实现，可操作复杂的节点。</td>
+<td>json对象的操作工具集，使用递归实现，可操作复杂的节点。</td>
 	<td><a href="https://github.com/Lellansin/jsing" target="_blank">jSing on Github</a></td>
 </tr>
 <tr>
@@ -79,7 +79,7 @@ wpId: 634
 <tr><td>标题</td><td>简介</td><td>代码</td></tr>
 <tr>
 	<td>MultiFill</td>
-	<td>sublime text 插件，用于多处填充文字和数字，填充内容可以手动配置，排序方式也可以自选</td>
+<td>sublime text 插件，用于多处填充文字和数字，填充内容可以手动配置，排序方式也可以自选</td>
 	<td><a href="https://github.com/Lellansin/MultiFill" target="_blank">MultiFill on Github</a></td>
 </tr>
 <tr><td>标题</td><td>简介</td><td>代码</td></tr>

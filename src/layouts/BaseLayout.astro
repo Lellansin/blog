@@ -133,10 +133,6 @@ const ldPayload = jsonLd ?? defaultJsonLd;
         </a>
 
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="/" class={pathname === '/' || pathname === '/zh/' || pathname === '/en/' ? 'active' : ''}>
-            <span class="i18n-zh">首页</span>
-            <span class="i18n-en">Home</span>
-          </a>
           <a href="/archives/" class={pathname.startsWith('/archives') ? 'active' : ''}>
             <span class="i18n-zh">归档</span>
             <span class="i18n-en">Archives</span>

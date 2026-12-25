@@ -85,7 +85,7 @@ const translationUrl = translations.length > 0 ? translations[0].data.permalink 
 const giscusTerm =
   kind === 'post' && entry.data.translationKey ? `post:${entry.data.translationKey}` : undefined;
 
-const alternates = translations.length > 0
+const alternateEntries = translations.length > 0
   ? [
       { hreflang: lang === 'en' ? 'en' : 'zh-Hans', href: canonical },
       ...translations.map((tr) => ({
@@ -93,6 +93,13 @@ const alternates = translations.length > 0
         href: new URL(tr.data.permalink, SITE.url).href,
       })),
     ]
+  : [];
+
+const defaultAlternate =
+  alternateEntries.find((a) => a.hreflang === 'en') ?? alternateEntries[0];
+
+const alternates = defaultAlternate
+  ? [...alternateEntries, { hreflang: 'x-default', href: defaultAlternate.href }]
   : [];
 
 const jsonLd =

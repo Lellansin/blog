@@ -13,4 +13,4 @@ wpId: 1134
 
 Http Analyzer Std 是一款HTTP协议捕捉、分析的工具，功能很强大。在使用的过程中可能跟 360安全卫士 有冲突，需要关闭 360 之后在执行。启动记录只需按下绿色箭头的 Start键即可。
 
-<a href="http://www.lellansin.com/wp-content/uploads/2013/07/Http-Analyzer-Std.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/07/Http-Analyzer-Std.jpg" alt="" title="Http Analyzer Std" width="985" height="990" class="alignnone size-full wp-image-1135" /></a>
+<a href="/images/wayback-recovered/c64dfff938.jpg"><img src="/images/wayback-recovered/c64dfff938.jpg" alt="" title="Http Analyzer Std" width="985" height="990" class="alignnone size-full wp-image-1135" /></a>

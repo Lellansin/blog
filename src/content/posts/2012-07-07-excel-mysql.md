@@ -21,11 +21,11 @@ wpId: 792
 <div>&nbsp;</div>
 <div>方法二、</div>
 <div>假如要把如图所示的Excel表格导入到MySql<a class="keylink" href="http://www.2cto.com/database/" target="_blank">数据库</a>中，如图：</div>
-<div><img src="http://www.2cto.com/uploadfile/2012/0324/20120324011517414.jpg" alt="" /></div>
+<div><img src="/images/wayback-recovered/4714edded3.jpg" alt="" /></div>
 <div>&nbsp;</div>
 <div>步骤一：</div>
 <div>选取要导入的数据快儿，另外要多出一列，如下图：</div>
-<div><img src="http://www.2cto.com/uploadfile/2012/0324/20120324011529716.jpg" alt="" /><br /> </div>
+<div><img src="/images/wayback-recovered/2a3cadecf6.jpg" alt="" /><br /> </div>
 <div>步骤二：</div>
 <div>将选中的数据快儿拷贝到一个新建的表格工作薄，然后&ldquo;另存为&rdquo; －》&ldquo;文本文件(制表符分割)(*.txt)&rdquo;，假如存到&ldquo;D:data.txt&rdquo;这个位置里。如图：</div>
 <div><img src="http://www.2cto.com/uploadfile/2012/0324/20120324011541714.jpg" alt="" /><br /> </div>
@@ -36,7 +36,7 @@ wpId: 792
 <div><img src="http://www.2cto.com/uploadfile/2012/0324/20120324011553346.jpg" alt="" /><br /> </div>
 <div>现在数据已经全部导入到MySql里了，</div>
 <div>让我们来select一下吧，如图：</div>
-<div><img src="http://www.2cto.com/uploadfile/2012/0324/20120324011603533.jpg" alt="" /><br /> </div>
+<div><img src="/images/wayback-recovered/480795e802.jpg" alt="" /><br /> </div>
 <div>到此，数据由Excel到MySql的转换已经完成。</div>
 <div>下面说下，数据从MySql到Excel的转化，其过程其实还是借助那个&ldquo;制表符分割&rdquo;的文本文件。</div>
 <div>将如要将这个表中的男生信息导入到Excel中，可以这样。</div>

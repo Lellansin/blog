@@ -58,8 +58,8 @@ app.listen(app.get('port'), function() {
 });
 ```
 
-<img src="http://cnode.qiniudn.com/Fhrj4jMzo8Nh1rcqQfJvb0Miu0SQ"><br />
-<img src="http://cnode.qiniudn.com/Fkw8Kju1aRXhsi_NKz-A-Q618wGt"><br />
+<img src="/images/wayback-recovered/7072e2e2d9.jpg"><br />
+<img src="/images/wayback-recovered/28e951da7a.jpg"><br />
 测试内容：<code>localhost:8004</code> 在白名单之中，而 <code>127.0.0.1:8004</code> 不在白名单中，所以 <code>localhost:8004</code> 下访问正常，而 <code>127.0.0.1:8004</code> 下则被重定向到指定的图片。
 
 额，顺便说一句。。上面两张图片我是直接盗链 cnodejs.org 论坛的。。不知道他们会不会用我的反盗链模块诶。

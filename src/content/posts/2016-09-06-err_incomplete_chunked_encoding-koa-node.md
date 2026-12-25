@@ -15,4 +15,4 @@ wpId: 2170
 
 问题是，我随后注释掉这个依旧能没问题，所以是 nginx 闹脾气了需要重启？
 
-<img src="http://www.lellansin.com/wp-content/uploads/2016/09/5628dd6ecd9fa100f371_size30_w521_h534-292x300.jpg" alt="5628dd6ecd9fa100f371_size30_w521_h534" width="292" height="300" class="alignnone size-medium wp-image-2171" />
+<img src="/images/wayback-recovered/a71ca7fb6b.jpg" alt="5628dd6ecd9fa100f371_size30_w521_h534" width="292" height="300" class="alignnone size-medium wp-image-2171" />

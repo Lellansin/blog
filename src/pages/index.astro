@@ -60,22 +60,17 @@ const alternates = [
         <span class="i18n-en">Articles</span>
       </h2>
       <div class="lang-tabs" role="group" aria-label="Language filter">
-        <button class="lang-tab" type="button" data-filter="zh" aria-pressed="false">
-          中文 ({zhCount})
+        <button class="lang-tab" type="button" data-filter="zh" aria-pressed="false" title="中文">
+          ZH ({zhCount})
         </button>
-        <button class="lang-tab" type="button" data-filter="en" aria-pressed="false">
-          English ({enCount})
+        <button class="lang-tab" type="button" data-filter="en" aria-pressed="false" title="English">
+          EN ({enCount})
         </button>
         <button class="lang-tab" type="button" data-filter="all" aria-pressed="false">
           <span class="i18n-zh">全部</span>
           <span class="i18n-en">All</span> ({posts.length})
         </button>
       </div>
-    </div>
-
-    <div id="other-lang-banner" class="other-lang-banner" style="display:none;">
-      <span id="other-lang-text"></span>
-      <button id="other-lang-btn" type="button"></button>
     </div>
 
     <PostList posts={posts} initialLimit={25} />
@@ -92,16 +87,13 @@ const alternates = [
     </div>
   </section>
 
-  <script is:inline define:vars={{ zhCount, enCount }}>
+  <script is:inline>
     (function () {
       const PAGE_SIZE = 25;
       const list = document.getElementById('post-list');
       const items = list ? Array.from(list.querySelectorAll('.post-item')) : [];
       const tabs = Array.from(document.querySelectorAll('.lang-tab'));
       const loadMoreBtn = document.getElementById('load-more-btn');
-      const banner = document.getElementById('other-lang-banner');
-      const bannerText = document.getElementById('other-lang-text');
-      const bannerBtn = document.getElementById('other-lang-btn');
 
       let currentFilter = window.__SITE_LANG__ === 'en' ? 'en' : 'zh';
       let visibleLimit = PAGE_SIZE;
@@ -136,27 +128,6 @@ const alternates = [
 
         if (loadMoreBtn) {
           loadMoreBtn.style.display = matched > visibleLimit ? 'inline-flex' : 'none';
-        }
-
-        if (banner && bannerText && bannerBtn) {
-          if (filter === 'en' && zhCount > 0) {
-            banner.style.display = 'flex';
-            bannerText.textContent = `Showing English articles first. There are also ${zhCount} technical articles in Chinese (中文).`;
-            bannerBtn.textContent = `View All (${zhCount + enCount})`;
-            bannerBtn.onclick = () => applyFilter('all', true);
-          } else if (filter === 'zh' && enCount > 0) {
-            banner.style.display = 'flex';
-            bannerText.textContent = `当前优先展示中文文章，站内还有 ${enCount} 篇英文 AI 深度文章。`;
-            bannerBtn.textContent = `查看 English (${enCount})`;
-            bannerBtn.onclick = () => {
-              document.documentElement.setAttribute('data-ui-lang', 'en');
-              localStorage.setItem('site-lang', 'en');
-              window.__SITE_LANG__ = 'en';
-              applyFilter('en', true);
-            };
-          } else {
-            banner.style.display = 'none';
-          }
         }
       }
 

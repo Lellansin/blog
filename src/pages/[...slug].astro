@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Comments from '../components/Comments.astro';
-import { SITE, UI, estimateReadingTime, formatDate, slugifyTaxonomy, stripSlashes } from '../lib/i18n';
+import { FEATURED_SERIES, SITE, UI, estimateReadingTime, formatDate, slugifyTaxonomy, stripSlashes } from '../lib/i18n';
 import { getAllPages, getAllPosts, getCommentsForPath } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -181,6 +181,22 @@ const jsonLd =
         </div>
       )}
     </header>
+
+    {kind === 'page' && entry.data.permalink === '/tutorials/' && (
+      <section style="margin:1.25rem 0 2rem;">
+        <div class="section-head">
+          <h2 class="section-title">{t.featuredSeries}</h2>
+        </div>
+        <div class="series-grid">
+          {FEATURED_SERIES.map((s) => (
+            <a class="series-card" href={s.href}>
+              <strong>{s.title}</strong>
+              <span>{s.desc}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <div class="prose">
       <Content />

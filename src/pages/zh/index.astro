@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
-import { FEATURED_SERIES, SITE } from '../../lib/i18n';
+import { SITE } from '../../lib/i18n';
 import { getAllPosts } from '../../lib/posts';
 
 const allPosts = await getAllPosts();
@@ -31,21 +31,6 @@ const alternates = [
         <>另收录 <a href="/en/">{enCount} 篇英文文章 →</a></>
       )}
     </p>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <h2 class="section-title">经典系列教程</h2>
-      <a href="/tutorials/" style="font-size:0.86rem;">全部教程 →</a>
-    </div>
-    <div class="series-grid">
-      {FEATURED_SERIES.map((s) => (
-        <a class="series-card" href={s.href}>
-          <strong>{s.title}</strong>
-          <span>{s.desc}</span>
-        </a>
-      ))}
-    </div>
   </section>
 
   <section>

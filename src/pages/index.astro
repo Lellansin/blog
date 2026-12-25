@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
-import { FEATURED_SERIES, SITE } from '../lib/i18n';
+import { SITE } from '../lib/i18n';
 import { getAllPosts } from '../lib/posts';
 
 const posts = await getAllPosts();
@@ -36,21 +36,6 @@ const alternates = [
         Notes on AI Agents, software architecture, Node.js, C/C++, and systems engineering — {posts.length} bilingual articles archived since 2011.
       </span>
     </p>
-  </section>
-
-  <section class="i18n-zh">
-    <div class="section-head">
-      <h2 class="section-title">经典系列教程</h2>
-      <a href="/tutorials/" style="font-size:0.86rem;">查看全部教程 →</a>
-    </div>
-    <div class="series-grid">
-      {FEATURED_SERIES.map((s) => (
-        <a class="series-card" href={s.href}>
-          <strong>{s.title}</strong>
-          <span>{s.desc}</span>
-        </a>
-      ))}
-    </div>
   </section>
 
   <section class="i18n-en">

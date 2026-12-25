@@ -9,7 +9,6 @@ const zhPosts = posts.filter((p) => p.data.lang === 'zh');
 const enPosts = posts.filter((p) => p.data.lang === 'en');
 const zhCount = zhPosts.length;
 const enCount = enPosts.length;
-const featuredEn = enPosts.slice(0, 4);
 
 const alternates = [
   { hreflang: 'zh-Hans', href: `${SITE.url}/zh/` },
@@ -36,21 +35,6 @@ const alternates = [
         Notes on AI Agents, software architecture, Node.js, C/C++, and systems engineering — {posts.length} bilingual articles archived since 2011.
       </span>
     </p>
-  </section>
-
-  <section class="i18n-en">
-    <div class="section-head">
-      <h2 class="section-title">Featured English Articles</h2>
-      <a href="/en/" style="font-size:0.86rem;">All English ({enCount}) →</a>
-    </div>
-    <div class="series-grid">
-      {featuredEn.map((p) => (
-        <a class="series-card" href={p.data.permalink}>
-          <strong>{p.data.title}</strong>
-          <span>{p.data.description.slice(0, 90)}</span>
-        </a>
-      ))}
-    </div>
   </section>
 
   <section>

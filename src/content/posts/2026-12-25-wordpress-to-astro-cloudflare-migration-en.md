@@ -1,6 +1,6 @@
 ---
-title: "Unifying 368 Posts from 9 Platforms into an Astro + Cloudflare Bilingual Static Blog"
-description: "How I consolidated 368 posts scattered across WordPress, GitHub Pages, cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat, and Lark Wiki into a free, bilingual Astro + Pagefind + Cloudflare Workers Static Assets blog (lellansin.dev) — including every migration and styling gotcha along the way."
+title: "Unifying 375 Posts from 10 Platforms into an Astro + Cloudflare Bilingual Static Blog"
+description: "How I consolidated 375 posts and videos scattered across WordPress, GitHub Pages, cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat, Lark Wiki, and Bilibili into a free, bilingual Astro + Pagefind + Cloudflare Workers Static Assets blog (lellansin.dev) — including Wayback Machine image recovery and every styling gotcha along the way."
 date: 2026-12-25T14:25:00+08:00
 permalink: "/en/2026/12/25/wordpress-to-astro-cloudflare-migration/"
 lang: "en"
@@ -11,11 +11,11 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "Blog"]
 
 Recently I decided it was time to dust off my personal blog and start writing regularly again.
 
-When I actually took inventory, though, I realized my writing since 2011 was scattered across nine different platforms: 271 legacy tutorials and 457 comments on WordPress.com, newer English AI essays on GitHub Pages (Hexo), plus years of articles spread across cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat Official Accounts, Lark Wiki, and a few forgotten RFC translations sitting inside GitHub repos.
+When I actually took inventory, though, I realized my writing and tutorials since 2011 were scattered across ten different platforms: 271 legacy tutorials and 457 comments on WordPress.com, newer English AI essays on GitHub Pages (Hexo), plus years of content spread across cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat Official Accounts, Lark Wiki, Bilibili, and a few forgotten RFC translations sitting inside GitHub repos.
 
-What started as a simple question — *"Should I move WordPress onto my own VPS?"* — turned into a full-day consolidation project. I registered **[lellansin.dev](https://lellansin.dev/)**, moved everything to **Astro + Cloudflare Workers Static Assets** at **\$0 hosting cost**, and unified **368 posts** into one clean, bilingual static site.
+What started as a simple question — *"Should I move WordPress onto my own VPS?"* — turned into a full-day consolidation project. I registered **[lellansin.dev](https://lellansin.dev/)**, moved everything to **Astro + Cloudflare Workers Static Assets** at **\$0 hosting cost**, and unified **375 posts** into one clean, bilingual static site.
 
-Here is the real build log: why I chose this stack, the quirks I hit pulling content out of nine different platforms, and all the post-migration formatting, LaTeX, and CSS bugs that only showed up after everything went live.
+Here is the real build log: why I chose this stack, the quirks I hit pulling content out of ten different platforms, how I rescued decade-old missing images from the Wayback Machine, and all the post-migration formatting, LaTeX, and CSS bugs that only showed up after everything went live.
 
 ---
 
@@ -69,7 +69,7 @@ The entire `wrangler.jsonc` fits in ~20 lines:
 
 ---
 
-## 2. Consolidating 368 Posts Across 9 Sources (and Every Platform Quirk)
+## 2. Consolidating 375 Posts Across 10 Sources (and Every Platform Quirk)
 
 Migrating WordPress + GitHub Pages was only the beginning. Once I started pulling back older pieces from Chinese developer platforms and personal notes, every source came with its own data format and API quirks:
 
@@ -105,9 +105,12 @@ Migrating WordPress + GitHub Pages was only the beginning. Once I started pullin
 - Deduplicated 10 WeChat posts → migrated **6 new articles** with **10 localized images**, and recovered original English source links for 2 earlier translations.
 - Brought in `Lellansin/Brotli-RFC-cn` (7 RFC 7932 translation chapters), `cmake-doc-cn` command references, 3 deep-dive PR retrospectives (`Midway Serverless`, `rsocket-js`, `node-scanf`), and a dedicated `/talks/` archive hosting my 50-page QCon Beijing 2017 PDF slide deck (`public/slides/`, 2.2 MB — well under Cloudflare's 25 MiB static asset limit).
 
+### Bilibili Video Tutorials
+- Matched 25 technical submissions from Bilibili Creator Center (skipping 2 off-topic uploads): embedded responsive 16:9 Bilibili players into 16 existing C and Windows SDK tutorials, created 7 dated standalone video posts for the rest (all tagged `#Bilibili`), and updated 25 video descriptions on Bilibili to point to their exact `lellansin.dev` URLs.
+
 ---
 
-## 3. Post-Migration Cleanup: Where the Real Polish Happens
+## 3. Post-Migration Cleanup & Wayback Machine Recovery
 
 Getting all 360+ posts to build was only half the job. Actually clicking through pages across 15 years of content surfaced four big categories of visual and formatting bugs:
 
@@ -118,6 +121,14 @@ Getting all 360+ posts to build was only half the job. Actually clicking through
    - `.container { padding: 0 1.25rem; }` was overriding `main { padding: 2.25rem 0 4rem; }`, causing content to collide with the sticky header and footer — fixed with `main, main.container`.
    - Removed the decorative `.brand-dot` and redundant homepage filter bar, moved Search into a compact header icon alongside X and GitHub, hid the Chinese-only `Tutorials` link in English mode, and made `/archives/` default to the active UI language.
    - Replaced the jarring full-width translation banner below article titles with a subtle globe icon in the footer (while keeping the top-right `EN / 中文` toggle linked directly to translated counterparts).
+
+5. **Site-wide broken link audit & Wayback Machine image recovery**:
+   - Audited 1,029 unique external URLs plus every internal route. Filtering out bot-blocking `403`/`429` false positives, I fixed 86 broken links in one pass (intra-page CMake anchors, legacy `www.lellansin.com` routes, dead `tpcg.io` Kotlin sandboxes → Kotlin Playground, outdated `ElemeFE/node-interview` paths, and 7 dead `.exe`/`.zip` downloads replaced with official Microsoft/WampServer/FreeGLUT/Memcached pages).
+   - For 141 dead 2012–2016 images (127 from the expired `www.lellansin.com/wp-content/uploads/` domain that WordPress.com never mirrored, plus 14 from defunct third-party hosts like `cnode.qiniudn.com`, `2cto.com`, and `nshipster` S3), I queried Internet Archive's raw replay endpoint:
+     ```text
+     https://web.archive.org/web/20160101000000id_/<original-image-url>
+     ```
+     **Key lesson**: running 6 concurrent threads immediately triggered Wayback Machine rate limiting and missed almost everything. Switching to a **single-threaded sequential loop with a 0.85s delay, 429 backoff, and percent-encoded CJK paths** hit zero rate limits and rescued **30 original 2012–2016 images** (3.0 MB total), now safely localized under `public/images/wayback-recovered/`.
 
 ---
 

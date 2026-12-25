@@ -1,6 +1,6 @@
 ---
-title: "把散落 9 个平台的 368 篇技术文章收口到 Astro + Cloudflare：一次双语静态博客重构实录"
-description: "记录我把从 2011 年以来散落在 WordPress、GitHub Pages、博客园、掘金、CNode、知乎、语雀、微信公众号与飞书文档的 368 篇文章，统一收口到 Astro + Pagefind + Cloudflare Workers Static Assets 双语博客（lellansin.dev）的选型、多源迁移、样式踩坑与 SEO 全过程。"
+title: "把散落 10 个平台的 375 篇技术文章收口到 Astro + Cloudflare：一次双语静态博客重构实录"
+description: "记录我把从 2011 年以来散落在 WordPress、GitHub Pages、博客园、掘金、CNode、知乎、语雀、微信公众号、飞书文档与 B 站的 375 篇内容，统一收口到 Astro + Pagefind + Cloudflare Workers Static Assets 双语博客（lellansin.dev）的选型、多源迁移、Wayback Machine 老图抢救、样式踩坑与 SEO 全过程。"
 date: 2026-12-25T14:25:00+08:00
 permalink: "/2026/12/25/wordpress-to-astro-cloudflare-migration/"
 lang: "zh"
@@ -11,11 +11,11 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
 
 最近突然想把断更了好几年的个人博客重新捡起来。
 
-结果回头一盘点，好家伙——从 2011 年写第一篇技术笔记到现在，我的文章居然散落在九个不同的地方：老本营 WordPress.com 里躺着 271 篇陈年教程和 457 条评论，GitHub Pages 的 Hexo 里放着后来写的几篇英文 AI 文章，博客园、掘金、CNode、知乎、语雀、微信公众号、飞书知识库里还各自散着一堆不同年份的存货，连 GitHub 仓库里都沉着几套没整理出来的 RFC 译文和历年演讲资料。
+结果回头一盘点，好家伙——从 2011 年写第一篇技术笔记到现在，我的文章和视频居然散落在十个不同的地方：老本营 WordPress.com 里躺着 271 篇陈年教程和 457 条评论，GitHub Pages 的 Hexo 里放着后来写的几篇英文 AI 文章，博客园、掘金、CNode、知乎、语雀、微信公众号、飞书知识库和 B 站里还各自散着一堆不同年份的存货，连 GitHub 仓库里都沉着几套没整理出来的 RFC 译文和历年演讲资料。
 
-一开始我只是想评估下「要不要把 WordPress 迁回自己的 VPS 自己维护」，顺手算了笔账，发现现在用纯静态方案 + Cloudflare 免费额度就能做到 **\$0 托管成本**、全球边缘分发、Git Push 自动上线。干脆一不做二不休，注册了新域名 **[lellansin.dev](https://lellansin.dev/)**，花了一整天把十几年攒下来的 **368 篇文章**彻底合流、清洗、去重、重新排版。
+一开始我只是想评估下「要不要把 WordPress 迁回自己的 VPS 自己维护」，顺手算了笔账，发现现在用纯静态方案 + Cloudflare 免费额度就能做到 **\$0 托管成本**、全球边缘分发、Git Push 自动上线。干脆一不做二不休，注册了新域名 **[lellansin.dev](https://lellansin.dev/)**，花了一整天把十几年攒下来的 **375 篇内容**彻底合流、清洗、去重、重新排版。
 
-这篇文章就当一次完整的施工手记：聊聊为什么选这套架构、从 9 个平台往回搬数据时都踩了哪些奇葩坑，以及迁完之后修样式、调双语、做 301 和接 Google Search Console 的真实细节。
+这篇文章就当一次完整的施工手记：聊聊为什么选这套架构、从 10 个平台往回搬数据时都踩了哪些奇葩坑、怎么用 Wayback Machine 把十年前失传的配图抢救回来，以及迁完之后修样式、调双语、做 301 和接 Google Search Console 的真实细节。
 
 ---
 
@@ -69,7 +69,7 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
 
 ---
 
-## 二、多平台数据大迁徙：从 9 个来源收口 368 篇文章的踩坑实录
+## 二、多平台数据大迁徙：从 10 个来源收口 375 篇内容的踩坑实录
 
 原本以为只迁 WordPress + GitHub Pages 就结束了，结果顺藤摸瓜把早年和近几年的平台全翻了一遍。不同平台的数据结构、防盗链和接口脾气各不相同，这一圈跑下来踩的坑比搭框架本身有意思得多：
 
@@ -114,9 +114,12 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
 - 把个人仓库里沉睡的 `Brotli-RFC-cn`（7 篇 RFC 7932 中文译本）、`cmake-doc-cn` 常用命令速查迁回博客，结合真实 PR diff 补写了 3 篇 2019–2023 年的开源演进复盘。
 - 整理了历年 6 场公开技术演讲，单独做了 `/talks/` 归档页，并把 2017 年 QCon 北京的 50 页 PDF 幻灯片（2.2 MB，远低于 Cloudflare Workers Static Assets 单文件 25 MiB 上限）直接托管到 `public/slides/`。
 
+### 10. Bilibili 历史教学视频联动
+- 把 B 站创作中心里的 27 条投稿逐一对齐（跳过 2 条非技术向内容）：给 16 篇已有 C 语言 / Windows SDK 教程嵌入 16:9 响应式 B 站播放器，为其余 7 条无对应文章的投稿按原日期新建独立视频页，全部打上 `#Bilibili` 标签；同时在 B 站后台把 25 条视频简介里的旧链接批量更新为 `lellansin.dev` 精确地址（小坑：B 站新版编辑页表单是异步拉取的，必须等标题框加载出原内容再填简介提交，否则会静默校验失败）。
+
 ---
 
-## 三、迁完之后才是真正修样式的开始
+## 三、迁完之后才是真正修样式与抢救死链的开始
 
 把 360 多篇文章塞进 Astro 只是第一步。实际一页页点开看，不同年代、不同编辑器留下的「历史伤疤」全冒了出来，这一轮集中修了四大类问题：
 
@@ -146,6 +149,15 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
   - 去掉 Header 品牌名旁边装饰性的 `.brand-dot`，把「搜索」从导航文字挪成右侧独立的放大镜 icon，并补上 X（Twitter）和 GitHub 图标；
   - 英文模式下通过 `.i18n-zh` 自动隐藏纯中文的「教程」菜单；`/archives/` 进入时默认跟随当前界面语言而不是展示全部；
   - 文章标题下方原本有一整块显眼的双语切换横幅，实际阅读时非常突兀，最后撤掉，改成 Footer 里一个克制的地球小图标（顶部右上角的 `EN / 中文` 按钮依然保持文章级联动跳转）。
+
+### 5. 全站死链巡检与 Wayback Machine 老图抢救
+把十几年文章都搬齐后，我跑了一轮全站链接巡检（1,029 条外链 + 全部站内路由），剔除知乎/GitHub/SourceForge 等反爬 `403`/`429` 误报后，把真正的死链分批解决：
+- **零风险秒修（86 处）**：修复站内相对路径、把旧域名 `www.lellansin.com` 的教程/标签页批量重写为新站相对路径、将 Kotlin 教程里已关停的 `tpcg.io` 沙箱链接换成官方 Kotlin Playground、把 7 处失效的老软件安装包（`vc6_cn_setup.exe`、`wampserver2.2d` 等）替换为微软 / WampServer / FreeGLUT / Memcached 官方源。
+- **用 Wayback Machine 抢救十年前的失传配图**：有 127 张 2012–2016 年传在早年自建站 `www.lellansin.com/wp-content/uploads/` 下的截图（WordPress.com 当年并未同步）外加 15 张已倒闭第三方图床的老图（`cnode.qiniudn.com`、`2cto.com`、`nshipster` S3）。直接拼接 Internet Archive 的原始文件回放接口：
+  ```text
+  https://web.archive.org/web/20160101000000id_/<原图完整URL>
+  ```
+  **实战踩坑**：一开始开了 6 个并发线程去拉，瞬间触发 Wayback Machine 限流，只抢回 2 张；改成**单线程 + 0.85 秒间隔 + 429 自动退避**，并对中文文件名做 percent-encoding 之后，零限流完整跑完 141 张图，最终从互联网历史快照里抢救回 **30 张 2012–2016 年原图**（共 3.0 MB），全部本地化保存进 `public/images/wayback-recovered/`，老教程的配图居然又活了过来。
 
 ---
 

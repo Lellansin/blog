@@ -351,7 +351,8 @@ main {
   border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-html[data-ui-lang="zh"] .badge-lang-zh {
+html[data-ui-lang="zh"] .badge-lang-zh,
+html[data-ui-lang="en"] .badge-lang-en {
   display: none;
 }
 

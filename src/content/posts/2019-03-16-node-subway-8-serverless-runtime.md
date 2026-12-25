@@ -17,7 +17,7 @@ tags: ["Talks", "Node.js", "Serverless", "Meetup"]
 - **时间**：2019-03-16
 - **地点**：上海
 - **主题**：Node.js Serverless Runtime Implementation
-- **讲师**：冰森（@淘宝）
+- **讲师**：黄鼎恒（冰森 / Lellansin，时任淘宝 Node.js 工程师）
 
 ## 内容概要
 

@@ -16,7 +16,7 @@ Invited speaker at **SDCC 2016 (China Software Developers Conference)** in Novem
 - **Event**: SDCC 2016 China Software Developers Conference (CSDN)
 - **Track**: Front-End Development
 - **Date**: November 2016
-- **Speaker**: Dingheng Huang (Head of Node Team, Ele.me)
+- **Speaker**: Dingheng Huang (Lellansin; then Head of Node Team, Ele.me)
 
 ## Links
 

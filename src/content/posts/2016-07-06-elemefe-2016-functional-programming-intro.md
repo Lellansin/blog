@@ -15,7 +15,7 @@ tags: ["Talks", "Slides", "Functional Programming", "ElemeFE"]
 
 - **活动**：饿了么大前端内部分享（ElemeFE Keynote）
 - **时间**：2016-07-06
-- **讲师**：黄鼎恒（Lellansin）
+- **讲师**：黄鼎恒（冰森 / Lellansin）
 
 ## 公开文稿
 

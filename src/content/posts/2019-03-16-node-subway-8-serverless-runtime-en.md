@@ -17,7 +17,7 @@ Delivered on March 16, 2019 at **Node Subway Season 8 (Shanghai) — Let's Go Se
 - **Date**: March 16, 2019
 - **Location**: Shanghai, China
 - **Topic**: Node.js Serverless Runtime Implementation
-- **Speaker**: Lellansin (Taobao)
+- **Speaker**: Dingheng Huang (Lellansin; then Node.js Engineer at Taobao)
 
 ## Summary
 

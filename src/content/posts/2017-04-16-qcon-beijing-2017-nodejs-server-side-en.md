@@ -17,7 +17,7 @@ Delivered in April 2017 at **QCon Beijing 2017** in the *Front-End Engineering P
 - **Track**: Front-End Engineering Practices
 - **Date**: April 2017
 - **Location**: Beijing, China
-- **Speaker**: Dingheng Huang (Head of Node Team, Ele.me)
+- **Speaker**: Dingheng Huang (Lellansin; then Head of Node Team, Ele.me)
 
 ## Outline
 

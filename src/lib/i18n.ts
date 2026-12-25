@@ -4,6 +4,7 @@ export const SITE = {
   url: 'https://lellansin.dev',
   author: 'Lellansin',
   github: 'https://github.com/Lellansin',
+  x: 'https://x.com/Lellansin',
   repo: 'https://github.com/Lellansin/blog',
   title: {
     zh: "Lellansin's 冰森",

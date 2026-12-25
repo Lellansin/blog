@@ -730,6 +730,26 @@ html[data-theme="dark"] .astro-code span {
   color: var(--accent);
 }
 
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.48rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.social-icon-btn:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .prose .katex-display {
   overflow-x: auto;
   overflow-y: hidden;

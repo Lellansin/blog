@@ -1,6 +1,6 @@
 ---
 title: "快速 fork 多个进程的 fork-list 模块"
-description: "Fork List [](http://badge.fury.io/js/fork-list) [](https://travis-ci.org/Lellansin/node-forklist) 前一阵子因为工作需要, 要写一个中转服务器, 然后发现用 node.js 做多进程不..."
+description: "Node.js 多进程管理模块 fork-list：快速 fork 多个子进程，支持自动重启、进程通信与并发调度。"
 date: 2014-10-13T14:23:07.022000+08:00
 permalink: "/2014/10/13/fork-list-fast-multi-process/"
 lang: "zh"

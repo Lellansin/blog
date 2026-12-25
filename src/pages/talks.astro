@@ -5,16 +5,10 @@ import { getAllPosts } from '../lib/posts';
 
 const allPosts = await getAllPosts();
 const zhTalks = allPosts.filter(
-  (p) =>
-    p.data.lang === 'zh' &&
-    p.data.categories.includes('演讲') &&
-    p.data.translationKey !== 'talks-and-presentations',
+  (p) => p.data.lang === 'zh' && p.data.categories.includes('演讲'),
 );
 const enTalks = allPosts.filter(
-  (p) =>
-    p.data.lang === 'en' &&
-    p.data.categories.includes('Talks') &&
-    p.data.translationKey !== 'talks-and-presentations',
+  (p) => p.data.lang === 'en' && p.data.categories.includes('Talks'),
 );
 ---
 

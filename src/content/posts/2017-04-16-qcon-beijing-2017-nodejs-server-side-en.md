@@ -27,6 +27,7 @@ Delivered in April 2017 at **QCon Beijing 2017** in the *Front-End Engineering P
 
 ## Links
 
+- **Slides (PDF)**: [Exploring Node.js on the Server Side.pdf (50 pages, 2.2 MB)](/slides/qcon-beijing-2017-nodejs-server-side.pdf)
 - **Official Track Page**: [QCon Beijing 2017 Track](http://2017.qconbeijing.com/track/54/)
 - **Presentation Page (InfoQ)**: [InfoQ Presentation](http://www.infoq.com/cn/presentations/explore-the-node.js-server-side-of-the-road)
 - **Slide Pack**: [QCon Beijing 2017 Slides on InfoQ](https://ppt.infoq.cn/qconbj2017)

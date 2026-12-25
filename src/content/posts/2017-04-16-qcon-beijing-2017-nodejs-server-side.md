@@ -29,6 +29,7 @@ tags: ["Talks", "Node.js", "QCon", "V8"]
 
 ## 相关链接
 
+- **演讲 PPT（PDF 下载）**：[探究 Node.js 的服务端之路.pdf（50 页，2.2 MB）](/slides/qcon-beijing-2017-nodejs-server-side.pdf)
 - **专场官网**：[QCon 北京 2017 前端工程实践](http://2017.qconbeijing.com/track/54/)
 - **演讲页（InfoQ）**：[探究 Node.js 的服务端之路](http://www.infoq.com/cn/presentations/explore-the-node.js-server-side-of-the-road)
 - **官方 PPT 合集**：[InfoQ QCon 北京 2017 PPT 批量下载](https://ppt.infoq.cn/qconbj2017)

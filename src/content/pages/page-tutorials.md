@@ -1,6 +1,6 @@
 ---
 title: "教程"
-description: "C语言入门教程 在线视频地址 新浪视频： http://video.sina.com.cn/search/index.php?k=C语言入门教程+lellansin Acfun.tv： http://www.acfun.tv/search.aspx query=C语言入门教程 Bilibili..."
+description: "C语言入门教程在线视频（Bilibili 合集）、本站板书目录与联系方式。"
 date: 2013-04-17T09:39:12+08:00
 permalink: "/tutorials/"
 lang: "zh"
@@ -12,9 +12,7 @@ wpId: 509
 <h2>在线视频地址</h2>
 
 <ul>
-    <li>新浪视频：<a href="http://video.sina.com.cn/search/index.php?k=C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B+lellansin" target="_blank" rel="noopener">http://video.sina.com.cn/search/index.php?k=C语言入门教程+lellansin</a></li>
-    <li>Acfun.tv：<a href="http://www.acfun.tv/search.aspx#query=C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B" target="_blank" rel="noopener">http://www.acfun.tv/search.aspx#query=C语言入门教程</a></li>
-    <li>Bilibili.tv：<a href="http://www.bilibili.tv/search?keyword=C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B" target="_blank" rel="noopener">http://www.bilibili.tv/search?keyword=C语言入门教程</a></li>
+    <li>Bilibili 合集：<a href="https://space.bilibili.com/223850/lists/29374" target="_blank" rel="noopener noreferrer">https://space.bilibili.com/223850/lists/29374</a></li>
 </ul>
 
 <h2>下载地址：</h2>
@@ -42,9 +40,7 @@ wpId: 509
 <ul>
     <li><a href="/" target="_blank" rel="noopener">博客: Lellansin's</a></li>
     <li><a href="mailto:lellansin@gmail.com" target="_blank" rel="noopener">Email: Lellansin@gmail.com</a></li>
-    <li>
-<div style="float:left;"><a href="http://weibo.com/2731231323" target="_blank" rel="noopener">新浪微博 @lellansin </a></div>
-<div style="float:left;margin:3px 0 0 10px;"><a href="http://widget.weibo.com/relationship/followbutton.php?language=zh_cn&amp;width=136&amp;height=24&amp;uid=2731231323&amp;style=3&amp;btn=red&amp;dpc=1">http://widget.weibo.com/relationship/followbutton.php?language=zh_cn&amp;width=136&amp;height=24&amp;uid=2731231323&amp;style=3&amp;btn=red&amp;dpc=1</a></div></li>
+    <li><a href="http://weibo.com/2731231323" target="_blank" rel="noopener noreferrer">新浪微博 @lellansin</a></li>
 </ul>
 
 <h2>QQ群：</h2>

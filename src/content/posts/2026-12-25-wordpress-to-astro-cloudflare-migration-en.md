@@ -1,6 +1,6 @@
 ---
-title: "Migrating from WordPress.com and GitHub Pages to Astro + Cloudflare: Building a Bilingual Static Blog"
-description: "How I consolidated 360+ posts scattered across WordPress, GitHub Pages, cnblogs, Juejin, CNode, Zhihu, Yuque, and WeChat into a free, bilingual Astro + Pagefind + Cloudflare Workers Static Assets blog (lellansin.dev) — including every migration and styling gotcha along the way."
+title: "Unifying 368 Posts from 9 Platforms into an Astro + Cloudflare Bilingual Static Blog"
+description: "How I consolidated 368 posts scattered across WordPress, GitHub Pages, cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat, and Lark Wiki into a free, bilingual Astro + Pagefind + Cloudflare Workers Static Assets blog (lellansin.dev) — including every migration and styling gotcha along the way."
 date: 2026-12-25T14:25:00+08:00
 permalink: "/en/2026/12/25/wordpress-to-astro-cloudflare-migration/"
 lang: "en"
@@ -11,11 +11,11 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "Blog"]
 
 Recently I decided it was time to dust off my personal blog and start writing regularly again.
 
-When I actually took inventory, though, I realized my writing since 2011 was scattered across nearly eight different platforms: 271 legacy tutorials and 457 comments on WordPress.com, newer English AI essays on GitHub Pages (Hexo), plus years of articles spread across cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat Official Accounts, and a few forgotten RFC translations sitting inside GitHub repos.
+When I actually took inventory, though, I realized my writing since 2011 was scattered across nine different platforms: 271 legacy tutorials and 457 comments on WordPress.com, newer English AI essays on GitHub Pages (Hexo), plus years of articles spread across cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat Official Accounts, Lark Wiki, and a few forgotten RFC translations sitting inside GitHub repos.
 
-What started as a simple question — *"Should I move WordPress onto my own VPS?"* — turned into a full-day consolidation project. I registered **[lellansin.dev](https://lellansin.dev/)**, moved everything to **Astro + Cloudflare Workers Static Assets** at **\$0 hosting cost**, and unified **360+ posts** into one clean, bilingual static site.
+What started as a simple question — *"Should I move WordPress onto my own VPS?"* — turned into a full-day consolidation project. I registered **[lellansin.dev](https://lellansin.dev/)**, moved everything to **Astro + Cloudflare Workers Static Assets** at **\$0 hosting cost**, and unified **368 posts** into one clean, bilingual static site.
 
-Here is the real build log: why I chose this stack, the quirks I hit pulling content out of eight different platforms, and all the post-migration formatting, LaTeX, and CSS bugs that only showed up after everything went live.
+Here is the real build log: why I chose this stack, the quirks I hit pulling content out of nine different platforms, and all the post-migration formatting, LaTeX, and CSS bugs that only showed up after everything went live.
 
 ---
 
@@ -69,7 +69,7 @@ The entire `wrangler.jsonc` fits in ~20 lines:
 
 ---
 
-## 2. Consolidating 360+ Posts Across 8 Sources (and Every Platform Quirk)
+## 2. Consolidating 368 Posts Across 9 Sources (and Every Platform Quirk)
 
 Migrating WordPress + GitHub Pages was only the beginning. Once I started pulling back older pieces from Chinese developer platforms and personal notes, every source came with its own data format and API quirks:
 
@@ -94,6 +94,12 @@ Migrating WordPress + GitHub Pages was only the beginning. Once I started pullin
 
 ### Yuque
 - Audited personal knowledge bases strictly for privacy: skipped family, diary, interview-prep, and sensitive notes, scrubbed an internal npm registry URL (`registry.npm.alibaba-inc.com`) and personal username from a server setup checklist, and converted **27 clean technical guides** (Makefile, CMake, Kotlin, WebAssembly, Ubuntu setup) from Lake HTML `<card>` nodes into clean Markdown with localized images.
+
+### Lark Wiki (`lark-cli`)
+- Pulled 4 newer 2025–2026 AI engineering deep dives (Claude Code architecture, Cursor practices, AiDD 2025 & AWS Summit 2026 notes) via `lark-cli docs +fetch` and matched exact original creation timestamps from `wiki spaces get_node`.
+- **Whiteboards & rich-text compatibility**: Exported all 5 Lark whiteboards (`<whiteboard token="...">`) with `lark-cli docs +media-download --type whiteboard` into white-canvas `.lark-whiteboard` cards so diagrams stay legible in dark mode. Converted `<grid><column>` two-column layouts into responsive `.lark-grid` blocks — and hit a classic **CommonMark gotcha**: raw HTML `<div>` blocks suppress inner Markdown parsing (`####` headings and `-` lists rendered as raw text), fixed by pre-rendering `.lark-col` inner Markdown to HTML via `pandoc`.
+- **Image size & Shiki hygiene**: Caught 21 uncompressed conference PNGs totaling **242 MB** right before pushing and batch-compressed them to **8.3 MB** (-96.5%) with `sips`; lowercased Lark's capitalized code-fence langs (`TypeScript`, `JavaScript`, `Plain`) so Shiki builds with zero warnings.
+- **Strict sanitization**: Stripped internal enterprise domains, 20 internal Lark doc links, and company-specific team recommendations (generalizing them into neutral engineering takeaways).
 
 ### WeChat Official Account & GitHub Assets
 - Deduplicated 10 WeChat posts → migrated **6 new articles** with **10 localized images**, and recovered original English source links for 2 earlier translations.

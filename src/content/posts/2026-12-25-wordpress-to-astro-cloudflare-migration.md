@@ -1,6 +1,6 @@
 ---
-title: "从 WordPress.com 与 GitHub Pages 迁移到 Astro + Cloudflare：一次完整的双语静态博客重构记录"
-description: "记录我把从 2011 年以来散落在 WordPress、GitHub Pages、博客园、掘金、CNode、知乎、语雀和微信公众号的 360+ 篇文章，统一收口到 Astro + Pagefind + Cloudflare Workers Static Assets 双语博客（lellansin.dev）的选型、多源迁移、样式踩坑与 SEO 全过程。"
+title: "把散落 9 个平台的 368 篇技术文章收口到 Astro + Cloudflare：一次双语静态博客重构实录"
+description: "记录我把从 2011 年以来散落在 WordPress、GitHub Pages、博客园、掘金、CNode、知乎、语雀、微信公众号与飞书文档的 368 篇文章，统一收口到 Astro + Pagefind + Cloudflare Workers Static Assets 双语博客（lellansin.dev）的选型、多源迁移、样式踩坑与 SEO 全过程。"
 date: 2026-12-25T14:25:00+08:00
 permalink: "/2026/12/25/wordpress-to-astro-cloudflare-migration/"
 lang: "zh"
@@ -11,11 +11,11 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
 
 最近突然想把断更了好几年的个人博客重新捡起来。
 
-结果回头一盘点，好家伙——从 2011 年写第一篇技术笔记到现在，我的文章居然散落在七八个不同的地方：老本营 WordPress.com 里躺着 271 篇陈年教程和 457 条评论，GitHub Pages 的 Hexo 里放着后来写的几篇英文 AI 文章，博客园、掘金、CNode、知乎、语雀、微信公众号里还各自散着一堆不同年份的存货，连 GitHub 仓库里都沉着几套没整理出来的 RFC 译文和历年演讲资料。
+结果回头一盘点，好家伙——从 2011 年写第一篇技术笔记到现在，我的文章居然散落在九个不同的地方：老本营 WordPress.com 里躺着 271 篇陈年教程和 457 条评论，GitHub Pages 的 Hexo 里放着后来写的几篇英文 AI 文章，博客园、掘金、CNode、知乎、语雀、微信公众号、飞书知识库里还各自散着一堆不同年份的存货，连 GitHub 仓库里都沉着几套没整理出来的 RFC 译文和历年演讲资料。
 
-一开始我只是想评估下「要不要把 WordPress 迁回自己的 VPS 自己维护」，顺手算了笔账，发现现在用纯静态方案 + Cloudflare 免费额度就能做到 **\$0 托管成本**、全球边缘分发、Git Push 自动上线。干脆一不做二不休，注册了新域名 **[lellansin.dev](https://lellansin.dev/)**，花了一整天把十几年攒下来的 **360 多篇文章**彻底合流、清洗、去重、重新排版。
+一开始我只是想评估下「要不要把 WordPress 迁回自己的 VPS 自己维护」，顺手算了笔账，发现现在用纯静态方案 + Cloudflare 免费额度就能做到 **\$0 托管成本**、全球边缘分发、Git Push 自动上线。干脆一不做二不休，注册了新域名 **[lellansin.dev](https://lellansin.dev/)**，花了一整天把十几年攒下来的 **368 篇文章**彻底合流、清洗、去重、重新排版。
 
-这篇文章就当一次完整的施工手记：聊聊为什么选这套架构、从 8 个平台往回搬数据时都踩了哪些奇葩坑，以及迁完之后修样式、调双语、做 301 和接 Google Search Console 的真实细节。
+这篇文章就当一次完整的施工手记：聊聊为什么选这套架构、从 9 个平台往回搬数据时都踩了哪些奇葩坑，以及迁完之后修样式、调双语、做 301 和接 Google Search Console 的真实细节。
 
 ---
 
@@ -69,7 +69,7 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
 
 ---
 
-## 二、多平台数据大迁徙：从 8 个来源收口 360+ 篇文章的踩坑实录
+## 二、多平台数据大迁徙：从 9 个来源收口 368 篇文章的踩坑实录
 
 原本以为只迁 WordPress + GitHub Pages 就结束了，结果顺藤摸瓜把早年和近几年的平台全翻了一遍。不同平台的数据结构、防盗链和接口脾气各不相同，这一圈跑下来踩的坑比搭框架本身有意思得多：
 
@@ -102,7 +102,15 @@ tags: ["Astro", "Cloudflare", "WordPress", "SEO", "博客"]
 ### 7. 微信公众号（「Node地下铁」）
 - 10 篇文章去重后新增迁入 **6 篇**，本地化 **10 张图片**；同时利用微信里保留的 `msg_source_url`，顺手给之前从知乎迁入的 2 篇译文补齐了英文原文链接。
 
-### 8. GitHub 历史资产与演讲归档
+### 8. 飞书知识库（Lark / `lark-cli`）
+- 2025–2026 年的几篇 AI 工程深度笔记（Claude Code 原理分析、Cursor 效率实践、AiDD 2025 / AWS 2026 峰会纪要）原本写在飞书知识库里，通过 `lark-cli docs +fetch` 拉取正文、用 `wiki spaces get_node` 对齐精确创建时间戳。
+- **画板与富文本兼容**：
+  - 飞书画板（`<whiteboard token="...">`）通过 `lark-cli docs +media-download --type whiteboard` 导出高清图，套上白底圆角卡片 `.lark-whiteboard`，保证暗色模式下画板线条依然清晰；
+  - 飞书多栏布局（`<grid><column>`）转为响应式两栏 `.lark-grid`（桌面两栏、手机单栏）。这里**踩了一个 CommonMark 规范坑**：原始 HTML `<div>` 块内部的 Markdown（如 `#### 标题`、`- 列表`）不会被 Markdown 引擎解析，必须提前用 `pandoc` 把 `.lark-col` 里的内容预编译成标准 HTML。
+- **图片体积拦截与代码高亮**：飞书导出的 21 张大会现场原图 PNG 合计竟高达 **242 MB**，推送前及时拦截，用 macOS 自带 `sips` 批量压到 **8.3 MB**（减少 96.5%）；同时把飞书大写的代码块语言标签（`TypeScript` / `JavaScript` / `Plain`）统一转小写，消除 Shiki 警告。
+- **严格脱敏**：自动审计并清除了文档中的内网域名、20 条企业内部飞书文档链接，以及面向内部团队的建议段落（改写为通用行业落地参考）。
+
+### 9. GitHub 历史资产与演讲归档
 - 把个人仓库里沉睡的 `Brotli-RFC-cn`（7 篇 RFC 7932 中文译本）、`cmake-doc-cn` 常用命令速查迁回博客，结合真实 PR diff 补写了 3 篇 2019–2023 年的开源演进复盘。
 - 整理了历年 6 场公开技术演讲，单独做了 `/talks/` 归档页，并把 2017 年 QCon 北京的 50 页 PDF 幻灯片（2.2 MB，远低于 Cloudflare Workers Static Assets 单文件 25 MiB 上限）直接托管到 `public/slides/`。
 

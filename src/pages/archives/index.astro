@@ -22,7 +22,7 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
       <span class="i18n-en">Archives ({posts.length})</span>
     </h1>
     <div class="lang-tabs" role="group" aria-label="Archive language filter">
-      <button class="lang-tab" type="button" data-filter="all" aria-pressed="true">
+      <button class="lang-tab" type="button" data-filter="all" aria-pressed="false">
         <span class="i18n-zh">全部</span><span class="i18n-en">All</span> ({posts.length})
       </button>
       <button class="lang-tab" type="button" data-filter="zh" aria-pressed="false">
@@ -44,7 +44,7 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
           return (
             <li class="archive-row" data-lang={p.data.lang}>
               <span class="archive-date">{mm}-{dd}</span>
-              <span class={`badge ${p.data.lang === 'en' ? 'badge-lang-en' : ''}`}>
+              <span class={`badge ${p.data.lang === 'en' ? 'badge-lang-en' : 'badge-lang-zh'}`}>
                 {p.data.lang === 'en' ? 'EN' : '中文'}
               </span>
               <a href={p.data.permalink}>{p.data.title}</a>
@@ -78,7 +78,12 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
       }
 
       tabs.forEach((b) => b.addEventListener('click', () => apply(b.getAttribute('data-filter') || 'all')));
-      apply('all');
+      const initial = document.documentElement.getAttribute('data-ui-lang') === 'en' ? 'en' : 'zh';
+      apply(initial);
+      window.addEventListener('site-lang-change', (e) => {
+        const next = e.detail && e.detail.lang === 'en' ? 'en' : 'zh';
+        apply(next);
+      });
     })();
   </script>
 </BaseLayout>

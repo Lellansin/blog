@@ -162,9 +162,10 @@ html[data-ui-lang="en"] .i18n-zh { display: none !important; }
 }
 
 /* Main */
-main {
-  flex: 1;
-  padding: 2.25rem 0 4rem;
+main,
+main.container {
+  flex: 1 0 auto;
+  padding: 2.25rem 1.25rem 4rem;
 }
 
 /* Hero */
@@ -384,7 +385,7 @@ html[data-ui-lang="en"] .badge-lang-en {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 1.75rem;
+  margin: 2rem 0 0.5rem;
   flex-wrap: wrap;
 }
 

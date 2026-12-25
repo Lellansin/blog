@@ -8,7 +8,8 @@ categories: ["Serverless", "云计算"]
 tags: ["Serverless", "FaaS", "云计算"]
 ---
 
-> 本文迁移自[知乎专栏原文](https://zhuanlan.zhihu.com/p/45490300)。
+> 本文为**译文**，迁移自[知乎专栏原文](https://zhuanlan.zhihu.com/p/45490300)（亦发布于[微信公众号「Node地下铁」](https://mp.weixin.qq.com/s/1VzQmypomPD65uJuXm8VjQ)）。
+> 原文链接：[https://thenewstack.io/whats-next-serverless-platform/](https://thenewstack.io/whats-next-serverless-platform/)
 
 > 最近随着微信和支付宝小程序相继发布了各自的“云开发”，国内在 Serverless 的应用上又踏出了一大步。追溯 Serverless 的发展历程和未来方向，可以了解一下这篇来自 [serverless.com](http://link.zhihu.com/?target=http%3A//serverless.com/) 公司 CEO 的分享（[原文链接](http://link.zhihu.com/?target=https%3A//thenewstack.io/whats-next-serverless-platform/)，原作者已授权）。
 

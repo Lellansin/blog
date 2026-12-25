@@ -8,7 +8,8 @@ categories: ["Web安全", "JavaScript"]
 tags: ["Web 安全", "HTML", "opener"]
 ---
 
-> 本文迁移自[知乎专栏原文](https://zhuanlan.zhihu.com/p/53132574)。
+> 本文为**译文**，迁移自[知乎专栏原文](https://zhuanlan.zhihu.com/p/53132574)（亦发布于[微信公众号「Node地下铁」](https://mp.weixin.qq.com/s/HgN3iNbHQ7EKT9aE6uEA2Q)）。
+> 原文链接：[https://www.tutorialdocs.com/article/html-opener-blank.html](https://www.tutorialdocs.com/article/html-opener-blank.html)
 
 > 通常在网页中使用链接时，你很可能会添加一个简单的 属性到 a 标签上来让浏览器用一个新的标签页来打开一个 URL 地址。但是这一属性正在成为网络钓鱼者攻击的机会。
 

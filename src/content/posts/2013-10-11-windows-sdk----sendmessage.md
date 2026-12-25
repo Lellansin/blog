@@ -9,6 +9,11 @@ tags: []
 wpId: 1389
 ---
 
+<p style="margin:0 0 0.4rem;font-size:0.9rem;color:var(--text-muted);">📺 Windows SDK 教程（四） 记事本与 SendMessage（上）（<a href="https://www.bilibili.com/video/BV1ss411o7Ut/" target="_blank" rel="noopener noreferrer">在 Bilibili 观看</a>）</p>
+<div class="bili-player">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1ss411o7Ut&page=1&high_quality=1&danmaku=0&autoplay=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen="true" scrolling="no" frameborder="0" loading="lazy"></iframe>
+</div>
+
 <h1>茵蒂克丝</h1>
 
 <ul>

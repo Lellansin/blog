@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, formatDate } from '../lib/i18n';
+import { getAllPosts } from '../lib/posts';
+
+const allPosts = await getAllPosts();
+const zhTalks = allPosts.filter(
+  (p) =>
+    p.data.lang === 'zh' &&
+    p.data.categories.includes('演讲') &&
+    p.data.translationKey !== 'talks-and-presentations',
+);
+const enTalks = allPosts.filter(
+  (p) =>
+    p.data.lang === 'en' &&
+    p.data.categories.includes('Talks') &&
+    p.data.translationKey !== 'talks-and-presentations',
+);
+---
+
+<BaseLayout
+  title="演讲 / Talks"
+  description="黄鼎恒（冰森 / Lellansin）在技术大会、线下沙龙与团队技术分享的历年演讲归档，附活动官网与公开 PPT 链接。"
+>
+  <header class="article-header">
+    <h1>
+      <span class="i18n-zh">演讲与分享</span>
+      <span class="i18n-en">Talks &amp; Presentations</span>
+    </h1>
+    <p class="hero-desc">
+      <span class="i18n-zh">
+        按活动发生时间倒序整理公开可查的技术大会、线下沙龙与团队内部分享，共收录 {zhTalks.length} 场（点击进入查看活动官网与公开 PPT）。
+      </span>
+      <span class="i18n-en">
+        A reverse-chronological archive of {enTalks.length} public conference talks, meetup sessions, and tech talks with official event links and slides.
+      </span>
+    </p>
+  </header>
+
+  <section class="i18n-zh">
+    <ul class="post-list">
+      {zhTalks.map((post) => (
+        <li class="post-item">
+          <div class="post-meta">
+            <time datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date, 'zh')}
+            </time>
+            {post.data.tags.slice(0, 4).map((tag) => (
+              <span class="badge">#{tag}</span>
+            ))}
+          </div>
+          <h2 class="post-title">
+            <a href={post.data.permalink}>{post.data.title}</a>
+          </h2>
+          {post.data.description && (
+            <p class="post-excerpt">{post.data.description}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="i18n-en">
+    <ul class="post-list">
+      {enTalks.map((post) => (
+        <li class="post-item">
+          <div class="post-meta">
+            <time datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date, 'en')}
+            </time>
+            {post.data.tags.slice(0, 4).map((tag) => (
+              <span class="badge">#{tag}</span>
+            ))}
+          </div>
+          <h2 class="post-title">
+            <a href={post.data.permalink}>{post.data.title}</a>
+          </h2>
+          {post.data.description && (
+            <p class="post-excerpt">{post.data.description}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="other-lang-banner" style="margin-top:2rem;">
+    <span class="i18n-zh">如需邀请技术分享或交流，欢迎通过 X 或 GitHub 联系。</span>
+    <span class="i18n-en">For speaking invitations or discussions, feel free to reach out on X or GitHub.</span>
+    <a class="btn" href={SITE.x} target="_blank" rel="noopener noreferrer me">X (@Lellansin)</a>
+  </div>
+</BaseLayout>

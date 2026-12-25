@@ -11,7 +11,7 @@ wpId: 1067
 
 <h2>windows</h2>
 
-<a href='http://www.lellansin.com/wp-content/uploads/2013/07/memcache.rar'>memcache 下载</a>
+<a href="https://memcached.org/" target="_blank" rel="noopener noreferrer">Memcached 官方网站</a> ｜ <a href="https://pecl.php.net/package/memcache" target="_blank" rel="noopener noreferrer">PECL php-memcache 扩展官方页</a>
 
 1.根据 php 版本（如 5.2 或 5.3） 拷贝 php_memcache.dll 到 php 的 ext 目录下（例如博主的是：C:wampbinphpphp5.3.8ext）
 

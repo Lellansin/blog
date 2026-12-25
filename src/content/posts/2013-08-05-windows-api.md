@@ -144,7 +144,7 @@ VOID main(VOID)
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/08/LoadDLL.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/08/LoadDLL.jpg" alt="调用DLL中的函数" width="672" height="429" class="alignnone size-full wp-image-1273" /></a>
 
-<a href="http://www.lellansin.com/wp-content/uploads/2013/08/TestDLL.zip" target="_blank">源码下载</a>
+*（注：原 `TestDLL.zip` 压缩包链接已失效，完整演示代码均已附在上方正文中。）*
 
 上一讲：<a target="_blank" title="查看“Windows API教程（五） 线程编程”" href="/2013/07/13/windows-api教程（五）-线程编程/"> Windows API 教程（五） 线程编程</a>
 

@@ -5,7 +5,7 @@ date: 2013-08-03T12:30:53+08:00
 permalink: "/2013/08/03/windows-sdk-教程（一）创建简单的dialog窗口/"
 lang: "zh"
 categories: ["C/C++", "Windows"]
-tags: ["windows sdk"]
+tags: ["windows sdk", "Bilibili"]
 wpId: 1229
 ---
 

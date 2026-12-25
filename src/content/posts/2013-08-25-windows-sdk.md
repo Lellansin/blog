@@ -5,7 +5,7 @@ date: 2013-08-25T20:34:11+08:00
 permalink: "/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/"
 lang: "zh"
 categories: ["C/C++", "Windows"]
-tags: ["windows sdk"]
+tags: ["windows sdk", "Bilibili"]
 wpId: 1351
 ---
 

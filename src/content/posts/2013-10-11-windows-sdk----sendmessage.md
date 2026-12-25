@@ -5,7 +5,7 @@ date: 2013-10-11T22:03:17+08:00
 permalink: "/2013/10/11/windows-sdk-教程（四）-记事本与sendmessage/"
 lang: "zh"
 categories: ["C/C++", "Windows"]
-tags: []
+tags: ["Bilibili"]
 wpId: 1389
 ---
 

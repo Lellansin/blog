@@ -5,7 +5,7 @@ date: 2013-08-09T23:52:04+08:00
 permalink: "/2013/08/09/windows-sdk-教程（二）简单的计算器/"
 lang: "zh"
 categories: ["C/C++", "Windows"]
-tags: ["windows sdk"]
+tags: ["windows sdk", "Bilibili"]
 wpId: 1280
 ---
 

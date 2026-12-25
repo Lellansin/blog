@@ -141,9 +141,8 @@ const ldPayload = jsonLd ?? defaultJsonLd;
             <span class="i18n-zh">归档</span>
             <span class="i18n-en">Archives</span>
           </a>
-          <a href="/tutorials/" class={pathname.startsWith('/tutorials') ? 'active' : ''}>
-            <span class="i18n-zh">教程</span>
-            <span class="i18n-en">Tutorials</span>
+          <a href="/tutorials/" class={`i18n-zh ${pathname.startsWith('/tutorials') ? 'active' : ''}`}>
+            教程
           </a>
           <a href="/talks/" class={pathname.startsWith('/talks') ? 'active' : ''}>
             <span class="i18n-zh">演讲</span>

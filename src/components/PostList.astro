@@ -21,7 +21,7 @@ const { posts, initialLimit = 25 } = Astro.props;
           <time datetime={post.data.date.toISOString()}>
             {formatDate(post.data.date, post.data.lang)}
           </time>
-          <span class={`badge ${isEn ? 'badge-lang-en' : ''}`}>
+          <span class={`badge ${isEn ? 'badge-lang-en' : 'badge-lang-zh'}`}>
             {isEn ? 'EN' : '中文'}
           </span>
           {post.data.categories.slice(0, 3).map((cat) => (

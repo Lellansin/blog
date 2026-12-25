@@ -157,7 +157,7 @@ const jsonLd =
         </time>
         <span>·</span>
         <span>{t.readingTime(readMin)}</span>
-        <span class={`badge ${lang === 'en' ? 'badge-lang-en' : ''}`}>
+        <span class={`badge ${lang === 'en' ? 'badge-lang-en' : 'badge-lang-zh'}`}>
           {lang === 'en' ? 'English' : '中文'}
         </span>
         {kind === 'post' && entry.data.categories.map((cat) => (

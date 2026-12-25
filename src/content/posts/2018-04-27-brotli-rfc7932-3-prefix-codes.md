@@ -63,7 +63,7 @@ That is, 0 precedes 10, which precedes 11x, and 110 and 111 are lexicographicall
 Given this rule, we can define the canonical prefix code for an alphabet just by giving the bit lengths of the codes for each symbol of the alphabet in order; this is sufficient to determine the actual codes.  In our example, the code is completely defined by the sequence of bit lengths \(2, 1, 3, 3\).  The following algorithm generates the codes as integers, intended to be read from most to least significant bit.  The code lengths are initially in tree\[I\].Len; the codes are produced in tree\[I\].Code.
 
 ```
-  1\) Count the number of codes for each code length.  Let bl\_count\[N\] be the number of codes of length N, N &gt;= 1.
+  1\) Count the number of codes for each code length.  Let bl\_count\[N\] be the number of codes of length N, N >= 1.
 
   2\) Find the numerical value of the smallest code for each code length:
 ```
@@ -244,7 +244,7 @@ We can now define the format of the complex prefix code as follows:
 
   If HSKIP is 2 or 3, a respective number of leading code lengths are implicit zeros and are not present in the code length sequence above.
 
-  If there are at least two non-zero code lengths, any trailing zero code lengths are omitted, i.e., the last code length in the sequence must be non-zero.  In this case, the sum of \(32 &gt;&gt; code length\) over all the non-zero code lengths must equal to 32.
+  If there are at least two non-zero code lengths, any trailing zero code lengths are omitted, i.e., the last code length in the sequence must be non-zero.  In this case, the sum of \(32 >> code length\) over all the non-zero code lengths must equal to 32.
 
   If the lengths have been read for the entire code length alphabet and there was only one non-zero code length, then the prefix code has one symbol whose code has zero length.  In this case, that symbol results in no bits being emitted by the compressor and no bits consumed by the decompressor.  That single symbol is immediately returned when this code is decoded.  An example of where this occurs is if the entire code to be represented has symbols of length 8.  For example, a literal code that represents all literal values with equal probability.  In this case the single symbol is 16, which repeats the previous length.  The previous length is taken to be 8 before any code length code lengths are read.
 ```

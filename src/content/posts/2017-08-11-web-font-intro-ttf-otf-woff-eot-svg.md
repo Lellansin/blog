@@ -56,4 +56,4 @@ SVG (Scalable Vector Graphics font) 字体格式使用 SVG 的字体元素定义
 
 译者能想到的无非是造一些 xx2woff（主流兼容）、xx2eot（兼容 IE）、xx2svg （向下兼容 Safari）之类的轮子然后在 webpack 中配置（在 npm 上看了下确实有已经有不少的轮子了, 2333），不过貌似还没看到最佳实践（有轮子心的同学们，机会来了！），有知道的同学欢迎在评论中补充。
 
-原文来自 [The Missing Guide to Font Formats: TTF, OTF, WOFF, EOT &amp;amp;amp;amp; SVG](http://link.zhihu.com/?target=https%3A//creativemarket.com/blog/the-missing-guide-to-font-formats) 。 去年的文章，如果今年有变动欢迎在评论中指出，这里会修正一下内容。翻译只是一点微小的工作（我译的随意求轻喷，逃）。
+原文来自 [The Missing Guide to Font Formats: TTF, OTF, WOFF, EOT & SVG](http://link.zhihu.com/?target=https%3A//creativemarket.com/blog/the-missing-guide-to-font-formats) 。 去年的文章，如果今年有变动欢迎在评论中指出，这里会修正一下内容。翻译只是一点微小的工作（我译的随意求轻喷，逃）。

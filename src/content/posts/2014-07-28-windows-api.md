@@ -59,7 +59,6 @@ wpId: 1811
 <h1 id="RegOpenKeyEx">RegOpenKeyEx</h1>
 打开已存在的注册表项，更多信息详见 <a href="http://msdn.microsoft.com/en-us/library/ms724897(v=vs.85).aspx" target="_blank" rel="noopener">RegOpenKeyEx On MSDN</a>
 <h2>函数原型</h2>
-<pre>
 
 ```c
 LONG WINAPI RegOpenKeyEx(
@@ -71,7 +70,6 @@ LONG WINAPI RegOpenKeyEx(
 );
 ```
 
-</pre>
 <h2>参数</h2>
 参数一 <span style="color:blue;">hKey</span> <span style="color:grey;">(输入参数)</span><br />
 可以传入已存在的注册表句柄（HKEY类型），也可以传入默认存在的项如：<span style="color:orange;">HKEY_CLASSES_ROOT</span>、<span style="color:orange;">HKEY_CURRENT_USER</span>、<span style="color:orange;">HKEY_LOCAL_MACHINE</span>、<span style="color:orange;">HKEY_USERS</span>、<span style="color:orange;">HKEY_CURRENT_CONFIG</span>
@@ -149,7 +147,6 @@ LONG WINAPI RegOpenKeyEx(
 成功返回 ERROR_SUCCESS 即 0，失败则返回错误码。可以使用 <span style="color:blue;">FormatMessage</span> 函数读取相应错误码的信息。
 <h1 id="RegCreateKey">RegCreateKey</h1>
 创建注册表项，详见 <a href="http://msdn.microsoft.com/en-us/library/ms724842(v=vs.85).aspx" target="_blank" rel="noopener">RegCreateKey on MSDN</a>
-<pre>
 
 ```c
 LONG WINAPI RegCreateKey(
@@ -159,17 +156,15 @@ LONG WINAPI RegCreateKey(
 );
 ```
 
-</pre>
 <h2>参数</h2>
 不赘述，不明的同学可以参见稍后的例子。
 <h2>返回值</h2>
 同 RegOpenKeyEx 的返回值描述。
 <h1 id="创建注册表项实例">创建注册表项实例</h1>
-<pre>
 
 ```c
-#include &lt;windows.h&gt;
-#include &lt;stdio.h&gt;
+#include <windows.h>
+#include <stdio.h>
 
 void showErrorText(DWORD error_num);
 
@@ -185,7 +180,7 @@ int main()
                  HKEY_CURRENT_USER, "Software", // 打开
                  0,              // 保留参数必须填 0
                  KEY_WRITE,      // 打开权限，写入
-                 &amp;hKey           // 打开之后的句柄
+                 &hKey           // 打开之后的句柄
              );
 
     if (result == ERROR_SUCCESS)
@@ -199,7 +194,7 @@ int main()
     }
 
     // 添加注册表项, 即 HKEY_CURRENT_USERSoftwareAnywayCompany
-    RegCreateKey(hKey, "AnywayCompany", &amp;subKey);
+    RegCreateKey(hKey, "AnywayCompany", &subKey);
 
     // 设置 HKEY_CURRENT_USERSoftwareAnywayCompanyName 的值
     result = RegSetValueEx(
@@ -239,7 +234,7 @@ void showErrorText(DWORD error_num)
         NULL,
         error_num,
         MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // 使用默认语言
-        (LPSTR)&amp;msg,
+        (LPSTR)&msg,
         0,
         NULL
     );
@@ -252,13 +247,11 @@ void showErrorText(DWORD error_num)
 }
 ```
 
-</pre>
 截图：
 
 PS:打开 HKEY_CURRENT_USER 中的项来操作是不需要管理员权限的。
 <h1 id="RegDeleteValue">RegDeleteValue</h1>
 删除某个注册表项的值，更多信息详见 <a href="http://msdn.microsoft.com/en-us/library/ms724851(v=vs.85).aspx" target="_blank" rel="noopener">RegDeleteValue on MSDN</a>
-<pre>
 
 ```c
 LONG WINAPI RegDeleteValue(
@@ -267,13 +260,11 @@ LONG WINAPI RegDeleteValue(
 );
 ```
 
-</pre>
 <h1 id="删除注册表项值的实例">删除注册表项值的实例</h1>
-<pre>
 
 ```c
-#include &lt;windows.h&gt;
-#include &lt;stdio.h&gt;
+#include <windows.h>
+#include <stdio.h>
 
 void showErrorText(DWORD error_num);
 
@@ -290,7 +281,7 @@ int main()
                  HKEY_CURRENT_USER, "Software\AnywayCompany",
                  0,              // 保留参数必须填 0
                  KEY_WRITE,      // 打开权限，写入
-                 &amp;hKey           // 打开之后的句柄
+                 &hKey           // 打开之后的句柄
              );
 
     if (result == ERROR_SUCCESS)
@@ -334,7 +325,7 @@ void showErrorText(DWORD error_num)
         NULL,
         error_num,
         MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // 使用默认语言
-        (LPSTR)&amp;msg,
+        (LPSTR)&msg,
         0,
         NULL
     );
@@ -347,10 +338,8 @@ void showErrorText(DWORD error_num)
 }
 ```
 
-</pre>
 <h1 id="RegDeleteKey">RegDeleteKey</h1>
 删除注册表中的某个键， <a href="http://msdn.microsoft.com/en-us/library/ms724847(v=vs.85).aspx" target="_blank" rel="noopener">RegDeleteKey on MSDN</a>
-<pre>
 
 ```c
 LONG WINAPI RegDeleteKey(
@@ -359,13 +348,11 @@ LONG WINAPI RegDeleteKey(
 );
 ```
 
-</pre>
 <h1 id="删除注册表项键的实例">删除注册表项键的实例</h1>
-<pre>
 
 ```c
-#include &lt;windows.h&gt;
-#include &lt;stdio.h&gt;
+#include <windows.h>
+#include <stdio.h>
 
 void showErrorText(DWORD error_num);
 
@@ -382,7 +369,7 @@ int main()
                  HKEY_CURRENT_USER, "Software",
                  0,              // 保留参数必须填 0
                  KEY_WRITE,      // 打开权限，写入
-                 &amp;hKey           // 打开之后的句柄
+                 &hKey           // 打开之后的句柄
              );
 
     if (result == ERROR_SUCCESS)
@@ -426,7 +413,7 @@ void showErrorText(DWORD error_num)
         NULL,
         error_num,
         MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // 使用默认语言
-        (LPSTR)&amp;msg,
+        (LPSTR)&msg,
         0,
         NULL
     );
@@ -439,18 +426,16 @@ void showErrorText(DWORD error_num)
 }
 ```
 
-</pre>
 <h1 id="列举某个注册表项之下的所有子项实例">列举某个注册表项之下的所有子项实例</h1>
 内容有些复杂，不过平常都是直接 copy 这个 RegCloseKey 函数过去用，大家知道去哪里 copy 就行了。
-<pre>
 
 ```c
 // 出处：http://msdn.microsoft.com/en-us/library/ms724256(v=vs.85).aspx
 // QueryKey - 列举目标注册表项之下关联的子项
 //     hKey - Key whose subkeys and values are to be enumerated.
 
-#include &lt;windows.h&gt;
-#include &lt;stdio.h&gt;
+#include <windows.h>
+#include <stdio.h>
 
 #define MAX_KEY_LENGTH 255
 #define MAX_VALUE_NAME 16383
@@ -479,16 +464,16 @@ void QueryKey(HKEY hKey)
     retCode = RegQueryInfoKey(
                   hKey,                    // key handle
                   achClass,                // buffer for class name
-                  &amp;cchClassName,           // size of class string
+                  &cchClassName,           // size of class string
                   NULL,                    // reserved
-                  &amp;cSubKeys,               // number of subkeys
-                  &amp;cbMaxSubKey,            // longest subkey size
-                  &amp;cchMaxClass,            // longest class string
-                  &amp;cValues,                // number of values for this key
-                  &amp;cchMaxValue,            // longest value name
-                  &amp;cbMaxValueData,         // longest value data
-                  &amp;cbSecurityDescriptor,   // security descriptor
-                  &amp;ftLastWriteTime);       // last write time
+                  &cSubKeys,               // number of subkeys
+                  &cbMaxSubKey,            // longest subkey size
+                  &cchMaxClass,            // longest class string
+                  &cValues,                // number of values for this key
+                  &cchMaxValue,            // longest value name
+                  &cbMaxValueData,         // longest value data
+                  &cbSecurityDescriptor,   // security descriptor
+                  &ftLastWriteTime);       // last write time
 
     // Enumerate the subkeys, until RegEnumKeyEx fails.
 
@@ -496,16 +481,16 @@ void QueryKey(HKEY hKey)
     {
         printf( "nNumber of subkeys: %dn", cSubKeys);
 
-        for (i = 0; i &lt; cSubKeys; i++)
+        for (i = 0; i < cSubKeys; i++)
         {
             cbName = MAX_KEY_LENGTH;
             retCode = RegEnumKeyEx(hKey, i,
                                    achKey,
-                                   &amp;cbName,
+                                   &cbName,
                                    NULL,
                                    NULL,
                                    NULL,
-                                   &amp;ftLastWriteTime);
+                                   &ftLastWriteTime);
             if (retCode == ERROR_SUCCESS)
             {
                 printf(TEXT("(%d) %sn"), i + 1, achKey);
@@ -519,13 +504,13 @@ void QueryKey(HKEY hKey)
     {
         printf( "nNumber of values: %dn", cValues);
 
-        for (i = 0, retCode = ERROR_SUCCESS; i &lt; cValues; i++)
+        for (i = 0, retCode = ERROR_SUCCESS; i < cValues; i++)
         {
             cchValue = MAX_VALUE_NAME;
             achValue[0] = '\0';
             retCode = RegEnumValue(hKey, i,
                                    achValue,
-                                   &amp;cchValue,
+                                   &cchValue,
                                    NULL,
                                    NULL,
                                    NULL,
@@ -548,7 +533,7 @@ int main(void)
                 HKEY_CURRENT_USER, TEXT("SOFTWARE\Microsoft"),
                 0,
                 KEY_READ,
-                &amp;hTestKey) == ERROR_SUCCESS
+                &hTestKey) == ERROR_SUCCESS
        )
     {
         // 如果打开成功, 则遍历其下的子项
@@ -561,7 +546,6 @@ int main(void)
 }
 ```
 
-</pre>
 你可能感兴趣的：
 <ul>
  	<li><a href="/2014/07/28/木马，你好！（八）注册表操作/" target="_blank" rel="noopener">注册表设置开机自启动</a></li>

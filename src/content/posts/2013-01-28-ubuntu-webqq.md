@@ -19,7 +19,7 @@ wpId: 261
 
 3.新建一个启动器，名称随便，命令为 "/usr/bin/alltray" -t 5 -s /opt/google/chrome/google-chrome --app="http://web.qq.com"
 
-4.若来消息不提示请参考会员wobu的文章 http://forum.ubuntu.org.cn/viewtopic.php?f=73&amp;t=257749&amp;start=0
+4.若来消息不提示请参考会员wobu的文章 http://forum.ubuntu.org.cn/viewtopic.php?f=73&t=257749&start=0
 
 &nbsp;
 

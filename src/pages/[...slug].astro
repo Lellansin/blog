@@ -167,19 +167,6 @@ const jsonLd =
           <a class="badge" href={`/tag/${encodeURIComponent(slugifyTaxonomy(tag))}/`}>#{tag}</a>
         ))}
       </div>
-
-      {translations.length > 0 && (
-        <div class="other-lang-banner" style="margin-top:0.9rem;margin-bottom:0;">
-          <span>🌐 {t.switchTranslation}</span>
-          <a
-            class="btn"
-            href={translations[0].data.permalink}
-            data-switch-target-lang={translations[0].data.lang}
-          >
-            {translations[0].data.title}
-          </a>
-        </div>
-      )}
     </header>
 
     {kind === 'page' && entry.data.permalink === '/tutorials/' && (

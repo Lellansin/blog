@@ -106,6 +106,21 @@ export const FEATURED_SERIES = [
     desc: '经典 Windows 网络编程与安全原理教学系列',
     href: '/tutorials/hello_trojan/',
   },
+  {
+    title: 'Unix Makefile 教程',
+    desc: '共 10 篇：规则、宏、依赖、指令与工程构建实践',
+    href: '/2018/11/06/makefile-intro/',
+  },
+  {
+    title: 'CMake 基础教程',
+    desc: '共 7 篇：CMake 官方教程中文版，覆盖构建、测试与打包',
+    href: '/2018/11/06/cmake-quick-start/',
+  },
+  {
+    title: 'Kotlin 入门教程',
+    desc: '共 8 篇：环境搭建、基本类型、控制流与面向对象基础',
+    href: '/2019/01/08/kotlin-overview/',
+  },
 ];
 
 export function formatDate(date: Date, lang: Lang = 'zh'): string {

@@ -345,23 +345,28 @@ main.container {
   border-bottom: 1px solid var(--border);
 }
 
-.post-item.has-thumb {
+.post-summary-row.has-thumb {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
-.post-item-body {
+.post-summary-row.has-thumb .post-excerpt {
   min-width: 0;
   flex: 1 1 auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 .post-thumb {
-  flex: 0 0 148px;
-  width: 148px;
-  height: 96px;
-  border-radius: 8px;
+  flex: 0 0 128px;
+  width: 128px;
+  height: 76px;
+  margin-top: 0.15rem;
+  border-radius: 7px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
@@ -381,13 +386,13 @@ main.container {
 }
 
 @media (max-width: 560px) {
-  .post-item.has-thumb {
+  .post-summary-row.has-thumb {
     gap: 0.85rem;
   }
   .post-thumb {
-    flex: 0 0 104px;
-    width: 104px;
-    height: 72px;
+    flex: 0 0 108px;
+    width: 108px;
+    height: 68px;
   }
 }
 

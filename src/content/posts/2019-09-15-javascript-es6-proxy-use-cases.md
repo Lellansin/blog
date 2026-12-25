@@ -15,26 +15,20 @@ Proxy 提供了一个对象的包装方式，开发者可以通过这层封装�
 有了这层封装我们可以使用 Proxy 来做很多的事情，在文章开始之前首先我们简单看下本文主要介绍的几个场景，分别是：
 
 - getter/setter
-
 - 校验/过滤
-
 - 日志/统计
-
 - 动态代理
 
 以及支持的，方便开发者劫持的 handler 类型：
 
 - getter/setter
-
 - Function call/construct
-
 - in、delete 操作符
-
 - property 相关（如 `Object.defineProperty`、`Object.getPrototypeOf` 等）
 
 完整的支持列表参见MDN 的Proxy 文档: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy
 
-**Getter/Setter**
+## Getter/Setter
 
 Proxy 适用的最简单的场景，莫过于 getter/setter 了，比如：
 
@@ -76,10 +70,7 @@ console.log(language.log);
 
 可以很明显的发现虽然设置单个 key 的 getter/setter 变复杂了，但是使用 Proxy 批量和匿名设置 getter/setter 的逻辑变得简单了。
 
-**
-**
-
-**校验/过滤**
+## 校验/过滤
 
 通过使用 Proxy 的 traps 可以很简单的做动态类型检查，例如：
 
@@ -138,7 +129,7 @@ new proxy('Alfred');
 
 理论上来说，定义 Proxy 来规范要使用的类/对象，可以达到与 Golang 的 interface 规范同等的效果。
 
-**日志/统计**
+## 日志/统计
 
 我们都知道 JavaScript 是一个动态类型的语言，也就是说一个对象上的属性可能随时会被修改，通过 Proxy 我们可以便捷的在多个环境进行日志和统计行为。
 
@@ -169,7 +160,7 @@ proxy.name = 'asdf';
 
 听起来排查动态类型的问题可以变得更简单了。如果有了流行的对象监控库，开发者可以主需要引入这个库然后包一下需要监控的对象就可以把这个对象完整的操作记录都打印出来了。
 
-**动态代理**
+## 动态代理
 
 我们来看一个简单的 20 行 API 代理：
 

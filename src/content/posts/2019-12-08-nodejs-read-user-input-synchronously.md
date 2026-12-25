@@ -138,9 +138,6 @@ console.log(text.toString())
 
 ** windows 上有 /dev/stdin** **吗？**
 
-**
-**
-
 没有，windows 的话，开发者可以直接使用 process.stdin.fd 来直接 fs.read。
 
 **可以把 Buffer Size 设置的更大或者更小吗？**

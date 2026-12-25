@@ -56,31 +56,26 @@ PS: 通过 DEBUG=\* 就可以开启所有的日志。
 实际上 Node.js 也内置了类似的机制，不过目前普遍认为 Node.js 内置的环境变量主要是用来排查 Node.js 内置的代码和模块用的。这里主要有两个环境变量分别对应了 Node.js 内置的 JavaScript 层以及 C++ 层的调试日志，分别是：
 
 - **NODE_DEBUG** 用于开启 JavaScript 调试日志开关（也包括用户使用 util.debuglog 的部分）
-
 - **NODE_DEBUG_NATIVE** 用户开启 C++ 调试日志开关
 
 常见的 NODE_DEBUG 开关:
 
 - timer
-
 - http
 
 <!-- -->
 
 - net
-
 - fs
 
 <!-- -->
 
 - cluster
-
 - tls
 
 <!-- -->
 
 - stream
-
 - child_process
 
 <!-- -->
@@ -100,15 +95,10 @@ PS: 通过 DEBUG=\* 就可以开启所有的日志。
 在没有更多异步操作的时候，Node.js 会直接 0 状态代码退出。在其他情况下使用以下状态代码：
 
 - **1** 未捕获的致命异常：存在未捕获的异常，并且其没有被 domain 模块或 'uncaughtException' 事件处理器处理。
-
 - // 省略...
-
 - **6** 空函数的内部异常处理器：存在未捕获的异常，然后内部致命异常处理器由于不明原因设置为了 nullptr（空函数），即没有办法执行默认的致命异常处理。
-
 - **7** 内部异常处理器运行时失败：存在未捕获的异常，并且内部致命异常处理函数本身在尝试处理时抛出错误。例如，如果 'uncaughtException' 或 domain.on('error') 处理器抛出错误，就会发生这种情况。
-
 - // 省略..
-
 - \>**128** 信号退出：如果 Node.js 收到致命的信号，例如 SIGKILL 或 SIGHUP，则其退出码将是 128 加上信号代码的值。这是标准的 POSIX 实践，因为退出码被定义为 7 位整数，并且信号退出设置高位，然后包含信号代码的值。例如，信号 SIGABRT 的值是 6，因此预期的退出码将是 128 + 6 或 134。
 
 完整参见 https://nodejs.org/api/process.html#process_exit_codes。
@@ -222,13 +212,11 @@ JavaScript 的 Promise 有三种状态，分别是 pending、fulfilled 和 rejec
 Unhandled Promise Rejection 是在 Node.js v12 时引入的新特性。不处理 Promies 的这种状态在浏览器中一种可以接受的行文，但是在服务端则不然，因为这种报错可能导致内存泄漏。为了避免这种问题，可以了解一下 `--unhandled-rejections` 的几种设置：
 
 - **throw**: 触发一个 unhandledRejection 事件，你可以通过 `promise.on('``unhandledRejection``')` 来监听，如果你没有监听，那么会当成一个未捕获的 error 抛出。（默认行为）
-
 - **strict**: 直接抛 error。
 
 <!-- -->
 
 - **warn**: 不论是否设置了监听行为，总是产生一个警告。
-
 - **warn-with-error-code**: 触发 unhandledRejection 事件，如果没有监听，触发一个警告，并把进程退出码设置为 1。
 
 <!-- -->

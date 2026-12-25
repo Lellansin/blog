@@ -502,5 +502,5 @@ void gotoxy(int x,int y)
 
 源代码地址：<a target="_blank" href="http://pan.baidu.com/share/link?shareid=489234482&amp;uk=941304789" rel="nofollow">snake.zip</a>
 
-上一讲：<a href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E5%9B%9B%EF%BC%89-%E8%BF%9B%E7%A8%8B%E7%BC%96%E7%A8%8B.html" title="windows 编程之路（四） 进程编程">Windows API 教程（四） 进程编程</a><br />
+上一讲：<a href="/2013/04/28/windows-api教程（四）-进程编程/" title="windows 编程之路（四） 进程编程">Windows API 教程（四） 进程编程</a><br />
 下一讲：<a target="_blank" href="/2013/08/05/windows-api-教程（六）-动态链接库/">Windows API 教程（六） 动态链接库</a>

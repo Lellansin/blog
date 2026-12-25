@@ -922,5 +922,5 @@ rm      Snake   strcoll strxfrm Study   Test    touch	ScanPort
 
 至于后来即将研究的进程、线程等，重点也是理解其编程的思想，因为最复杂的部分都已经被封装好了，我们只需要去调用API，学会如何使用罢了。
 
-上一讲：<a href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e4%ba%8c%ef%bc%89-%e5%8f%a5%e6%9f%84%e4%b8%8e%e5%86%85%e6%a0%b8.html" title="windows 编程之路（二） 句柄与内核">windows 编程之路（二） 句柄与内核</a><br />
+上一讲：<a href="/2013/04/23/windows-api教程（二）-句柄与内核/" title="windows 编程之路（二） 句柄与内核">windows 编程之路（二） 句柄与内核</a><br />
 下一讲：<a href="/2013/04/28/windows-api教程（四）-进程编程/" title="windows 编程之路（四） 进程编程">windows 编程之路（四） 进程编程</a>

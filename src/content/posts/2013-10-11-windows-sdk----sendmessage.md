@@ -360,5 +360,5 @@ cf.crTextColor = RGB(0,0,255); // 设置字体颜色
 SendMessage( hwnd,EM_SETCHARFORMAT, SCF_SELECTION, (LPARAM)&cf ); // 设置第10行文字的格式
 ```
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-sdk" target="_blank">文章索引</a>、<a href="http://pan.baidu.com/share/link?shareid=3896970156&amp;uk=941304789" target="_blank">百度网盘</a><br />
+<a href="/tutorials/windows-编程之路/#windows-sdk" target="_blank">文章索引</a>、<a href="http://pan.baidu.com/share/link?shareid=3896970156&amp;uk=941304789" target="_blank">百度网盘</a><br />
 上一讲：<a href="/2013/08/25/windows-sdk-教程（三）-一些细节以及动态创建控件/">Windows SDK 教程（三） 一些细节以及动态创建控件</a>

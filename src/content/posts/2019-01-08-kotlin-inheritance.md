@@ -14,7 +14,7 @@ In this chapter, we will learn about inheritance. By definition, we all know tha
 
 Everything in Kotlin is by default final, hence, we need to use the keyword “open” in front of the class declaration to make it allowable to inherit. Take a look at the following example of inheritance.
 
-[ Live Demo](http://tpcg.io/CHmsZk)
+[ Live Demo](https://play.kotlinlang.org/)
 
     import java.util.Arrays
 
@@ -37,7 +37,7 @@ The above piece of code will yield the following output in the browser.
 
 Now, what if we want to override the think() method in the child class. Then, we need to consider the following example where we are creating two classes and override one of its function into the child class.
 
-[ Live Demo](http://tpcg.io/KouOmB)
+[ Live Demo](https://play.kotlinlang.org/)
 
     import java.util.Arrays
 

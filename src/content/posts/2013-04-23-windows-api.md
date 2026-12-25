@@ -44,5 +44,5 @@ windows操作系统中的每个进程都有分配 4GB 大小的虚拟进程地�
 <h2>拓展</h2>
 C标准库只是提供了一些列的标准，让C语言可以在大部分操作系统上编程。这只是一个标准而已，具体到了某些操作系统上，要进行高级编程的时候，还是要继续学习相应系统的API。
 
-上一讲：<a href="http://www.lellansin.com/windows-c-%e4%b9%8b%e8%b7%af%ef%bc%88%e4%b8%80%ef%bc%89-window-api-%e6%a6%82%e8%a6%81.html" title="windows 编程之路（一） Window API 概要">windows 编程之路（一） Window API 概要</a><br />
-下一讲：<a href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html" title="windows 编程之路（三） 文件系统">windows 编程之路（三） 文件系统</a>
+上一讲：<a href="/2013/04/23/windows-api教程（一）-window-api-概要/" title="windows 编程之路（一） Window API 概要">windows 编程之路（一） Window API 概要</a><br />
+下一讲：<a href="/2013/04/24/windows-api教程（三）-文件系统/" title="windows 编程之路（三） 文件系统">windows 编程之路（三） 文件系统</a>

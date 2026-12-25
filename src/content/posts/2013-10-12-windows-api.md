@@ -680,6 +680,6 @@ void Help()
 <li><font color="blue">WSAUnhookBlockingHook</font> 恢复原始的阻塞钩子</li>
 <li><font color="blue">WSACancelAsyncRequest</font> 取消一个未完成的 WSAAsyncGetXByY 函数的实例</li>
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank">文章索引</a><br />
+<a href="/tutorials/windows-编程之路/" target="_blank">文章索引</a><br />
 上一讲：<a target="_blank" href="/2013/08/20/windows-api-教程（八）-注册快捷键/"> Windows API 教程（八） 注册快捷键</a><br />
 下一讲：<a target="_blank" href="/2014/07/28/windows-api-教程（十）-注册表操作/"> Windows API 教程（十） 注册表操作</a>

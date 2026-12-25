@@ -170,7 +170,7 @@ void Paint(HWND hwnd)
 装饰画笔：简单、轻便。绘制速度快。不收坐标空间变化影响，所以绘制的线条宽度都是相等。可以设置的属性只有：样式、宽度、颜色。<br />
 几何画笔：拓展了更多的功能，绘制速度较慢，收到坐标空间变化的影响，具有多种属性。几何画笔除了包括装饰画笔的三种属性之外，还多了模式（Pattern）、影线（Hatch）、线端（End Cap）、结合方式（jion）等属性。具有更丰富的表现力。不过为了让大家能很容易的学下去我们还是先不讨论几何画笔。
 
-<h1><a target="_blank" href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi">教程索引</a></h1>
+<h1><a target="_blank" href="/tutorials/windows-编程之路/#windows-gdi">教程索引</a></h1>
 
 上一节：<a target="_blank" href="/2014/07/28/windows-gdi-教程（一）-一个简单的绘图程序/">Windows GDI 教程（一） 一个简单的绘图程序</a><br />
 下一节：<a target="_blank" href="/2014/07/29/windows-gdi-教程（三）-绘制函数图像以及多边形/">Windows GDI 教程（三） 绘制函数图像以及多边形</a>

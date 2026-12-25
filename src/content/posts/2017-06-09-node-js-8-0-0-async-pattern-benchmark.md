@@ -89,7 +89,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 </thead>
 <tbody>
 <tr>
-<td><a href="http://callbacks-baseline.js/">callbacks-baseline.js</a></td>
+<td><code>callbacks-baseline.js</code></td>
 <td>335</td>
 <td>348</td>
 <td>345</td>
@@ -98,7 +98,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 <td>370</td>
 </tr>
 <tr>
-<td><a href="http://callbacks-suguru03-neo-async-waterfall.js/">callbacks-suguru03-neo-async-waterfall.js</a></td>
+<td><code>callbacks-suguru03-neo-async-waterfall.js</code></td>
 <td>426</td>
 <td>433</td>
 <td>428</td>
@@ -170,7 +170,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 <td>1350</td>
 </tr>
 <tr>
-<td><a href="http://callbacks-caolan-async-waterfall.js/">callbacks-caolan-async-waterfall.js</a></td>
+<td><code>callbacks-caolan-async-waterfall.js</code></td>
 <td>1317</td>
 <td>1312</td>
 <td>1427</td>
@@ -305,7 +305,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 </thead>
 <tbody>
 <tr>
-<td><a href="http://callbacks-baseline.js/">callbacks-baseline.js</a></td>
+<td><code>callbacks-baseline.js</code></td>
 <td>30</td>
 <td>30</td>
 <td>24</td>
@@ -314,7 +314,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 <td>31</td>
 </tr>
 <tr>
-<td><a href="http://callbacks-suguru03-neo-async-waterfall.js/">callbacks-suguru03-neo-async-waterfall.js</a></td>
+<td><code>callbacks-suguru03-neo-async-waterfall.js</code></td>
 <td>43</td>
 <td>43</td>
 <td>35</td>
@@ -404,7 +404,7 @@ Intel(R) Xeon(R) CPU           L5640  @ 2.27GHz × 2
 <td>104</td>
 </tr>
 <tr>
-<td><a href="http://callbacks-caolan-async-waterfall.js/">callbacks-caolan-async-waterfall.js</a></td>
+<td><code>callbacks-caolan-async-waterfall.js</code></td>
 <td>101</td>
 <td>101</td>
 <td>102</td>

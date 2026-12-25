@@ -139,7 +139,7 @@ Hey!! I am array Example3
 
 Collection is a very important part of the data structure, which makes the software development easy for engineers. Kotlin has two types of collection - one is immutable collection (which means lists, maps and sets that cannot be editable) and another is mutable collection (this type of collection is editable). It is very important to keep in mind the type of collection used in your application, as Kotlin system does not represent any specific difference in them.
 
-[Live Demo](http://tpcg.io/KP2TE4)
+[Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val numbers: MutableList<Int> = mutableListOf(1, 2, 3) //mutable List
@@ -162,7 +162,7 @@ In collection, Kotlin provides some useful methods such as first(), last(), filt
 
 In the following example, we have implemented Map and Set using different built-in methods.
 
-[Live Demo](http://tpcg.io/yBYfCH)
+[Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val items = listOf(1, 2, 3, 4)
@@ -192,7 +192,7 @@ Ranges is another unique characteristic of Kotlin. Like Haskell, it provides an 
 
 In the following example, we will see how Kotlin interprets this range operator.
 
-[Live Demo](http://tpcg.io/nwkSIY)
+[Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val i:Int  = 2

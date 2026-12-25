@@ -75,7 +75,7 @@ epxress.session 用的是 connect 的 session 中间件，而 session 中间件�
 
 总之，建议与 session 有关的操作尽量要放在 post 中处理，如果需要类似 get 的同时处理的话，请先 use 之后再来。或者可以考虑定义一个规则，不符合规的则路由则过滤掉，例如所有有 session 操作的路由可以把他们的 path 的结尾定义为 .php 然后可以通过 use 来将非 .php 结尾的请求中的 session 设置为 null 之类的。
 
-博客原文链接：[http://www.lellansin.com/express session 不同步问题.html](http://www.lellansin.com/express-session-%E4%B8%8D%E5%90%8C%E6%AD%A5%E9%97%AE%E9%A2%98.html)
+博客原文链接：[http://www.lellansin.com/express session 不同步问题.html](/2014/05/06/express-session-sync-issue/)
 
 ---
 

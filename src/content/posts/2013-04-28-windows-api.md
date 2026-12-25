@@ -724,7 +724,7 @@ Lscmd>kill 5844
 
 大部分与进程或线程有关的函数可以在MSND的 <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684847(v=vs.85).aspx" rel="nofollow">Process and Thread Functions</a> 中被找到。小部分，例如 PS API 中的一些函数就找不到了。
 
-<h1><a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-api" target="_blank" rel="noopener noreferrer">文章索引</a></h1>
+<h1><a href="/tutorials/windows-编程之路/#windows-api" target="_blank" rel="noopener noreferrer">文章索引</a></h1>
 
-上一讲：<a title="windows 编程之路（三） 文件系统" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html">windows 编程之路（三） 文件系统</a><br />
-下一讲：<a title="windows 编程之路（五） 线程编程" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%BA%94%EF%BC%89-%E7%BA%BF%E7%A8%8B%E7%BC%96%E7%A8%8B.html">windows 编程之路（五） 线程编程</a>
+上一讲：<a title="windows 编程之路（三） 文件系统" href="/2013/04/24/windows-api教程（三）-文件系统/">windows 编程之路（三） 文件系统</a><br />
+下一讲：<a title="windows 编程之路（五） 线程编程" href="/2013/07/13/windows-api教程（五）-线程编程/">windows 编程之路（五） 线程编程</a>

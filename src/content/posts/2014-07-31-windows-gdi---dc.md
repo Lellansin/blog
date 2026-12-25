@@ -246,4 +246,4 @@ void Paint(HWND hwnd)
 效果图：<br />
 <a href="http://www.lellansin.com/wp-content/uploads/2014/07/修改缓存DC.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/07/修改缓存DC.jpg" alt="修改缓存DC" width="400" height="300" class="alignnone size-full wp-image-1886" /></a>
 
-<h1><a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi" target="_blank">教程索引</a></h1>
+<h1><a href="/tutorials/windows-编程之路/#windows-gdi" target="_blank">教程索引</a></h1>

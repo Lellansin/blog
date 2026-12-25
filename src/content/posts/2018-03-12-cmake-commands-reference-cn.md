@@ -27,14 +27,14 @@ tags: ["CMake", "C++", "构建工具", "译文"]
 * add\_compile\_options
 * add\_custom\_command
 * add\_custom\_target
-* [add\_definitions](/commands/add_definitions.md)
+* [add\_definitions](#add_definitions)
 * add\_dependencies
 * add\_executable
-* [add\_library](/commands/add_library.md)
+* [add\_library](#add_library)
 * add\_subdirectory
 * add\_test
 * aux\_source\_directory
-* [break](/break)
+* [break](#break)
 * build\_command
 * cmake\_host\_system\_information
 * cmake\_minimum\_required
@@ -53,7 +53,7 @@ tags: ["CMake", "C++", "构建工具", "译文"]
 * endwhile
 * execute\_process
 * export
-* [file](/commands/file.md)
+* [file](#file)
 * find\_file
 * find\_library
 * find\_package
@@ -80,7 +80,7 @@ tags: ["CMake", "C++", "构建工具", "译文"]
 * load\_cache
 * load\_command
 * macro
-* [mark\_as\_advanced](/commands/mark_as_advanced.md)
+* [mark\_as\_advanced](#mark_as_advanced)
 * math
 * message
 * option

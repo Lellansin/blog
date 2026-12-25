@@ -283,6 +283,6 @@ int main()
 
 <a href="http://www.lellansin.com/wp-content/uploads/2013/08/hotkey_complex.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/08/hotkey_complex.jpg" alt="hotkey_complex" width="295" height="321" class="alignnone size-full wp-image-1328" /></a>
 
-<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF" target="_blank">文章索引</a><br />
+<a href="/tutorials/windows-编程之路/" target="_blank">文章索引</a><br />
 上一讲：<a href="/2013/08/15/windows-api-教程（七）-hook-钩子监听（编写中）/"> Windows API 教程（七） hook 监听</a><br />
 下一讲：<a href="/2013/10/12/windows-api-教程（九）-网络编程/"> Windows API 教程（九） 网络编程</a>

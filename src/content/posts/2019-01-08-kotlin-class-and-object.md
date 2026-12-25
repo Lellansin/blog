@@ -19,7 +19,7 @@ In this chapter, we will learn the basics of Object-Oriented Programming (OOP) u
 
 Like Java, Kotlin also allows to create several objects of a class and you are free to include its class members and functions. We can control the visibility of the class members variables using different keywords that we will learn in Chapter 10 – Visibility Control. In the following example, we will create one class and its object through which we will access different data members of that class.
 
-[ Live Demo](http://tpcg.io/ELlghV)
+[ Live Demo](https://play.kotlinlang.org/)
 
     class myClass {
        // property (data member)
@@ -43,7 +43,7 @@ The above piece of code will yield the following output in the browser, where we
 
 By definition, when a class has been created inside another class, then it is called as a nested class. In Kotlin, nested class is by default static, hence, it can be accessed without creating any object of that class. In the following example, we will see how Kotlin interprets our nested class.
 
-[ Live Demo](http://tpcg.io/t9AO3z)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val demo = Outer.Nested().foo() // calling nested class method
@@ -63,7 +63,7 @@ The above piece of code will yield the following output in the browser.
 
 When a nested class is marked as a “inner”, then it will be called as an Inner class. An inner class can be accessed by the data member of the outer class. In the following example, we will be accessing the data member of the outer class.
 
-[ Live Demo](http://tpcg.io/hn6PZL)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val demo = Outer().Nested().foo() // calling nested class method
@@ -84,7 +84,7 @@ The above piece of code will yield the following output in the browser, where we
 
 Anonymous inner class is a pretty good concept that makes the life of a programmer very easy. Whenever we are implementing an interface, the concept of anonymous inner block comes into picture. The concept of creating an object of interface using runtime object reference is known as anonymous class. In the following example, we will create an interface and we will create an object of that interface using Anonymous Inner class mechanism.
 
-[ Live Demo](http://tpcg.io/ZFFPmP)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        var programmer :Human = object:Human // creating an instance of the interface {

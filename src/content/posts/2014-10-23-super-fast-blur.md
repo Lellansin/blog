@@ -9,7 +9,7 @@ tags: ["windows gdi"]
 wpId: 2036
 ---
 
-好久没整理<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi" target="_blank" title="windows GDI 教程">GDI 教程</a>了，这东西本来准备跟教程一起发的，但是要直接讲还接不上目前的教程，所以在硬盘里面堆了好久。<br />
+好久没整理<a href="/tutorials/windows-编程之路/#windows-gdi" target="_blank" title="windows GDI 教程">GDI 教程</a>了，这东西本来准备跟教程一起发的，但是要直接讲还接不上目前的教程，所以在硬盘里面堆了好久。<br />
 今天突然想起来，为了避免忘记先发上来。废话不多说，有图有真相：
 
 <a href="http://www.lellansin.com/wp-content/uploads/2014/10/superfast_blur算法.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2014/10/superfast_blur算法.jpg" alt="superfast_blur算法" width="400" height="300" class="alignnone size-full wp-image-2037" /></a>

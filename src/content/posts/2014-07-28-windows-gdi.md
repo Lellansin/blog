@@ -455,5 +455,5 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 </div>
 
-<h1><a target="_blank" href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi">教程索引</a></h1>
+<h1><a target="_blank" href="/tutorials/windows-编程之路/#windows-gdi">教程索引</a></h1>
 下一节：<a target="_blank" href="/2014/07/29/windows-gdi-教程（二）-画笔的颜色与样式/">Windows GDI 教程（二） 画笔的颜色与样式</a>

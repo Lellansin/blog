@@ -214,7 +214,7 @@ PS:如果绘制椭圆的时候，设置其区域为正方形，则画出来的�
 
 其他更多操作画刷的函数详见 <a target="_blank" href="http://msdn.microsoft.com/en-us/library/dd183395%28v=vs.85%29.aspx">Brush Functions on MSDN</a>
 
-<h1><a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF#windows-gdi" target="_blank">教程索引</a></h1>
+<h1><a href="/tutorials/windows-编程之路/#windows-gdi" target="_blank">教程索引</a></h1>
 
 上一讲：<a target="_blank" href="/2014/07/29/windows-gdi-教程（四）-文字与字体/">Windows GDI 教程（四） 文字与字体</a><br />
 下一讲：<a target="_blank" href="/2014/07/31/windows-gdi-教程（六）-dc与加载位图/">Windows GDI 教程（六） DC与加载位图</a>

@@ -18,7 +18,7 @@ In this chapter, we will learn about constructors in Kotlin. Kotlin has two type
 
 In the above example, we have declared the primary constructor inside the parenthesis. Among the two fields, first name is read-only as it is declared as “val”, while the field age can be edited. In the following example, we will use the primary constructor.
 
-[ Live Demo](http://tpcg.io/CYXIGw)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val person1 = Person("TutorialsPoint.com", 15)
@@ -35,7 +35,7 @@ The above piece of code will automatically initialize the two variables and prov
 
 As mentioned earlier, Kotlin allows to create one or more secondary constructors for your class. This secondary constructor is created using the “constructor” keyword. It is required whenever you want to create more than one constructor in Kotlin or whenever you want to include more logic in the primary constructor and you cannot do that because the primary constructor may be called by some other class. Take a look at the following example, where we have created a secondary constructor and are using the above example to implement the same.
 
-[ Live Demo](http://tpcg.io/1Hll8l)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val HUman = HUman("TutorialsPoint.com", 25)

@@ -16,7 +16,7 @@ In the previous chapter we have learned about different types of data types avai
 
 Kotlin is a functional language hence like every functional language in Kotlin **“if”** is an expression, it is not a keyword. The expression **“if”** will return a value whenever necessary. Like other programming language, **“if-else”** block is used as an initial conditional checking operator. In the following example, we will compare two variables and provide the required output accordingly.
 
-[ Live Demo](http://tpcg.io/3zdnlU)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val a:Int = 5
@@ -42,7 +42,7 @@ The above piece of code yields the following output as a result in the browser. 
 
 If you are familiar with other programming languages, then you might have heard of the term switch statement, which is basically a conditional operator when multiple conditions can be applied on a particular variable. **“when”**operator matches the variable value against the branch conditions. If it is satisfying the branch condition then it will execute the statement inside that scope. In the following example, we will learn more about “when” in Kotlin.
 
-[ Live Demo](http://tpcg.io/lXxWhy)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val x:Int = 5
@@ -62,7 +62,7 @@ The above piece of code yields the following output in the browser.
 
 In the above example, Kotlin compiler matches the value of **x** with the given branches. If it is not matching any of the branches, then it will execute the else part. Practically, when is equivalent to multiple if block. Kotlin provides another flexibility to the developer, where the developer can provide multiple checks in the same line by providing “,” inside the checks. Let us modify the above example as follows.
 
-[ Live Demo](http://tpcg.io/8MFLuU)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val x:Int = 5
@@ -83,7 +83,7 @@ Run the same in the browser, which will yield the following output in the browse
 
 Loop is such an invention that provides the flexibility to iterate through any kind of data structure. Like other programming languages, Kotlin also provides many kinds of Looping methodology, however, among them **“For”** is the most successful one. The implementation and use of For loop is conceptually similar to Java for loop. The following example shows how we can use the same in real-life examples.
 
-[ Live Demo](http://tpcg.io/4Nqvh1)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val items = listOf(1, 2, 3, 4)
@@ -99,7 +99,7 @@ In the above piece of code, we have declared one list named as “items” and u
 
 Following is another example of code, where we are using some library function to make our development work easier than ever before.
 
-[ Live Demo](http://tpcg.io/MSOn9d)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        val items = listOf(1, 22, 83, 4)
@@ -120,7 +120,7 @@ Once we compile and execute the above piece of code in our coding ground, it wil
 
 While and Do-While work exactly in a similar way like they do in other programming languages. The only difference between these two loops is, in case of Do-while loop the condition will be tested at the end of the loop. The following example shows the usage of the **While loop**.
 
-[ Live Demo](http://tpcg.io/XR720M)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        var x:Int = 0
@@ -149,7 +149,7 @@ The above piece of code yields the following output in the browser.
 
 Kotlin also has another loop called Do-While loop, where the loop body will be executed once, only then the condition will be checked. The following example shows the usage of the **Do-while loop**.
 
-[ Live Demo](http://tpcg.io/An8NB9)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        var x:Int = 0
@@ -174,7 +174,7 @@ If you are familiar with any programming language, then you must have an idea of
 
 **Return** − Return is a keyword that returns some value to the calling function from the called function. In the following example, we will implement this scenario using our Kotlin coding ground.
 
-[ Live Demo](http://tpcg.io/WMgiYj)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        var x:Int = 10
@@ -190,7 +190,7 @@ In the above piece of code, we are calling another function and multiplying the 
 
 **Continue & Break** − Continue and break are the most vital part of a logical problem. The “break” keyword terminates the controller flow if some condition has failed and “continue” does the opposite. All this operation happens with immediate visibility. Kotlin is smarter than other programming languages, wherein the developer can apply more than one label as visibility. The following piece of code shows how we are implementing this label in Kotlin.
 
-[ Live Demo](http://tpcg.io/TdGTLL)
+[ Live Demo](https://play.kotlinlang.org/)
 
     fun main(args: Array<String>) {
        println("Example of Break and Continue")

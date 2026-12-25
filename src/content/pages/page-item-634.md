@@ -9,20 +9,20 @@ wpId: 634
 
 <h1>Windows 编程入门实例</h1>
 
-用比喻和实例说话，博主自制 windows API 学习教程 地址：<a href="http://www.lellansin.com/tutorials/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF">windows 编程入门教程索引</a> 欢迎评论交流
+用比喻和实例说话，博主自制 windows API 学习教程 地址：<a href="/tutorials/windows-编程之路/">windows 编程入门教程索引</a> 欢迎评论交流
 
 <h2>实例列表</h2>
 
 <table>
-<tr><td>1.</td><td>hello windows.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-c-%e4%b9%8b%e8%b7%af%ef%bc%88%e4%b8%80%ef%bc%89-window-api-%e6%a6%82%e8%a6%81.html" title="详见 Window API 概要">第一个 windows API 程序</a></td></tr>
-<tr><td>2.</td><td>touch.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html#touch" title="详细见 -- 文件系统">文件创建</a></td></tr>
-<tr><td>3.</td><td>rm.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html#rm" title="详细见 -- 文件系统">文件删除</a></td></tr>
-<tr><td>4.</td><td>cp.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html#cp" title="详细见 -- 文件系统">文件复制</a></td></tr>
-<tr><td>5.</td><td>mv.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html#mv" title="详细见 -- 文件系统">文件移动</a></td></tr>
-<tr><td>6.</td><td>ls.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%E7%BC%96%E7%A8%8B%E4%B9%8B%E8%B7%AF%EF%BC%88%E4%B8%89%EF%BC%89-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html#ls" title="详细见 -- 文件系统">列出当前文件</a></td></tr>
-<tr><td>7.</td><td>lscmd </td><td><a href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html#lscmd" title="详细见 -- 进程编程">自制cmd工具集</a></td></tr>
-<tr><td>8.</td><td>ps.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html#ps" title="详细见 -- 进程编程">查看进程列表</a></td></tr>
-<tr><td>9.</td><td>kill.c </td><td><a target="_blank" href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e5%9b%9b%ef%bc%89-%e8%bf%9b%e7%a8%8b%e7%bc%96%e7%a8%8b.html#kill" title="详细见 -- 进程编程">终止进程</a></td></tr>
+<tr><td>1.</td><td>hello windows.c </td><td><a target="_blank" href="/2013/04/23/windows-api教程（一）-window-api-概要/" title="详见 Window API 概要">第一个 windows API 程序</a></td></tr>
+<tr><td>2.</td><td>touch.c </td><td><a target="_blank" href="/2013/04/24/windows-api教程（三）-文件系统/#touch" title="详细见 -- 文件系统">文件创建</a></td></tr>
+<tr><td>3.</td><td>rm.c </td><td><a target="_blank" href="/2013/04/24/windows-api教程（三）-文件系统/#rm" title="详细见 -- 文件系统">文件删除</a></td></tr>
+<tr><td>4.</td><td>cp.c </td><td><a target="_blank" href="/2013/04/24/windows-api教程（三）-文件系统/#cp" title="详细见 -- 文件系统">文件复制</a></td></tr>
+<tr><td>5.</td><td>mv.c </td><td><a target="_blank" href="/2013/04/24/windows-api教程（三）-文件系统/#mv" title="详细见 -- 文件系统">文件移动</a></td></tr>
+<tr><td>6.</td><td>ls.c </td><td><a target="_blank" href="/2013/04/24/windows-api教程（三）-文件系统/#ls" title="详细见 -- 文件系统">列出当前文件</a></td></tr>
+<tr><td>7.</td><td>lscmd </td><td><a href="/2013/04/28/windows-api教程（四）-进程编程/#lscmd" title="详细见 -- 进程编程">自制cmd工具集</a></td></tr>
+<tr><td>8.</td><td>ps.c </td><td><a target="_blank" href="/2013/04/28/windows-api教程（四）-进程编程/#ps" title="详细见 -- 进程编程">查看进程列表</a></td></tr>
+<tr><td>9.</td><td>kill.c </td><td><a target="_blank" href="/2013/04/28/windows-api教程（四）-进程编程/#kill" title="详细见 -- 进程编程">终止进程</a></td></tr>
 <tr><td>10.</td><td>threadTest.c </td><td><a target="_blank" href="/2013/07/13/windows-api教程（五）-线程编程/#threadTest" title="详细见 -- 线程编程">多线程示例</a></td></tr>
 <tr><td>11.</td><td>snake.c </td><td><a target="_blank" href="/2013/07/13/windows-api教程（五）-线程编程/#snake" title="详细见 -- 线程编程">贪吃蛇小游戏</a></td></tr>
 <tr><td>12.</td><td>TestDLL.zip</td><td><a target="_blank" href="/2013/08/05/windows-api-教程（六）-动态链接库/" title="详细见 -- DLL 动态链接库">DLL 编写示例</a></td></tr>

@@ -97,4 +97,4 @@ Windows 数据类型名命名的规律
 <h1>博文整理中...</h1>
 催稿请 @Lellansin 或发邮件 lellansin@gmail.com。。
 
-下一讲：<a href="http://www.lellansin.com/windows-%e7%bc%96%e7%a8%8b%e4%b9%8b%e8%b7%af%ef%bc%88%e4%ba%8c%ef%bc%89-%e5%8f%a5%e6%9f%84%e4%b8%8e%e5%86%85%e6%a0%b8.html" title="windows 编程之路（二） 句柄与内核">windows 编程之路（二） 句柄与内核</a>
+下一讲：<a href="/2013/04/23/windows-api教程（二）-句柄与内核/" title="windows 编程之路（二） 句柄与内核">windows 编程之路（二） 句柄与内核</a>

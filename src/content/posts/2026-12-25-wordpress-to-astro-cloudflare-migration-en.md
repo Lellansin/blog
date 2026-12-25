@@ -1,6 +1,6 @@
 ---
 title: "Migrating from WordPress.com and GitHub Pages to Astro + Cloudflare: Building a Bilingual Static Blog"
-description: "A complete walkthrough of unifying 271 WordPress posts, 457 archived comments, and GitHub Pages English articles into a free, bilingual static blog on Astro, Pagefind, and Cloudflare Workers Static Assets (lellansin.dev)."
+description: "How I consolidated 360+ posts scattered across WordPress, GitHub Pages, cnblogs, Juejin, CNode, Zhihu, Yuque, and WeChat into a free, bilingual Astro + Pagefind + Cloudflare Workers Static Assets blog (lellansin.dev) — including every migration and styling gotcha along the way."
 date: 2026-12-25T14:25:00+08:00
 permalink: "/en/2026/12/25/wordpress-to-astro-cloudflare-migration/"
 lang: "en"
@@ -9,14 +9,13 @@ categories: ["Engineering"]
 tags: ["Astro", "Cloudflare", "WordPress", "SEO", "Blog"]
 ---
 
-Since 2011, my technical writing had been split across two different platforms:
+Recently I decided it was time to dust off my personal blog and start writing regularly again.
 
-- **WordPress.com** (`lellansin.wordpress.com`): 271 published posts, 15 standalone pages, 457 approved comments, and years of C/C++, Windows, Linux, and Node.js tutorials;
-- **GitHub Pages / Hexo** (`lellansin.github.io`): newer English essays focused on AI engineering.
+When I actually took inventory, though, I realized my writing since 2011 was scattered across nearly eight different platforms: 271 legacy tutorials and 457 comments on WordPress.com, newer English AI essays on GitHub Pages (Hexo), plus years of articles spread across cnblogs, Juejin, CNode, Zhihu, Yuque, WeChat Official Accounts, and a few forgotten RFC translations sitting inside GitHub repos.
 
-When I decided to start writing regularly again, I evaluated whether to move everything onto a self-hosted VPS or rebuild it as a modern static site. In the end, I merged both sites into a single bilingual blog on **[lellansin.dev](https://lellansin.dev/)** with **\$0 hosting cost**.
+What started as a simple question — *"Should I move WordPress onto my own VPS?"* — turned into a full-day consolidation project. I registered **[lellansin.dev](https://lellansin.dev/)**, moved everything to **Astro + Cloudflare Workers Static Assets** at **\$0 hosting cost**, and unified **360+ posts** into one clean, bilingual static site.
 
-This post documents the full migration — architecture choices, data cleanup, comment continuity, bilingual SEO, legacy 301 redirects, and Google Search Console setup.
+Here is the real build log: why I chose this stack, the quirks I hit pulling content out of eight different platforms, and all the post-migration formatting, LaTeX, and CSS bugs that only showed up after everything went live.
 
 ---
 
@@ -30,7 +29,7 @@ I compared three realistic options:
 | Self-hosted VPS + WordPress | \$40–\$100+/yr | High (updates, security, DB backups) | Depends on region & caching | High |
 | **Astro + Cloudflare Workers Static Assets** | **\$0 (domain only)** | **Minimal (git push to deploy)** | **Global edge CDN** | **Full control** |
 
-A personal engineering blog is fundamentally low-write, high-read content. Removing the database and server runtime eliminates an entire class of maintenance and security overhead while delivering near-instant responses from Cloudflare's edge.
+A personal engineering blog is fundamentally low-write, high-read content. Dropping the database and server runtime removes an entire class of maintenance and security overhead, keeps every article as plain Markdown in Git, and serves pages from Cloudflare's global edge.
 
 ### Final Stack
 
@@ -41,7 +40,7 @@ A personal engineering blog is fundamentally low-write, high-read content. Remov
 - **Hosting & CI/CD**: **Cloudflare Workers Static Assets** + **Cloudflare Workers Builds** connected to `Lellansin/blog` on `main` (`npm run build` → `npx wrangler deploy`, ~50s end-to-end)
 - **Comments**: 457 historical WordPress comments rendered statically + **Giscus** (GitHub Discussions)
 
-The entire `wrangler.jsonc` fits in a few lines:
+The entire `wrangler.jsonc` fits in ~20 lines:
 
 ```jsonc
 {
@@ -70,86 +69,74 @@ The entire `wrangler.jsonc` fits in a few lines:
 
 ---
 
-## 2. Merging Two Sites and Cleaning Up WordPress Legacy Data
+## 2. Consolidating 360+ Posts Across 8 Sources (and Every Platform Quirk)
 
-After exporting the WordPress WXR XML (~3.0 MB), the real challenge wasn't importing files — it was **normalizing over a decade of formatting quirks**. A custom migration script handled five main tasks:
+Migrating WordPress + GitHub Pages was only the beginning. Once I started pulling back older pieces from Chinese developer platforms and personal notes, every source came with its own data format and API quirks:
 
-1. **Shortcodes to fenced code blocks**: Converted 934 legacy `[code]` shortcodes into standard Markdown code fences highlighted statically by Shiki.
-2. **Preserving `wpautop` line breaks**: Older posts (like tutorial indexes) relied on single `\n` newlines that CommonMark collapses into a single line. Converting them to explicit `<br />` tags kept lists readable.
-3. **Rewriting internal legacy links**: A two-pass resolver (by post ID and slug) mapped **85 `/?p=ID` links** and **90 `*.html` links** to their exact new routes.
-4. **1:1 permalink preservation**: Existing `/YYYY/MM/DD/<slug>/` and `/tutorials/...` URLs stayed untouched so redirects resolve cleanly, while redundant `Uncategorized` tags were stripped.
-5. **Static comment archiving**: Exported 457 approved comments across 97 paths into `src/data/comments.json`, rendered statically with parent-child threading preserved.
+### WordPress.com & GitHub Pages (The Foundation)
+- Exported the ~3.0 MB WordPress WXR XML and normalized over a decade of formatting: converted **934 `[code]` shortcodes** into Shiki-highlighted fenced blocks, preserved `wpautop` single-newline formatting as explicit `<br />` where needed, rewrote **85 `/?p=ID`** and **90 `*.html`** internal links via a two-pass resolver, preserved 1:1 permalinks, and archived **457 approved comments** across 97 paths into `src/data/comments.json`.
+- **Astro gotchas**: Legacy category names containing slashes (`C/C++`) broke single-segment `[category]` routes until mapped via `slugifyTaxonomy()` (`c-cpp`, `c-sharp`); a folded multiline YAML `title: >-` in an imported post silently swallowed its `date:` and `tags:` keys.
 
-I also imported the two existing English AI posts, verification files, and `favicon.ico` from `Lellansin/lellansin.github.io`. The unified repo now holds **278 posts** (273 Chinese, 5 English, including 5 bilingual pairs) and **15 standalone pages**.
+### cnblogs
+- Deduplicated all 45 published posts (all 45 already existed via early WordPress syncs), published a pinned migration notice, and prepended exact `lellansin.dev` backlinks to all 45 posts.
+- **Gotchas**: The edit endpoint requires decoding `XSRF-TOKEN` from cookies into an `x-xsrf-token` header; two 2012 posts failed with HTTP 400 until legacy `inSiteCandidate` and `inSiteHome` flags were cleared.
 
-### Notable Gotchas
+### Juejin
+- Migrated 2 newer long-form posts (localizing diagrams to `public/images/`) and appended `lellansin.dev` backlinks to the originals.
+- **Gotcha**: The Go backend for draft updates rejects numeric `tag_ids` and requires `.map(String)`.
 
-- **Slashes in Astro route params**: The legacy category `C/C++` broke single-segment `[category]` routing. Adding a `slugifyTaxonomy()` helper mapped `C/C++` to `c-cpp` and `C#` to `c-sharp`.
-- **Multiline YAML frontmatter**: A folded `title: >-` field in an imported post accidentally swallowed the `date:` and `tags:` keys; cleaning up the frontmatter fixed it immediately.
-- **Registry and proxy hygiene**: Pinning `registry=https://registry.npmjs.org` in a repo-level `.npmrc` avoided conflicts with global mirror configs, and using SSH for `git push` bypassed local HTTPS proxy timeouts.
+### CNode
+- Migrated **15** technical topics and localized **12** images, then added backlinks to 16/20 originals via `api.cnodejs.org`.
+- **Gotcha**: 4 older posts hit `HTTP 422` on CNode's server-side content filter (false positives on ordinary technical terms); rather than altering historical prose, I left those 4 untouched for manual comment notes.
 
----
+### Zhihu
+- Deduplicated 14 column posts, migrated **11 new articles**, and localized **16 `zhimg.com` images**. Updated 13/14 originals with bottom migration notices (1 web-security post containing example phishing domains like `an.evil.site` returned `HTTP 566` on Zhihu's draft save endpoint).
 
-## 3. Bilingual UX and Shared Comments
+### Yuque
+- Audited personal knowledge bases strictly for privacy: skipped family, diary, interview-prep, and sensitive notes, scrubbed an internal npm registry URL (`registry.npm.alibaba-inc.com`) and personal username from a server setup checklist, and converted **27 clean technical guides** (Makefile, CMake, Kotlin, WebAssembly, Ubuntu setup) from Lake HTML `<card>` nodes into clean Markdown with localized images.
 
-I wanted first-class support for both Chinese and English readers without maintaining two separate blogs:
-
-- **Automatic language detection**: Picks `zh` or `en` from `navigator.languages` on first visit and persists manual choices in `localStorage`.
-- **Paired articles via `translationKey`**: Bilingual twins share the same `translationKey` and `date`:
-  - Chinese edition: `/2026/12/25/<slug>/` (or `/zh/...` when translating an English original)
-  - English edition: `/en/2026/12/25/<slug>/`
-- **Navbar switcher follows the article**: Clicking the top-right `EN / 中文` button on a bilingual post jumps directly to the translated counterpart instead of only changing UI labels.
-- **Unified Giscus discussion threads**: Default `pathname` mapping splits comments between languages. For posts with a `translationKey`, switching to `data-mapping="specific"` with `data-term="post:<translationKey>"` merges both editions into a single GitHub Discussion.
-- **Small UI refinements**:
-  - Moved the classic tutorial series cards off the homepage into `/tutorials/` and removed the duplicate Featured English card grid;
-  - Shortened homepage language filter tabs to `ZH / EN / All`;
-  - Hidden redundant `中文` badges in Chinese mode and `EN / English` badges in English mode via CSS (`html[data-ui-lang=...]`), keeping them visible only when browsing cross-language;
-  - Routed the footer `RSS` link to `/zh/rss.xml` or `/en/rss.xml` based on the active UI language (while keeping `/rss.xml` as the combined bilingual feed).
+### WeChat Official Account & GitHub Assets
+- Deduplicated 10 WeChat posts → migrated **6 new articles** with **10 localized images**, and recovered original English source links for 2 earlier translations.
+- Brought in `Lellansin/Brotli-RFC-cn` (7 RFC 7932 translation chapters), `cmake-doc-cn` command references, 3 deep-dive PR retrospectives (`Midway Serverless`, `rsocket-js`, `node-scanf`), and a dedicated `/talks/` archive hosting my 50-page QCon Beijing 2017 PDF slide deck (`public/slides/`, 2.2 MB — well under Cloudflare's 25 MiB static asset limit).
 
 ---
 
-## 4. Lossless Redirects from Both Legacy Domains
+## 3. Post-Migration Cleanup: Where the Real Polish Happens
 
-Preserving inbound links and search equity was a non-negotiable requirement:
+Getting all 360+ posts to build was only half the job. Actually clicking through pages across 15 years of content surfaced four big categories of visual and formatting bugs:
 
-### `lellansin.wordpress.com` → `lellansin.dev`
+1. **Site-wide formatting regression pass (63 files fixed)**: Converted **38** legacy `<div class="cnblogs_code">` blocks into fenced code blocks, wrapped **6** raw `// <![CDATA[ ... // ]]>` snippets in `javascript` fences, dedented **224** accidentally indented CJK prose lines that Markdown rendered as code blocks, cleaned double-spaced JS demos and unwrapped CSS in an 8-part slider tutorial, and pruned dead 2012 video links.
+2. **LaTeX math vs. literal `$` signs**: Enabling `remark-math` + `rehype-katex` fixed legacy `$latex ... $` formulas, but its default `singleDollarTextMath: true` misparsed ordinary `$` symbols in `Makefile`, `jQuery`, and `VS` posts (triggering 47 `unicodeTextInMathMode` warnings). Setting `singleDollarTextMath: false` and using `$$ ... $$` eliminated every false positive, with `overflow-x: auto` on `.katex-display` for mobile.
+3. **WeChat typography pass**: Bare CLI flags like `--trace-event-categories` were turned into em-dashes (`—trace-event-categories`) by SmartyPants until wrapped in backticks; loose blank lines between bullet items doubled list spacing; bold pseudo-headings (`**Core Dump**`) were promoted to real `##` headings; misclassified `sql`/`nginx` code fences were fixed to `bash`.
+4. **CSS specificity and UI restraint**:
+   - `.container { padding: 0 1.25rem; }` was overriding `main { padding: 2.25rem 0 4rem; }`, causing content to collide with the sticky header and footer — fixed with `main, main.container`.
+   - Removed the decorative `.brand-dot` and redundant homepage filter bar, moved Search into a compact header icon alongside X and GitHub, hid the Chinese-only `Tutorials` link in English mode, and made `/archives/` default to the active UI language.
+   - Replaced the jarring full-width translation banner below article titles with a subtle globe icon in the footer (while keeping the top-right `EN / 中文` toggle linked directly to translated counterparts).
 
-Free WordPress.com sites don't allow custom 301 rules, so I enabled WordPress.com's **Site Redirect** (HK\$104/year). The live redirect chain verifies cleanly:
+---
 
-```text
-https://lellansin.wordpress.com/2026/03/04/...
-  → 301 → http://lellansin.dev/2026/03/04/...
-  → 301 (Cloudflare Always Use HTTPS) → https://lellansin.dev/2026/03/04/...
-  → 200 OK
-```
+## 4. Bilingual UX, Shared Comments, and Lossless Redirects
 
-One easy gotcha: make sure **Always Use HTTPS** is enabled in Cloudflare so redirects landing on `http://` immediately upgrade to `https://`.
-
-### `lellansin.github.io` → `lellansin.dev`
-
-The original Hexo site is archived on the `legacy-hexo` branch of `Lellansin/lellansin.github.io`. The `main` branch now runs a zero-dependency static redirect builder that emits exact-path HTML pages with `<link rel="canonical">`, `<meta http-equiv="refresh">`, and `location.replace()`, plus a catch-all `404.html`.
+- **Paired articles & unified Giscus threads**: Bilingual twins share the same `translationKey` and `date`. Switching Giscus to `data-mapping="specific"` with `data-term="post:<translationKey>"` keeps Chinese and English readers in a single GitHub Discussion.
+- **Language-aware chrome**: Redundant language badges hide automatically in their own UI mode (`html[data-ui-lang="zh"] .badge-lang-zh`), and the footer `RSS` link points to `/zh/rss.xml` or `/en/rss.xml` while keeping `/rss.xml` as the combined feed.
+- **Legacy 301 redirects**: Enabled WordPress.com **Site Redirect** (HK\$104/yr) paired with Cloudflare **Always Use HTTPS** for `lellansin.wordpress.com`, and replaced `lellansin.github.io`'s `main` branch with a zero-dependency static redirect generator (archiving Hexo on `legacy-hexo`).
 
 ---
 
 ## 5. Multilingual SEO, GEO, and Google Search Console
 
-Static generation makes SEO metadata deterministic and easy to audit:
-
-- **Self-referencing `canonical` + mutual `hreflang`**: Never point two language editions to the same `canonical` URL, or search engines will drop the translated copy. Each edition points `canonical` to itself, declares paired `hreflang="zh-Hans"`, `hreflang="en"`, and fallback `hreflang="x-default"` (pointing to English), and includes `og:locale:alternate`.
+- **Self-referencing `canonical` + mutual `hreflang`**: Each language edition points `canonical` to itself, declares paired `hreflang="zh-Hans"`, `hreflang="en"`, and fallback `hreflang="x-default"` (pointing to English), and emits `og:locale:alternate`.
 - **Structured data & AI discoverability**: Outputs `WebSite`, `BlogPosting`, and `BreadcrumbList` JSON-LD, `robots.txt`, `sitemap-index.xml`, and `llms.txt`.
-- **Google Search Console**:
-  1. Added a Domain property (`sc-domain:lellansin.dev`) covering all subdomains and protocols;
-  2. Added a DNS-only `@ TXT` verification record in Cloudflare and confirmed propagation via `dig @8.8.8.8` / `dig @1.1.1.1`;
-  3. Verified ownership and submitted `https://lellansin.dev/sitemap-index.xml`, which immediately reported **Success**.
+- **Google Search Console**: Verified `sc-domain:lellansin.dev` via a DNS-only `@ TXT` record in Cloudflare and submitted `https://lellansin.dev/sitemap-index.xml` (**Success**).
 
 ---
 
-## 6. Day-to-Day Publishing Workflow
+## 6. Day-to-Day Publishing Now
 
-Publishing now takes three steps:
+Publishing a new post takes three steps:
 
-1. Add Markdown file(s) under `src/content/posts/` (pairing bilingual editions with matching `translationKey` and `date`);
-2. Run `npm run build` locally (Astro static build + Pagefind bilingual indexing);
-3. `git push origin main` — Cloudflare Workers Builds deploys the update in ~50 seconds.
+1. Add Markdown file(s) under `src/content/posts/` (matching `translationKey` for bilingual pairs);
+2. Run `npm run build` (~1.8s for 570+ pages + Pagefind bilingual indexing);
+3. `git push origin main` — Cloudflare Workers Builds deploys in ~50 seconds.
 
-Consolidating more than a decade of writing from two platforms into a fast, zero-maintenance bilingual site I fully own feels like the right foundation for the next stretch of writing.
+Pulling 15 years of writing out of eight platforms into one fast, zero-maintenance repo I completely own — and finally fixing all the old formatting scars — was tedious in parts, but seeing the clean archive timeline come together makes it completely worth it. Now it's time to write new things.

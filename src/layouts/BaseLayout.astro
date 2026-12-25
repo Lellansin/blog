@@ -153,13 +153,20 @@ const ldPayload = jsonLd ?? defaultJsonLd;
             <span class="i18n-zh">留言板</span>
             <span class="i18n-en">Guestbook</span>
           </a>
-          <a href="/search/" class={pathname.startsWith('/search') ? 'active' : ''}>
-            <span class="i18n-zh">搜索</span>
-            <span class="i18n-en">Search</span>
-          </a>
         </nav>
 
         <div class="header-actions">
+          <a
+            class={`icon-btn social-icon-btn ${pathname.startsWith('/search') ? 'active' : ''}`}
+            href="/search/"
+            aria-label="Search"
+            title="搜索 / Search"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </a>
           <a
             class="icon-btn social-icon-btn"
             href={SITE.x}

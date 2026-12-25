@@ -183,6 +183,10 @@ html[data-ui-lang="en"] .i18n-zh { display: none !important; }
   text-decoration: none;
 }
 
+.icon-btn.active {
+  color: var(--accent);
+}
+
 /* Main */
 main,
 main.container {

@@ -13,15 +13,15 @@ wpId: 1030
 
 地址：<a rel="nofollow" target="_blank" href="http://app.weibo.com/tool/weiboshow">http://app.weibo.com/tool/weiboshow</a>
 
-<a href="http://www.lellansin.com/wp-content/uploads/2013/06/1.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/06/1.jpg" alt="" title="新浪微博秀" width="631" height="775" class="alignnone size-full wp-image-1031" /></a>
+<a href="/images/wayback-recovered/bdd5afa8a8.jpg"><img src="/images/wayback-recovered/bdd5afa8a8.jpg" alt="" title="新浪微博秀" width="631" height="775" class="alignnone size-full wp-image-1031" /></a>
 
 <h1>2.找到wordpress后台外观小工具</h1>
 
-<a href="http://www.lellansin.com/wp-content/uploads/2013/06/2.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/06/2.jpg" alt="" title="2" width="284" height="305" class="alignnone size-full wp-image-1032" /></a>
+<a href="/images/wayback-recovered/8f67feef56.jpg"><img src="/images/wayback-recovered/8f67feef56.jpg" alt="" title="2" width="284" height="305" class="alignnone size-full wp-image-1032" /></a>
 
 <h1>3.拖动文本插件到合适的位置</h1>
 
-<a href="http://www.lellansin.com/wp-content/uploads/2013/06/3.jpg"><img src="http://www.lellansin.com/wp-content/uploads/2013/06/3.jpg" alt="" title="3" width="525" height="429" class="alignnone size-full wp-image-1033" /></a>
+<a href="/images/wayback-recovered/75906898b3.jpg"><img src="/images/wayback-recovered/75906898b3.jpg" alt="" title="3" width="525" height="429" class="alignnone size-full wp-image-1033" /></a>
 
 即图中 “任意文本或 HTML” 的文本插件，拖动到右侧的 MainSidebar（主体侧边栏）或者希望出现在网站的其他位置也可以拖动到相应的区域中。
 

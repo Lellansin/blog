@@ -6,10 +6,10 @@ permalink: "/2026/06/26/giac-2026-ai-agent-sandbox/"
 lang: "zh"
 translationKey: "giac-2026-ai-agent-sandbox"
 categories: ["演讲"]
-tags: ["Talks", "AI", "Agent", "Sandbox", "GIAC", "执行基础设施"]
+tags: ["Talks", "AI", "Agent", "Sandbox", "GIAC"]
 ---
 
-2017 年我在 QCon 聊 `left-pad` 引发的 npm 依赖危机；九年后的深圳 GIAC，我站在台上聊 **npm 和 Skill 投毒如何通过 AI Agent 瞬间击穿你的本机环境**。技术栈换了三轮，执行边界的攻防却从未停歇。
+2026 年 6 月 26 日，受邀在 **GIAC 2026 全球智能应用开发与架构大会（深圳）**「万能的 Agent」专题分享《AI Agent 执行基础设施——主流 Agent 的 Sandbox 演进实践》。
 
 ![GIAC 2026 演讲封面：AI Agent 执行基础设施——主流 Agent 的 Sandbox 演进](/images/talks/giac-2026-cover.jpg)
 
@@ -85,22 +85,10 @@ flowchart LR
   S4 --> S5["Sandbox as a Service<br/>OpenSandbox / E2B / CubeSandbox<br/>可交付 · 可扩展 · 可治理"]
 ```
 
-但分享最后（Part 5）我也刻意泼了一盆冷水——**不要为了架构政治正确而盲目上重型 Sandbox**：
+但分享最后（Part 5）我也刻意提醒了一点——**不要为了架构政治正确而盲目上重型 Sandbox**：
 - **不必重型 Sandbox 的场景**：任务低频、执行路径短、人工确认占主导、影响面低的交互式开发，轻量的 OS 级权限控制反而是最优解；
 - **必须容器 / VM 规模化的场景**：高自主性、长时后台运行、多租户批量任务——只有标准化封装才能让 Agent 从“能跑”升级为“可交付、可扩展、可治理”。
 
-最后用我整场演讲的收尾金句作为总结：
+最后用整场演讲的收尾作为总结：
 
 > **Agent Sandbox：在不确定性中建立稳定，在权衡中创造价值。**
-
----
-
-## 站在 2026 年的十年连线
-
-把 2016 到 2026 这十年六场演讲串起来看，其实是一条非常连贯的暗线：
-- **2016**：关注“代码怎么写才优雅”（函数式编程）；
-- **2016–2017**：关注“代码怎么跑才稳”（自建实时监控与 Node.js 服务端深水区）；
-- **2019**：关注“代码怎么隔离与弹性调度”（Serverless Runtime）；
-- **2026**：关注“AI 写出来、且自己动手跑的代码，怎样才能关进笼子里安全执行”（Agent Sandbox）。
-
-未来 2–3 年，**本地低延迟沙箱与云端弹性沙箱的无感热切换**，以及**多 Agent 跨沙箱协作时的细粒度权限传递模型**，会是整个 AI 基础设施下一个真正的深水区。

@@ -9,7 +9,7 @@ categories: ["Talks"]
 tags: ["Talks", "AI", "Agent", "Sandbox", "GIAC"]
 ---
 
-In 2017 at QCon, I warned about the `left-pad` npm dependency crisis. Nine years later at GIAC 2026 in Shenzhen, I stood on stage dissecting **how npm and Skill poisoning can compromise a developer's host machine in seconds through an autonomous AI agent**. Technology stacks turned over three times, yet the battle over execution boundaries never stopped.
+On June 26, 2026, I presented *AI Agent Execution Infrastructure: Sandbox Evolution in Mainstream Agents* at **GIAC 2026 (Shenzhen)** in *The Versatile Agent* track.
 
 ![GIAC 2026 Keynote Cover: AI Agent Execution Infrastructure — Sandbox Evolution](/images/talks/giac-2026-cover.jpg)
 

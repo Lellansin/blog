@@ -1,6 +1,6 @@
 ---
 title: "ElemeFE Tech Talk: Building a High-Real-Time Monitoring System from Scratch"
-description: "November 2016 internal tech talk at ElemeFE (field notes & lessons learned): full 32-slide PPTX download, God monitoring architecture, alert screenshots, and a 10-year observability retrospective."
+description: "November 2016 internal tech talk at ElemeFE: full 32-slide PPTX download, God real-time monitoring architecture, alert screenshots, and key lessons on percentiles, Script error, and the Streetlight Effect."
 date: 2016-11-03T14:00:00+08:00
 permalink: "/en/2016/11/03/elemefe-2016-realtime-monitoring-system/"
 lang: "en"
@@ -9,11 +9,11 @@ categories: ["Talks"]
 tags: ["Talks", "Slides", "Node.js", "ElemeFE", "Observability"]
 ---
 
-What is the most absurd alerting channel a front-end monitoring system can have? In 2016, our answer on the ground was: **a customer-support teammate tapping your shoulder to say users are seeing a blank screen.**
+What is the most absurd alerting channel a front-end monitoring system can have? On the ground, our reality was **a customer-support teammate tapping your shoulder to say users were seeing a blank screen.**
 
 Three concrete pains pushed us to act: data-warehouse reports took up to a **week**, we had zero custom front-end performance telemetry, and there were no real-time alerts. Rather than waiting on procurement or staffing a heavy ELK deployment, we built our own real-time front-end monitoring pipeline (codenamed **God**) with the stack we knew best: Nginx, NATS, and Node.js Streams.
 
-> This post preserves the **internal field notes and war stories** from November 3, 2016. Two weeks later, I distilled this into a general-purpose architecture blueprint for external teams at Beijing **SDCC 2016**—see the companion post: [SDCC 2016: Building a High-Performance Real-Time Monitoring System](/en/2016/11/18/sdcc-2016-frontend-track/).
+> This post preserves the internal backstory and engineering lessons from November 3, 2016. Two weeks later, I distilled this into a reusable architecture blueprint for external teams at Beijing **SDCC 2016**—see: [SDCC 2016: Building a High-Performance Real-Time Monitoring System](/en/2016/11/18/sdcc-2016-frontend-track/).
 
 ## Session Info & Original Slides
 
@@ -47,10 +47,3 @@ To prevent alert fatigue, errors were grouped per site and only fired email / Sl
 1. **Averages lie**: latency is heavy-tailed; rely on **median (P50), mode, and P90 (`up90`)** instead of means.
 2. **The `Script error.` blind spot**: without proper CORS headers (`Access-Control-Allow-Origin` + `crossorigin`), cross-origin runtime exceptions collapse into an opaque `"Script error."`.
 3. **The Streetlight Effect**: just like the drunk looking for lost keys only under the brightest lamppost, monitoring teams easily fixate on metrics that are cheap to collect while missing the real user-impact blind spots.
-
----
-
-## 2026 Ten-Year Retrospective
-
-- **Timeless principles**: Percentile-based metrics, alert deduplication, and guarding against the streetlight effect remain foundational rules of observability.
-- **Commodified infrastructure**: Hand-wiring custom collectors, MQs, and three storage engines is long gone—**OpenTelemetry + ClickHouse** and mature SaaS/open-source platforms have commoditized the plumbing, shifting engineering leverage to semantic modeling and alert noise reduction.

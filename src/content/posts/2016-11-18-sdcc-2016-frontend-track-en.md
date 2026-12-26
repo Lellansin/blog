@@ -9,11 +9,11 @@ categories: ["Talks"]
 tags: ["Talks", "SDCC", "Node.js", "Observability"]
 ---
 
-Just fifteen days after sharing our homegrown monitoring war stories internally at Ele.me, I stepped onto the **SDCC 2016 (China Software Developers Conference)** stage in Beijing.
+On November 18, 2016, I presented *Building a High-Performance Real-Time Monitoring System from Scratch* in the Front-End Development track at **SDCC 2016 (China Software Developers Conference)** in Beijing.
 
-Speaking to engineering teams from across the industry, I stripped out all internal complaints about slow data pipelines and focused squarely on the **reusable high-throughput streaming architecture** and the **core data abstraction** that could survive real production scale.
+Coming two weeks after our internal team talk, this session was tailored for external engineering teams—distilling the system down to its **decoupled high-throughput streaming pipeline** and **core data-modeling abstraction**.
 
-> Looking for the candid internal backstory, Nginx tricks, and frontline lessons like `Script error.` and the Streetlight Effect? Read the internal edition from two weeks earlier: [ElemeFE Tech Talk: Building a High-Real-Time Monitoring System from Scratch](/en/2016/11/03/elemefe-2016-realtime-monitoring-system/).
+> For the candid internal backstory and frontline pitfalls (`Script error.`, alert fatigue, and the Streetlight Effect), see the earlier internal talk: [ElemeFE Tech Talk: Building a High-Real-Time Monitoring System from Scratch](/en/2016/11/03/elemefe-2016-realtime-monitoring-system/).
 
 ## Session Info
 
@@ -48,10 +48,3 @@ flowchart LR
 By reducing diverse monitoring needs—post-release regression checks, regional canary verification, and multi-site comparisons—into a clean functional mapping `func(URL, Time) = Data`, teams could inspect live `pageLoaded` curves across production properties (`h.ele.me`, `h.ele.me/baida`, `h.ele.me/hongbao`) within minutes of deployment:
 
 ![Real-time pageLoaded performance curves across Ele.me sites](/images/talks/elemefe-monitor-perf.png)
-
----
-
-## 2026 Ten-Year Retrospective
-
-- **What endured**: `func(URL, Time) = Data` is essentially the exact mental model behind modern time-series databases and Prometheus multi-dimensional metrics (`metric{labels} @ timestamp -> value`).
-- **What evolved**: Front-end monitoring is no longer an isolated silo—by 2026 it has merged into end-to-end full-stack observability (RUM + distributed tracing + backend logs), with anomaly triage increasingly driven by AIOps and multi-agent root-cause analysis.

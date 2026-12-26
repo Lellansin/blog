@@ -604,6 +604,23 @@ html[data-ui-lang="en"] .badge-lang-en {
   margin: 1.25rem 0;
 }
 
+.prose .mermaid-diagram {
+  margin: 1.4rem 0;
+  padding: 1.1rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.prose .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 html[data-theme="dark"] .astro-code,
 html[data-theme="dark"] .astro-code span {
   color: var(--shiki-dark) !important;

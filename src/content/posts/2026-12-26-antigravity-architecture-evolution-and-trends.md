@@ -18,14 +18,12 @@ tags: ["Antigravity", "Agent", "ARM64", "Go", "架构演进", "CLI"]
 
 如果把 Antigravity 几个阶段的系统形态画成一张演进图，变化非常清晰：
 
-```text
-早期 IDE 扩展形态                 Antigravity 2.x 桌面端              agy CLI v1.5.22+ 契约化
-+--------------------+          +-------------------------+         +--------------------------+
-| IDE Extension UI   |          | Antigravity.app (桌面壳) |         | agy CLI (独立 TUI / 脚本)  |
-|   └─ local LSP     |   --->   |   └─ Go language_server |   --->  |   ├─ agy login (托管鉴权)  |
-|      (仅暴露会话级) |          |      (完整配额/多模型引擎) |         |   ├─ agy usage --json    |
-+--------------------+          +-------------------------+         |   └─ statusLine Hook     |
-                                                                    +--------------------------+
+```mermaid
+flowchart TD
+  S1["早期：IDE 扩展形态<br/>IDE Extension UI + 本地 LSP<br/>（仅暴露当前会话级数据）"]
+  S2["2.x 时代：独立桌面端<br/>Antigravity.app + Go language_server<br/>（完整配额 / 多模型引擎 / Mach-O 原生二进制）"]
+  S3["agy CLI v1.5.22+：契约化生态<br/>独立 TUI 与脚本入口<br/>agy login · agy usage --json · statusLine Hook"]
+  S1 --> S2 --> S3
 ```
 
 1. **早期 IDE 扩展阶段**：核心逻辑以扩展内置的 `language_server` 形式运行，依附于编辑器生命周期。这个阶段的本地数据面很薄，更多只服务于当前会话和模型调用，缺少完整的全局配额、多账号和跨会话治理视角。

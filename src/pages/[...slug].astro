@@ -225,6 +225,56 @@ const jsonLd =
         });
       });
 
+      const mermaidPres = Array.from(
+        document.querySelectorAll('.prose pre[data-language="mermaid"]')
+      );
+      if (mermaidPres.length > 0) {
+        const containers = mermaidPres.map((pre, idx) => {
+          const code = (pre.querySelector('code')?.textContent ?? pre.textContent ?? '').trim();
+          const wrap = document.createElement('div');
+          wrap.className = 'mermaid-diagram';
+          wrap.dataset.mermaidSrc = code;
+          wrap.dataset.mermaidIdx = String(idx);
+          pre.replaceWith(wrap);
+          return wrap;
+        });
+
+        let mermaidMod = null;
+        let renderSeq = 0;
+        const renderAllMermaid = async () => {
+          if (!mermaidMod) {
+            mermaidMod = (
+              await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+            ).default;
+          }
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          mermaidMod.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: isDark ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true },
+          });
+          renderSeq += 1;
+          for (const wrap of containers) {
+            const src = wrap.dataset.mermaidSrc || '';
+            const id = `mmd-${renderSeq}-${wrap.dataset.mermaidIdx}`;
+            try {
+              const { svg } = await mermaidMod.render(id, src);
+              wrap.innerHTML = svg;
+            } catch (err) {
+              wrap.textContent = src;
+            }
+          }
+        };
+
+        renderAllMermaid();
+        new MutationObserver((mutations) => {
+          if (mutations.some((m) => m.attributeName === 'data-theme')) {
+            renderAllMermaid();
+          }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+
       document.querySelectorAll('.prose pre').forEach((pre) => {
         const btn = document.createElement('button');
         btn.className = 'copy-code-btn';

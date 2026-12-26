@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, formatDate } from '../lib/i18n';
-import { getAllPosts } from '../lib/posts';
+import { extractPostThumbnail, getAllPosts } from '../lib/posts';
 
 const allPosts = await getAllPosts();
 const zhTalks = allPosts.filter(
@@ -14,7 +14,7 @@ const enTalks = allPosts.filter(
 
 <BaseLayout
   title="演讲 / Talks"
-  description="黄鼎恒（冰森 / Lellansin）在技术大会、线下沙龙与团队技术分享的历年演讲归档，附活动官网与公开 PPT 链接。"
+  description="黄鼎恒（冰森 / Lellansin）2016–2026 十年公开技术演讲归档：从函数式编程、高实时监控与 Node.js 服务端，到 Serverless Runtime 与 AI Agent Sandbox，附原版 PPT、板书复盘与活动配图。"
 >
   <header class="article-header">
     <h1>
@@ -23,57 +23,81 @@ const enTalks = allPosts.filter(
     </h1>
     <p class="hero-desc">
       <span class="i18n-zh">
-        按活动发生时间倒序整理公开可查的技术大会、线下沙龙与团队内部分享，共收录 {zhTalks.length} 场（点击进入查看活动官网与公开 PPT）。
+        横跨 2016–2026 十年的 {zhTalks.length} 场公开演讲与分享：从「代码怎么写才优雅」（语言范式）→「代码怎么跑才稳」（实时监控与 Node.js 服务端）→「代码在哪跑才安全」（Serverless Runtime 与 AI Agent Sandbox），每篇均附原版 PPT/板书与 2026 年跨年代复盘。
       </span>
       <span class="i18n-en">
-        A reverse-chronological archive of {enTalks.length} public conference talks, meetup sessions, and tech talks with official event links and slides.
+        {enTalks.length} public talks spanning 2016–2026—tracing a decade from writing expressive code, to running resilient Node.js servers and observability pipelines, to isolating Serverless runtimes and AI Agent Sandboxes—complete with slide notes, visuals, and 2026 retrospectives.
       </span>
     </p>
   </header>
 
   <section class="i18n-zh">
     <ul class="post-list">
-      {zhTalks.map((post) => (
-        <li class="post-item">
-          <div class="post-meta">
-            <time datetime={post.data.date.toISOString()}>
-              {formatDate(post.data.date, 'zh')}
-            </time>
-            {post.data.tags.slice(0, 4).map((tag) => (
-              <span class="badge">#{tag}</span>
-            ))}
-          </div>
-          <h2 class="post-title">
-            <a href={post.data.permalink}>{post.data.title}</a>
-          </h2>
-          {post.data.description && (
-            <p class="post-excerpt">{post.data.description}</p>
-          )}
-        </li>
-      ))}
+      {zhTalks.map((post) => {
+        const thumb = extractPostThumbnail(post.body);
+        return (
+          <li class={`post-item ${thumb ? 'has-thumb' : ''}`}>
+            <div class="post-meta">
+              <time datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date, 'zh')}
+              </time>
+              {post.data.tags.slice(0, 4).map((tag) => (
+                <span class="badge">#{tag}</span>
+              ))}
+            </div>
+            <h2 class="post-title">
+              <a href={post.data.permalink}>{post.data.title}</a>
+            </h2>
+            {(post.data.description || thumb) && (
+              <div class={`post-summary-row ${thumb ? 'has-thumb' : ''}`}>
+                {post.data.description && (
+                  <p class="post-excerpt">{post.data.description}</p>
+                )}
+                {thumb && (
+                  <a class="post-thumb" href={post.data.permalink} tabindex="-1" aria-hidden="true">
+                    <img src={thumb} alt="" loading="lazy" decoding="async" />
+                  </a>
+                )}
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   </section>
 
   <section class="i18n-en">
     <ul class="post-list">
-      {enTalks.map((post) => (
-        <li class="post-item">
-          <div class="post-meta">
-            <time datetime={post.data.date.toISOString()}>
-              {formatDate(post.data.date, 'en')}
-            </time>
-            {post.data.tags.slice(0, 4).map((tag) => (
-              <span class="badge">#{tag}</span>
-            ))}
-          </div>
-          <h2 class="post-title">
-            <a href={post.data.permalink}>{post.data.title}</a>
-          </h2>
-          {post.data.description && (
-            <p class="post-excerpt">{post.data.description}</p>
-          )}
-        </li>
-      ))}
+      {enTalks.map((post) => {
+        const thumb = extractPostThumbnail(post.body);
+        return (
+          <li class={`post-item ${thumb ? 'has-thumb' : ''}`}>
+            <div class="post-meta">
+              <time datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date, 'en')}
+              </time>
+              {post.data.tags.slice(0, 4).map((tag) => (
+                <span class="badge">#{tag}</span>
+              ))}
+            </div>
+            <h2 class="post-title">
+              <a href={post.data.permalink}>{post.data.title}</a>
+            </h2>
+            {(post.data.description || thumb) && (
+              <div class={`post-summary-row ${thumb ? 'has-thumb' : ''}`}>
+                {post.data.description && (
+                  <p class="post-excerpt">{post.data.description}</p>
+                )}
+                {thumb && (
+                  <a class="post-thumb" href={post.data.permalink} tabindex="-1" aria-hidden="true">
+                    <img src={thumb} alt="" loading="lazy" decoding="async" />
+                  </a>
+                )}
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   </section>
 

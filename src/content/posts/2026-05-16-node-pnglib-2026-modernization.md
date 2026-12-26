@@ -4,6 +4,7 @@ description: "记录 2026 年 5 月 16 日对 Lellansin/node-pnglib 连续合入
 date: 2026-05-16T20:00:00+08:00
 permalink: "/2026/05/16/node-pnglib-2026-modernization/"
 lang: "zh"
+translationKey: "node-pnglib-2026-modernization"
 categories: ["NodeJS", "工程实践"]
 tags: ["Node.js", "PNG", "DEFLATE", "Benchmark", "esbuild", "开源维护"]
 ---

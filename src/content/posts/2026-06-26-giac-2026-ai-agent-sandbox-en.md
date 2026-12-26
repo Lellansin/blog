@@ -23,7 +23,7 @@ As software development shifted from "human copy-paste glue" between IDE, browse
 - **Location**: Shenzhen, China
 - **Speaker**: Dingheng Huang (Lellansin)
 - **Official Links**: [GIAC 2026 Session & Slides](https://giac.msup.com.cn/2026sz/course/19297) (login required) · [Speaker Profile](https://giac.msup.com.cn/2026sz/teacher/11641)
-- **Companion Deep Dive**: [Agent Sandboxes Explained: Claude Code, Cursor & OpenClaw](/2026/04/08/agent-sandbox-claude-code-cursor-openclaw/)
+- **Companion Deep Dive**: [Agent Sandboxes Explained: Claude Code, Cursor & OpenClaw](/en/2026/04/08/agent-sandbox-claude-code-cursor-openclaw/)
 
 ![GIAC 2026 Official Session & Speaker Card](/images/talks/giac-2026-course-card.jpg)
 

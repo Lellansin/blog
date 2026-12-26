@@ -4,6 +4,7 @@ description: "花 $2.44 和 $2.60 买了 QuanticData 与 IPRoyal 的新加坡独
 date: 2026-12-25T19:25:00+08:00
 permalink: "/2026/12/25/singapore-isp-proxy-benchmark/"
 lang: "zh"
+translationKey: "singapore-isp-proxy-benchmark"
 categories: ["工程实践"]
 tags: ["VPS", "代理", "新加坡", "网络测速", "ISP", "QuanticData", "IPRoyal"]
 ---

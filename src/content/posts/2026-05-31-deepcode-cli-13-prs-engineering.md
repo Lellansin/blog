@@ -4,6 +4,7 @@ description: "按 2026 年 5 月 9 日至 30 日的时间线，完整记录给 l
 date: 2026-05-31T18:00:00+08:00
 permalink: "/2026/05/31/deepcode-cli-13-prs-engineering/"
 lang: "zh"
+translationKey: "deepcode-cli-13-prs-engineering"
 categories: ["AI", "工程实践"]
 tags: ["CLI", "TUI", "Node.js", "undici", "性能优化", "开源贡献"]
 ---

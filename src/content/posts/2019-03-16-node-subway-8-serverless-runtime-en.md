@@ -41,6 +41,6 @@ flowchart TD
 Every architecture decision came down to balancing three competing constraints:
 1. **Cold-start latency**: cutting container + Node.js `require()` module-tree startup from seconds down to hundreds of milliseconds;
 2. **Isolation vs. density**: heavy isolation inflates memory and boot time, while weak multi-tenant isolation risks state pollution and boundary leaks;
-3. **Zero-rewrite ergonomics**: shielding application teams from vendor-specific `exports.handler` lock-in via an adapter layer (work that later carried into [Midway Serverless joining the CNCF Landscape](/2020/08/19/midway-serverless-to-cncf-landscape/)).
+3. **Zero-rewrite ergonomics**: shielding application teams from vendor-specific `exports.handler` lock-in via an adapter layer (work that later carried into [Midway Serverless joining the CNCF Landscape](/en/2020/08/19/midway-serverless-to-cncf-landscape/)).
 
 ![Fellow Speakers at Node Subway Season 8 Shanghai](/images/node-subway-8-shanghai-serverless/2a7f07b8cb.png)

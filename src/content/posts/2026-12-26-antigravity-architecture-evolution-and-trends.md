@@ -4,6 +4,7 @@ description: "拆解 Google Antigravity 从 IDE 扩展、2.x 独立桌面端与 
 date: 2026-12-26T09:50:00+08:00
 permalink: "/2026/12/26/antigravity-architecture-evolution-and-trends/"
 lang: "zh"
+translationKey: "antigravity-architecture-evolution-and-trends"
 categories: ["AI", "工程实践"]
 tags: ["Antigravity", "Agent", "ARM64", "Go", "架构演进", "CLI"]
 ---

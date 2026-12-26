@@ -4,6 +4,7 @@ description: "结合 2019–2020 年 GitHub 真实 PR 与代码 diff，深入回
 date: 2020-08-19T20:56:00+08:00
 permalink: "/2020/08/19/midway-serverless-to-cncf-landscape/"
 lang: "zh"
+translationKey: "midway-serverless-to-cncf-landscape"
 categories: ["Serverless", "开源"]
 tags: ["Midway.js", "Serverless", "CNCF", "Node.js", "TypeScript", "开源"]
 ---

@@ -4,6 +4,7 @@ description: "结合 Lellansin/node-scanf 多年维护记录与真实代码 diff
 date: 2023-09-08T10:00:00+08:00
 permalink: "/2023/09/08/maintaining-node-scanf/"
 lang: "zh"
+translationKey: "maintaining-node-scanf"
 categories: ["NodeJS", "开源"]
 tags: ["Node.js", "npm", "scanf", "开源维护"]
 ---

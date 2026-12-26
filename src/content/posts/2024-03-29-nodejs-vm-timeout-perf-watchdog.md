@@ -4,6 +4,7 @@ description: "记录 2024 年 3 月排查的一起 Node.js v20.10.0 线上诡异
 date: 2024-03-29T17:00:00+08:00
 permalink: "/2024/03/29/nodejs-vm-timeout-perf-watchdog/"
 lang: "zh"
+translationKey: "nodejs-vm-timeout-perf-watchdog"
 categories: ["NodeJS", "工程实践"]
 tags: ["Node.js", "V8", "libuv", "Kubernetes", "性能排查", "C++"]
 ---

@@ -4,6 +4,7 @@ description: "这几个月，如果你一直在关注 AI 编程工具，应该�
 date: 2026-04-08T16:14:42+08:00
 permalink: "/2026/04/08/agent-sandbox-claude-code-cursor-openclaw/"
 lang: "zh"
+translationKey: "agent-sandbox-claude-code-cursor-openclaw"
 categories: ["AI", "工程实践"]
 tags: ["AI Agent", "Sandbox", "Claude Code", "OpenClaw"]
 ---

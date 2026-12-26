@@ -4,6 +4,7 @@ description: "按 2026 年 3 月至 5 月的时间线，完整复盘给 openclaw
 date: 2026-06-05T14:00:00+08:00
 permalink: "/2026/06/05/openclaw-openai-gateway-8-prs/"
 lang: "zh"
+translationKey: "openclaw-openai-gateway-8-prs"
 categories: ["AI", "工程实践"]
 tags: ["OpenClaw", "OpenAI", "AI Gateway", "Node.js", "TypeScript", "开源贡献"]
 ---

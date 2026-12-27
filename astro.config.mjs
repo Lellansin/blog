@@ -2,19 +2,21 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { shouldIncludeInSitemap, serializeSitemapItem } from './src/lib/sitemap-meta.mjs';
 
 export default defineConfig({
   site: 'https://lellansin.dev',
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      i18n: {
-        defaultLocale: 'zh',
-        locales: {
-          zh: 'zh-Hans',
-          en: 'en',
-        },
+      namespaces: {
+        news: false,
+        xhtml: true,
+        image: false,
+        video: false,
       },
+      filter: shouldIncludeInSitemap,
+      serialize: serializeSitemapItem,
     }),
   ],
   markdown: {

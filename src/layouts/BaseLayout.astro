@@ -19,6 +19,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   forceUiLang?: Lang;
   translationUrl?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   jsonLd,
   forceUiLang,
   translationUrl,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${SITE.title[lang]}` : SITE.title[lang];
@@ -74,6 +76,7 @@ const ldPayload = jsonLd ?? defaultJsonLd;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="alternate" type="application/rss+xml" title="Lellansin's Blog (All)" href="/rss.xml" />

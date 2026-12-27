@@ -1,6 +1,6 @@
 ---
 title: "Midway.js 启动剖析"
-description: "https://github.com/Midwayjs/midway"
+description: "深入剖析阿里 Midway.js 框架的启动流程、IoC 容器初始化机制以及基于 Egg.js 的生命周期扩展源码。"
 date: 2019-02-18T17:42:01+08:00
 permalink: "/2019/02/18/midwayjs-startup-analysis/"
 lang: "zh"

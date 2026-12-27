@@ -1,6 +1,6 @@
 ---
 title: "log-switch 实用 module 推荐"
-description: "Log Switch ------------ 安装 -------------------- npm install log-switch 为什么要用 Log Switch -------------------- 最近项目里面最长碰到的问题就是，要打印的 log 实在太多了。..."
+description: "推荐一款实用的 Node.js 日志开关模块 log-switch：通过实测对比关闭高频 console.log 对性能的巨大影响。"
 date: 2013-12-01T16:34:00.192000+08:00
 permalink: "/2013/12/01/log-switch-nodejs-module/"
 lang: "zh"

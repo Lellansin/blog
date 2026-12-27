@@ -534,6 +534,17 @@ html[data-ui-lang="en"] .badge-lang-en {
   margin: 0 0 1.15rem;
 }
 
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
 .prose ul, .prose ol {
   margin: 0 0 1.15rem;
   padding-left: 1.5rem;
@@ -625,6 +636,16 @@ html[data-theme="dark"] .astro-code,
 html[data-theme="dark"] .astro-code span {
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Improve comment contrast (WCAG AA >= 4.5:1) */
+.astro-code span[style*="color:#6A737D"],
+.astro-code span[style*="color: #6A737D"] {
+  color: #57606a !important;
+}
+
+html[data-theme="dark"] .astro-code span[style*="--shiki-dark:#6A737D"] {
+  color: #8b949e !important;
 }
 
 .copy-code-btn {

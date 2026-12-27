@@ -1,6 +1,6 @@
 ---
 title: "Socket.io Strange BUG with path 0.0.11.184:3000/socket.io/1/?t="
-description: "Error Message: Error code: Fix:"
+description: "Troubleshooting a strange Socket.io ERR_ADDRESS_UNREACHABLE bug caused by passing an invalid port/host argument resulting in path 0.0.11.184:3000."
 date: 2014-05-20T10:06:19+08:00
 permalink: "/2014/05/20/socket-io-strange-bug-with-path-0-0-11-1843000socket-io1t/"
 lang: "zh"

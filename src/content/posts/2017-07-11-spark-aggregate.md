@@ -1,6 +1,6 @@
 ---
 title: "Spark aggregate 例子"
-description: "Spark aggregate 例子"
+description: "Apache Spark RDD aggregate 算子用法示例，演示初始值、分区内聚合函数（seqOp）与分区间合并函数（combOp）的执行过程。"
 date: 2017-07-11T15:41:40+08:00
 permalink: "/2017/07/11/spark-aggregate-例子/"
 lang: "zh"

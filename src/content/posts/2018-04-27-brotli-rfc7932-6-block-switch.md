@@ -1,6 +1,6 @@
 ---
 title: "Brotli RFC 7932 中文译本（6）：块 switch 命令编码"
-description: "As described in Section 2, a block-switch command is a pair &lt;block type, block count&gt;. These are encoded in the compressed data part o"
+description: "IETF RFC 7932 Brotli 规范中文译本第六篇：详解块切换（Block Switch）命令的块类型与块长度编码规则。"
 date: 2018-04-27T15:00:00+08:00
 permalink: "/2018/04/27/brotli-rfc7932-6-block-switch/"
 lang: "zh"

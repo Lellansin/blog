@@ -1,6 +1,6 @@
 ---
 title: "Linux c setitimer 设置计时发送信号"
-description: "毫秒级，可以用来做上传下载的速度控制"
+description: "Linux C 语言使用 setitimer() 设置毫秒级高精度定时器并触发信号，可用于上传下载速率控制等场景。"
 date: 2013-04-06T04:12:09+08:00
 permalink: "/2013/04/06/linux-c-setitimer-设置计时发送信号/"
 lang: "zh"

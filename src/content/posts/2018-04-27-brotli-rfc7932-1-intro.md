@@ -1,6 +1,6 @@
 ---
 title: "Brotli RFC 7932 中文译本（1）：简介"
-description: "本规范的目的是定义一种无损压缩数据格式："
+description: "IETF RFC 7932 Brotli 压缩数据格式规范中文译本第一篇：标准定位、无损压缩设计目标与核心术语简介。"
 date: 2018-04-27T10:00:00+08:00
 permalink: "/2018/04/27/brotli-rfc7932-1-intro/"
 lang: "zh"

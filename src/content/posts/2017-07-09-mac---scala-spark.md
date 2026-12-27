@@ -1,6 +1,6 @@
 ---
 title: "Mac 安装 scala & spark"
-description: "然后就可以 hello world 了"
+description: "macOS 环境下安装配置 Java、Scala 2.11 与 Apache Spark 并跑通第一个 Hello World 示例的步骤记录。"
 date: 2017-07-09T17:40:59+08:00
 permalink: "/2017/07/09/mac-安装-scala-spark/"
 lang: "zh"

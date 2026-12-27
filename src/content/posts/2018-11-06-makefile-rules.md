@@ -1,6 +1,6 @@
 ---
 title: "Unix Makefile 教程：规则"
-description: "Makefile 目标规则的一般语法形式 -"
+description: "Unix Makefile 教程：详解目标（target）、依赖（prerequisites）与执行命令（recipe）规则的基本语法与工作原理。"
 date: 2018-11-06T14:00:00+08:00
 permalink: "/2018/11/06/makefile-rules/"
 lang: "zh"

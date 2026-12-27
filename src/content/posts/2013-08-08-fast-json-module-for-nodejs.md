@@ -1,6 +1,6 @@
 ---
 title: "刚在npm上看到一个很有意思的 json module，据说解析速度比v8还快"
-description: "名字叫 json-- 其实这个减号也是有意思的，作者原话，翻译不怎么样直接上原文 <h1 Why so fast?</h1 The trick that made this sped up is that, it only parses the parts that are in..."
+description: "介绍 npm 上一个主打按需解析的高性能 JSON 模块 json--，解析为什么只解析必要字段能比 V8 原生 JSON.parse 更快。"
 date: 2013-08-08T15:50:00.167000+08:00
 permalink: "/2013/08/08/fast-json-module-for-nodejs/"
 lang: "zh"

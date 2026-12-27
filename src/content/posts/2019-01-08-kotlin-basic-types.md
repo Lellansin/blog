@@ -1,6 +1,6 @@
 ---
 title: "Kotlin 入门教程：基本类型"
-description: "本章我们会学习 Kotlin 语言中可用的基础数据类型。"
+description: "Kotlin 入门教程：系统介绍数字类型（位宽与显式转换）、字符、布尔值、数组与字符串等基础数据类型。"
 date: 2019-01-08T13:00:00+08:00
 permalink: "/2019/01/08/kotlin-basic-types/"
 lang: "zh"

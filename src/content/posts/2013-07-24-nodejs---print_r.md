@@ -1,6 +1,6 @@
 ---
 title: "nodejs 实现 print_r"
-description: "nodejs 实现 print_r"
+description: "在 Node.js 中用 JavaScript 递归遍历对象与数组，实现类似 PHP print_r() 的格式化层级打印输出。"
 date: 2013-07-24T18:24:50+08:00
 permalink: "/2013/07/24/nodejs-实现-print_r/"
 lang: "zh"

@@ -1,6 +1,6 @@
 ---
 title: "jQuery select操作"
-description: "获取Select选择的Text和Value: $( \" select id\").change( function (){ // code...}); //为Select添加事件，当选择其中一项时触发 var checkText=$(\" select id\").find(\"option:sele..."
+description: "总结 jQuery 操作 <select> 下拉框的常用方法：获取选中项 Text/Value、动态增删选项与监听 change 事件。"
 date: 2012-07-20T02:44:00+08:00
 permalink: "/2012/07/20/jquery-select操作/"
 lang: "zh"

@@ -1,6 +1,6 @@
 ---
 title: "module.exports 与 exports 的区别解释【极简版】这还看不懂就没救了。。。"
-description: "--- 本文最初发布于 CNode 社区：https://cnodejs.org/topic/17896"
+description: "用最简代码拆解 Node.js 中 module.exports 与 exports 的引用关系，一眼看懂为何直接给 exports 赋值不会生效。"
 date: 2016-05-12T12:07:22.182000+08:00
 permalink: "/2016/05/12/module-exports-vs-exports-simple/"
 lang: "zh"

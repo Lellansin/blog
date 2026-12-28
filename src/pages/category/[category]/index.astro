@@ -33,7 +33,11 @@ export async function getStaticPaths() {
 const { categoryName, posts } = Astro.props;
 ---
 
-<BaseLayout title={`分类: ${categoryName}`} description={`All articles in category ${categoryName}.`}>
+<BaseLayout
+  title={`分类: ${categoryName}`}
+  description={`Lellansin 博客「${categoryName}」分类下的全部 ${posts.length} 篇技术文章与工程实践笔记。`}
+  noindex={posts.length < 3}
+>
   <div class="section-head" style="margin-bottom:1rem;">
     <h1 style="margin:0;font-size:1.55rem;">{categoryName} ({posts.length})</h1>
     <a href="/categories/" style="font-size:0.88rem;">← <span class="i18n-zh">所有分类</span><span class="i18n-en">All Categories</span></a>

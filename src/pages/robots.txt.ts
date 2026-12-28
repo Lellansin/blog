@@ -5,6 +5,8 @@ export const GET: APIRoute = () => {
   const body = [
     'User-agent: *',
     'Allow: /',
+    'Disallow: /*?*like_comment=',
+    'Disallow: /*?*_wpnonce=',
     '',
     `Sitemap: ${SITE.url}/sitemap-index.xml`,
     '',

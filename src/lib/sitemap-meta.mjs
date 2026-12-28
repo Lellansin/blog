@@ -95,6 +95,7 @@ function maxIso(a, b) {
 function buildSitemapMeta() {
   const lastmodMap = new Map();
   const linksMap = new Map();
+  const categoryPostSets = new Map();
 
   const updateMax = (url, iso) => {
     if (!iso) return;
@@ -134,7 +135,11 @@ function buildSitemapMeta() {
           latestTutorials = maxIso(latestTutorials, iso);
         }
         for (const cat of meta.categories) {
-          updateMax(toCanonicalUrl(`/category/${slugifyTaxonomy(cat)}/`), iso);
+          const catUrl = toCanonicalUrl(`/category/${slugifyTaxonomy(cat)}/`);
+          updateMax(catUrl, iso);
+          const set = categoryPostSets.get(catUrl) || new Set();
+          set.add(url);
+          categoryPostSets.set(catUrl, set);
         }
         for (const tag of meta.tags) {
           updateMax(toCanonicalUrl(`/tag/${slugifyTaxonomy(tag)}/`), iso);
@@ -200,7 +205,14 @@ function buildSitemapMeta() {
     }
   }
 
-  return { lastmodMap, linksMap };
+  const indexedCategories = new Set();
+  for (const [catUrl, set] of categoryPostSets.entries()) {
+    if (set.size >= 3) {
+      indexedCategories.add(catUrl);
+    }
+  }
+
+  return { lastmodMap, linksMap, indexedCategories };
 }
 
 let cachedMeta = null;
@@ -215,8 +227,17 @@ const EXCLUDED_PATHS = new Set(['/search/', '/404/', '/404.html']);
 
 export function shouldIncludeInSitemap(page) {
   try {
-    const pathname = new URL(page).pathname;
-    return !EXCLUDED_PATHS.has(pathname);
+    const parsed = new URL(page);
+    const pathname = parsed.pathname;
+    if (EXCLUDED_PATHS.has(pathname)) return false;
+    // Exclude thin tag archives (noindex, follow) to focus crawl budget on articles
+    if (pathname.startsWith('/tag/')) return false;
+    // Exclude thin category archives (< 3 posts, noindex, follow)
+    if (pathname.startsWith('/category/')) {
+      const { indexedCategories } = getMeta();
+      return indexedCategories.has(parsed.href);
+    }
+    return true;
   } catch {
     return true;
   }

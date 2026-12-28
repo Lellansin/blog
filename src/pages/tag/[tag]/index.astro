@@ -33,7 +33,11 @@ export async function getStaticPaths() {
 const { tagName, posts } = Astro.props;
 ---
 
-<BaseLayout title={`#${tagName}`} description={`All articles tagged with ${tagName}.`}>
+<BaseLayout
+  title={`#${tagName}`}
+  description={`Lellansin 博客中包含 #${tagName} 标签的 ${posts.length} 篇技术文章与笔记归档。`}
+  noindex
+>
   <div class="section-head" style="margin-bottom:1rem;">
     <h1 style="margin:0;font-size:1.55rem;">#{tagName} ({posts.length})</h1>
     <a href="/categories/" style="font-size:0.88rem;">← <span class="i18n-zh">所有分类与标签</span><span class="i18n-en">All Categories & Tags</span></a>

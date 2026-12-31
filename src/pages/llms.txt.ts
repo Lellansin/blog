@@ -7,6 +7,8 @@ export const GET: APIRoute = async () => {
   const enPosts = posts.filter((p) => p.data.lang === 'en');
   const recentZh = posts.filter((p) => p.data.lang === 'zh').slice(0, 20);
 
+  const toAbsUrl = (path: string) => new URL(path, SITE.url).href;
+
   const lines = [
     `# ${SITE.title.zh} / ${SITE.title.en}`,
     '',
@@ -24,13 +26,13 @@ export const GET: APIRoute = async () => {
     '- Other AI assistants, search engines, and open research projects may read and cite articles with attribution and canonical links.',
     '',
     '## English Articles',
-    ...enPosts.map((p) => `- [${p.data.title}](${SITE.url}${p.data.permalink}): ${p.data.description}`),
+    ...enPosts.map((p) => `- [${p.data.title}](${toAbsUrl(p.data.permalink)}): ${p.data.description}`),
     '',
     '## Classic Tutorial Series (中文)',
-    ...FEATURED_SERIES.map((s) => `- [${s.title}](${SITE.url}${s.href}): ${s.desc}`),
+    ...FEATURED_SERIES.map((s) => `- [${s.title}](${toAbsUrl(s.href)}): ${s.desc}`),
     '',
     '## Recent Chinese Articles',
-    ...recentZh.map((p) => `- [${p.data.title}](${SITE.url}${p.data.permalink}) (${p.data.date.toISOString().slice(0, 10)})`),
+    ...recentZh.map((p) => `- [${p.data.title}](${toAbsUrl(p.data.permalink)}) (${p.data.date.toISOString().slice(0, 10)})`),
     '',
   ];
 
